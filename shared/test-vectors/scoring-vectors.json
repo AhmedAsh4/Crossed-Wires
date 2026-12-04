@@ -1,0 +1,698 @@
+{
+  "metaphoneCases": [
+    {
+      "word": "knight",
+      "expected": [
+        "NT",
+        "NT"
+      ]
+    },
+    {
+      "word": "night",
+      "expected": [
+        "NT",
+        "NT"
+      ]
+    },
+    {
+      "word": "phone",
+      "expected": [
+        "FN",
+        "FN"
+      ]
+    },
+    {
+      "word": "fone",
+      "expected": [
+        "FN",
+        "FN"
+      ]
+    },
+    {
+      "word": "sandwich",
+      "expected": [
+        "SNTX",
+        "SNTK"
+      ]
+    },
+    {
+      "word": "neighbour",
+      "expected": [
+        "NPR",
+        "NPR"
+      ]
+    },
+    {
+      "word": "neighbor",
+      "expected": [
+        "NPR",
+        "NPR"
+      ]
+    },
+    {
+      "word": "philip",
+      "expected": [
+        "FLP",
+        "FLP"
+      ]
+    },
+    {
+      "word": "schmidt",
+      "expected": [
+        "XMT",
+        "SMT"
+      ]
+    },
+    {
+      "word": "xylophone",
+      "expected": [
+        "SLFN",
+        "SLFN"
+      ]
+    },
+    {
+      "word": "tough",
+      "expected": [
+        "TF",
+        "TF"
+      ]
+    },
+    {
+      "word": "tuff",
+      "expected": [
+        "TF",
+        "TF"
+      ]
+    },
+    {
+      "word": "cat",
+      "expected": [
+        "KT",
+        "KT"
+      ]
+    },
+    {
+      "word": "kat",
+      "expected": [
+        "KT",
+        "KT"
+      ]
+    },
+    {
+      "word": "stole",
+      "expected": [
+        "STL",
+        "STL"
+      ]
+    },
+    {
+      "word": "rolled",
+      "expected": [
+        "RLT",
+        "RLT"
+      ]
+    },
+    {
+      "word": "label",
+      "expected": [
+        "LPL",
+        "LPL"
+      ]
+    },
+    {
+      "word": "subtle",
+      "expected": [
+        "SPTL",
+        "SPTL"
+      ]
+    },
+    {
+      "word": "gnome",
+      "expected": [
+        "NM",
+        "NM"
+      ]
+    },
+    {
+      "word": "thumb",
+      "expected": [
+        "0M",
+        "TM"
+      ]
+    },
+    {
+      "word": "caught",
+      "expected": [
+        "KFT",
+        "KFT"
+      ]
+    },
+    {
+      "word": "laugh",
+      "expected": [
+        "LF",
+        "LF"
+      ]
+    },
+    {
+      "word": "psychology",
+      "expected": [
+        "SXLJ",
+        "SKLK"
+      ]
+    },
+    {
+      "word": "caesar",
+      "expected": [
+        "SSR",
+        "SSR"
+      ]
+    },
+    {
+      "word": "cello",
+      "expected": [
+        "SL",
+        "SL"
+      ]
+    },
+    {
+      "word": "ache",
+      "expected": [
+        "AX",
+        "AK"
+      ]
+    },
+    {
+      "word": "school",
+      "expected": [
+        "SKL",
+        "SKL"
+      ]
+    },
+    {
+      "word": "edge",
+      "expected": [
+        "AJ",
+        "AJ"
+      ]
+    },
+    {
+      "word": "judge",
+      "expected": [
+        "JJ",
+        "AJ"
+      ]
+    },
+    {
+      "word": "weather",
+      "expected": [
+        "A0R",
+        "FTR"
+      ]
+    }
+  ],
+  "scoringCases": [
+    {
+      "name": "exact_full",
+      "original": "My cat stole the sandwich.",
+      "guess": "my cat stole the sandwich",
+      "expected": {
+        "score": 1.0,
+        "pct": 100,
+        "matchedCount": 4,
+        "totalCount": 4,
+        "orderScore": 1.0,
+        "matchedIndices": [
+          0,
+          1,
+          2,
+          4
+        ]
+      }
+    },
+    {
+      "name": "punctuation_and_case",
+      "original": "WAIT! Did you drop, the RED cup?",
+      "guess": "wait did you drop the red cup",
+      "expected": {
+        "score": 1.0,
+        "pct": 100,
+        "matchedCount": 6,
+        "totalCount": 6,
+        "orderScore": 1.0,
+        "matchedIndices": [
+          0,
+          1,
+          2,
+          3,
+          5,
+          6
+        ]
+      }
+    },
+    {
+      "name": "articles_ignored",
+      "original": "The brown dog chased a squirrel.",
+      "guess": "brown dog chased squirrel",
+      "expected": {
+        "score": 1.0,
+        "pct": 100,
+        "matchedCount": 4,
+        "totalCount": 4,
+        "orderScore": 1.0,
+        "matchedIndices": [
+          1,
+          2,
+          3,
+          5
+        ]
+      }
+    },
+    {
+      "name": "articles_swapped",
+      "original": "A cat sat on the mat.",
+      "guess": "the cat sat on an mat",
+      "expected": {
+        "score": 1.0,
+        "pct": 100,
+        "matchedCount": 4,
+        "totalCount": 4,
+        "orderScore": 1.0,
+        "matchedIndices": [
+          1,
+          2,
+          3,
+          5
+        ]
+      }
+    },
+    {
+      "name": "plural_variants",
+      "original": "Two small cats chased red boxes.",
+      "guess": "two small cat chased red box",
+      "expected": {
+        "score": 1.0,
+        "pct": 100,
+        "matchedCount": 6,
+        "totalCount": 6,
+        "orderScore": 1.0,
+        "matchedIndices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "name": "plural_ies_y",
+      "original": "Funny stories fill old books.",
+      "guess": "funny story fill old book",
+      "expected": {
+        "score": 1.0,
+        "pct": 100,
+        "matchedCount": 5,
+        "totalCount": 5,
+        "orderScore": 1.0,
+        "matchedIndices": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "name": "irregular_verb_steal",
+      "original": "My cat stole the big sandwich.",
+      "guess": "my cat steal big sandwich",
+      "expected": {
+        "score": 1.0,
+        "pct": 100,
+        "matchedCount": 5,
+        "totalCount": 5,
+        "orderScore": 1.0,
+        "matchedIndices": [
+          0,
+          1,
+          2,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "name": "verb_ing_and_ed",
+      "original": "The baker baked fresh bread while running.",
+      "guess": "baker bake fresh bread while run",
+      "expected": {
+        "score": 1.0,
+        "pct": 100,
+        "matchedCount": 6,
+        "totalCount": 6,
+        "orderScore": 1.0,
+        "matchedIndices": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      }
+    },
+    {
+      "name": "uk_us_possessive",
+      "original": "My cat stole the neighbour's sandwich.",
+      "guess": "my cat stole a neighbors sandwich",
+      "expected": {
+        "score": 1.0,
+        "pct": 100,
+        "matchedCount": 5,
+        "totalCount": 5,
+        "orderScore": 1.0,
+        "matchedIndices": [
+          0,
+          1,
+          2,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "name": "uk_us_colour",
+      "original": "Her favourite colour is grey.",
+      "guess": "her favorite color is gray",
+      "expected": {
+        "score": 1.0,
+        "pct": 100,
+        "matchedCount": 5,
+        "totalCount": 5,
+        "orderScore": 1.0,
+        "matchedIndices": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "name": "phonetic_knight_phone",
+      "original": "The knight dropped his new phone.",
+      "guess": "knight dropped his new fone",
+      "expected": {
+        "score": 1.0,
+        "pct": 100,
+        "matchedCount": 5,
+        "totalCount": 5,
+        "orderScore": 1.0,
+        "matchedIndices": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "name": "phonetic_flour_cat",
+      "original": "A kat spilled white flour everywhere.",
+      "guess": "cat spilled white flower everywhere",
+      "expected": {
+        "score": 1.0,
+        "pct": 100,
+        "matchedCount": 5,
+        "totalCount": 5,
+        "orderScore": 1.0,
+        "matchedIndices": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "name": "short_homophones",
+      "original": "Two cats know where to go.",
+      "guess": "too cats no where too go",
+      "expected": {
+        "score": 1.0,
+        "pct": 100,
+        "matchedCount": 6,
+        "totalCount": 6,
+        "orderScore": 1.0,
+        "matchedIndices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "name": "short_preposition_no_false_positive_in_on",
+      "original": "She put the cup in the box.",
+      "guess": "she put cup on box",
+      "expected": {
+        "score": 0.8,
+        "pct": 80,
+        "matchedCount": 4,
+        "totalCount": 5,
+        "orderScore": 1.0,
+        "matchedIndices": [
+          0,
+          1,
+          3,
+          6
+        ]
+      }
+    },
+    {
+      "name": "short_preposition_no_false_positive_to_do",
+      "original": "Go to the big store.",
+      "guess": "go do big store",
+      "expected": {
+        "score": 0.75,
+        "pct": 75,
+        "matchedCount": 3,
+        "totalCount": 4,
+        "orderScore": 1.0,
+        "matchedIndices": [
+          0,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "name": "short_preposition_no_false_positive_at_it",
+      "original": "Look at the bright moon.",
+      "guess": "look it bright moon",
+      "expected": {
+        "score": 0.75,
+        "pct": 75,
+        "matchedCount": 3,
+        "totalCount": 4,
+        "orderScore": 1.0,
+        "matchedIndices": [
+          0,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "name": "duplicate_one_to_one_50_pct",
+      "original": "cat cat",
+      "guess": "cat",
+      "expected": {
+        "score": 0.5,
+        "pct": 50,
+        "matchedCount": 1,
+        "totalCount": 2,
+        "orderScore": 1.0,
+        "matchedIndices": [
+          0
+        ]
+      }
+    },
+    {
+      "name": "duplicate_one_to_one_sentence",
+      "original": "Cat cat sat by the door.",
+      "guess": "cat sat by door",
+      "expected": {
+        "score": 0.8,
+        "pct": 80,
+        "matchedCount": 4,
+        "totalCount": 5,
+        "orderScore": 1.0,
+        "matchedIndices": [
+          0,
+          2,
+          3,
+          5
+        ]
+      }
+    },
+    {
+      "name": "duplicate_guess_extra",
+      "original": "One small cat sat by the door.",
+      "guess": "cat cat sat by the door",
+      "expected": {
+        "score": 0.666667,
+        "pct": 67,
+        "matchedCount": 4,
+        "totalCount": 6,
+        "orderScore": 1.0,
+        "matchedIndices": [
+          2,
+          3,
+          4,
+          6
+        ]
+      }
+    },
+    {
+      "name": "order_tiebreaker_in_order",
+      "original": "Cats sleep near warm kitchen stoves.",
+      "guess": "cats sleep near warm kitchen stoves",
+      "expected": {
+        "score": 1.0,
+        "pct": 100,
+        "matchedCount": 6,
+        "totalCount": 6,
+        "orderScore": 1.0,
+        "matchedIndices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "name": "order_tiebreaker_reversed",
+      "original": "Cats sleep near warm kitchen stoves.",
+      "guess": "stoves kitchen warm near sleep cats",
+      "expected": {
+        "score": 1.0,
+        "pct": 100,
+        "matchedCount": 6,
+        "totalCount": 6,
+        "orderScore": 0.0,
+        "matchedIndices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "name": "mockup_demo_guess",
+      "original": "My cat stole the neighbour's sandwich.",
+      "guess": "my hat rolled the label sandwich",
+      "expected": {
+        "score": 0.4,
+        "pct": 40,
+        "matchedCount": 2,
+        "totalCount": 5,
+        "orderScore": 1.0,
+        "matchedIndices": [
+          0,
+          5
+        ]
+      }
+    },
+    {
+      "name": "win_threshold_90_pct",
+      "original": "One two three four five six seven eight nine ten.",
+      "guess": "one two three four five six seven eight nine zero",
+      "expected": {
+        "score": 0.9,
+        "pct": 90,
+        "matchedCount": 9,
+        "totalCount": 10,
+        "orderScore": 1.0,
+        "matchedIndices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      }
+    },
+    {
+      "name": "below_win_threshold_83_pct",
+      "original": "She threw the heavy glass in the bin.",
+      "guess": "she throw heavy glass on the bin",
+      "expected": {
+        "score": 0.833333,
+        "pct": 83,
+        "matchedCount": 5,
+        "totalCount": 6,
+        "orderScore": 1.0,
+        "matchedIndices": [
+          0,
+          1,
+          3,
+          4,
+          7
+        ]
+      }
+    },
+    {
+      "name": "empty_guess",
+      "original": "My cat stole the sandwich.",
+      "guess": "",
+      "expected": {
+        "score": 0.0,
+        "pct": 0,
+        "matchedCount": 0,
+        "totalCount": 4,
+        "orderScore": 0.0,
+        "matchedIndices": []
+      }
+    },
+    {
+      "name": "buses_irregular_plural",
+      "original": "Two yellow buses stopped near town.",
+      "guess": "two yellow bus stop near town",
+      "expected": {
+        "score": 1.0,
+        "pct": 100,
+        "matchedCount": 6,
+        "totalCount": 6,
+        "orderScore": 1.0,
+        "matchedIndices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    }
+  ]
+}

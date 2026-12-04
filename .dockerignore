@@ -1,0 +1,15 @@
+.git
+.venv
+node_modules
+work
+dist
+coverage
+.env
+.env.*
+*.log
+__pycache__
+.pytest_cache
+.ruff_cache
+tests/
+Crossed Wires UI.html
+Broken Telephone Daily Spec.md

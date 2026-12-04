@@ -1,0 +1,148 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://crossedwires.game/schemas/puzzle.schema.json",
+  "title": "Crossed Wires Daily Puzzle",
+  "type": "object",
+  "required": [
+    "id",
+    "puzzleNumber",
+    "date",
+    "category",
+    "originalSentence",
+    "words",
+    "playableRounds",
+    "cleanAudioFile",
+    "playableAudioTotalBytes",
+    "rounds",
+    "reproducibility"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "puzzleNumber": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "category": {
+      "type": "string",
+      "minLength": 1
+    },
+    "originalSentence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "words": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "required": ["index", "text", "normalized", "isArticle"],
+        "additionalProperties": false,
+        "properties": {
+          "index": { "type": "integer", "minimum": 0 },
+          "text": { "type": "string", "minLength": 1 },
+          "normalized": { "type": "string" },
+          "isArticle": { "type": "boolean" }
+        }
+      }
+    },
+    "playableRounds": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "items": { "type": "integer", "minimum": 5, "maximum": 10 }
+    },
+    "cleanAudioFile": {
+      "type": "string",
+      "minLength": 1
+    },
+    "playableAudioTotalBytes": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 307200
+    },
+    "rounds": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "required": [
+          "round",
+          "audioFile",
+          "audioBytes",
+          "transcript",
+          "ttsVoice",
+          "sttModel",
+          "degradation"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "round": { "type": "integer", "minimum": 1, "maximum": 10 },
+          "audioFile": { "type": "string", "minLength": 1 },
+          "audioBytes": { "type": "integer", "minimum": 1 },
+          "transcript": { "type": "string" },
+          "ttsVoice": { "type": "string", "minLength": 1 },
+          "sttModel": { "type": "string", "enum": ["tiny", "base"] },
+          "degradation": {
+            "type": "object",
+            "required": [
+              "noiseDb",
+              "highpassHz",
+              "lowpassHz",
+              "sampleRate",
+              "codecBitrateKbps",
+              "speedFactor",
+              "pitchSemitones"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "noiseDb": { "type": "number" },
+              "highpassHz": { "type": "integer", "minimum": 50 },
+              "lowpassHz": { "type": "integer", "minimum": 1000 },
+              "sampleRate": { "type": "integer", "minimum": 4000 },
+              "codecBitrateKbps": { "type": "number", "minimum": 4 },
+              "speedFactor": { "type": "number", "minimum": 0.5, "maximum": 1.5 },
+              "pitchSemitones": { "type": "number", "minimum": -12, "maximum": 12 }
+            }
+          }
+        }
+      }
+    },
+    "reproducibility": {
+      "type": "object",
+      "required": [
+        "seed",
+        "configHash",
+        "configVersion",
+        "ttsEngineVersion",
+        "sttEngineVersion",
+        "degradeEngineVersion",
+        "solverCurve",
+        "generatedAtUtc"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "seed": { "type": "integer" },
+        "configHash": { "type": "string", "minLength": 8 },
+        "configVersion": { "type": "string", "minLength": 1 },
+        "ttsEngineVersion": { "type": "string", "minLength": 1 },
+        "sttEngineVersion": { "type": "string", "minLength": 1 },
+        "degradeEngineVersion": { "type": "string", "minLength": 1 },
+        "solverCurve": {
+          "type": "object",
+          "additionalProperties": { "type": "number", "minimum": 0, "maximum": 1 }
+        },
+        "generatedAtUtc": { "type": "string", "minLength": 10 }
+      }
+    }
+  }
+}

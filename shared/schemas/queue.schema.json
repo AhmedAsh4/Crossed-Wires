@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://crossedwires.game/schemas/queue.schema.json",
+  "title": "Crossed Wires 7-Day Buffer Queue",
+  "type": "object",
+  "required": [
+    "updatedAtUtc",
+    "targetCurve",
+    "targetSolveRate",
+    "bufferDays",
+    "activeQueue",
+    "archive",
+    "vetoed"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "updatedAtUtc": { "type": "string", "minLength": 10 },
+    "targetCurve": {
+      "type": "object",
+      "additionalProperties": { "type": "number", "minimum": 0, "maximum": 1 }
+    },
+    "targetSolveRate": { "type": "number", "minimum": 0, "maximum": 1 },
+    "bufferDays": { "type": "integer", "minimum": 1 },
+    "activeQueue": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["date", "puzzleNumber", "puzzlePath", "status"],
+        "additionalProperties": false,
+        "properties": {
+          "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+          "puzzleNumber": { "type": "integer", "minimum": 1 },
+          "puzzlePath": { "type": "string", "minLength": 1 },
+          "status": { "type": "string", "enum": ["queued", "published"] }
+        }
+      }
+    },
+    "archive": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["date", "puzzleNumber", "puzzlePath"],
+        "additionalProperties": false,
+        "properties": {
+          "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+          "puzzleNumber": { "type": "integer", "minimum": 1 },
+          "puzzlePath": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "vetoed": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["originalDate", "vetoedAtUtc", "reason", "originalSentence"],
+        "additionalProperties": false,
+        "properties": {
+          "originalDate": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+          "vetoedAtUtc": { "type": "string", "minLength": 10 },
+          "reason": { "type": "string" },
+          "originalSentence": { "type": "string" }
+        }
+      }
+    }
+  }
+}
