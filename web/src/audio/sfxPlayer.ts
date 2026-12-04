@@ -103,6 +103,9 @@ export class SfxPlayer {
           const arr = await res.arrayBuffer();
           const buf = await ctx.decodeAudioData(arr);
           this.buffers.set(name, buf);
+          if (name === "ring" && this.ringing && !this.muted && !this.ringSource) {
+            this.startRingAudio();
+          }
         } catch {
           // Graceful fallback to synthesized Web Audio tones when Opus decoding is unavailable
         }
@@ -136,7 +139,7 @@ export class SfxPlayer {
       if (this.ringing && !this.muted) {
         this.playRingToneBurst();
       }
-    }, 1400);
+    }, 3600);
   }
 
   private stopRingAudio(): void {
@@ -180,20 +183,24 @@ export class SfxPlayer {
     if (!ctx) return;
     try {
       const now = ctx.currentTime;
-      const gain = ctx.createGain();
-      gain.gain.setValueAtTime(0.001, now);
-      gain.gain.linearRampToValueAtTime(0.12, now + 0.03);
-      gain.gain.setValueAtTime(0.12, now + 0.72);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.85);
-      gain.connect(ctx.destination);
-
-      for (const freq of [440, 480]) {
-        const osc = ctx.createOscillator();
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(freq, now);
-        osc.connect(gain);
-        osc.start(now);
-        osc.stop(now + 0.86);
+      for (const burstStart of [0.02, 0.72]) {
+        const burstEnd = burstStart + 0.44;
+        let step = 0;
+        for (let t = burstStart; t <= burstEnd; t += 0.025) {
+          const hit = now + t;
+          const freq = step % 2 === 0 ? 2060 : 2340;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(freq, hit);
+          gain.gain.setValueAtTime(0.08, hit);
+          gain.gain.exponentialRampToValueAtTime(0.001, hit + 0.055);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(hit);
+          osc.stop(hit + 0.06);
+          step += 1;
+        }
       }
     } catch {
       // Ignore Web Audio errors in restricted environments
