@@ -1,0 +1,166 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NODE_VERSION: "24"
+  PYTHON_VERSION: "3.12"
+
+jobs:
+  factory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: Install system audio tools
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg sox
+      - name: Install factory
+        run: pip install -e "factory[dev]"
+      - run: ruff check factory
+      - run: pytest factory/tests
+
+  game-core:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: game-core
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: game-core/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      # Includes the shared parity vectors the factory scorer also checks
+      - run: npm test
+      - run: npm run build
+
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: |
+            game-core/package-lock.json
+            web/package-lock.json
+      - name: Build game-core
+        run: npm --prefix game-core ci && npm --prefix game-core run build
+      - run: npm --prefix web ci
+      - run: npm --prefix web run typecheck
+      - run: npm --prefix web test
+      - run: npm --prefix web run build
+      - name: Install Playwright Chromium
+        working-directory: web
+        run: npx playwright install --with-deps chromium
+      - name: End-to-end
+        working-directory: web
+        run: npm run test:e2e
+      - name: Sloplint (0 FAIL, 0 WARN)
+        # ponytail: sloplint ships with the Hallmark skill, not with this repo. Drop the
+        # script at tools/sloplint.mjs to make this gate run in CI.
+        run: |
+          if [ ! -f tools/sloplint.mjs ]; then
+            echo "::notice::tools/sloplint.mjs not present; sloplint runs locally only"
+            exit 0
+          fi
+          node tools/sloplint.mjs web/src/styles/tokens.css web/src/styles/app.css \
+            web/src/styles/ops.css --genre atmospheric --scope app
+
+  worker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: worker
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          # node:sqlite backs the local D1 shim in the tests
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: worker/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      # Includes the migration (applied twice: idempotent) and stats.schema.json checks
+      - run: npm test
+
+  kind-integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    needs: [factory]
+    env:
+      KIND_VERSION: v0.27.0
+      IMAGE_PREFIX: local/crossed-wires
+      IMAGE_TAG: ci
+      RUN_DATE: "2026-12-05"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: Install factory CLI
+        run: pip install -e "factory[publish]"
+      - uses: docker/setup-buildx-action@v3
+      # Exposes the Actions cache token so plain `docker buildx` can use type=gha
+      - uses: crazy-max/ghaction-github-runtime@v3
+      - name: Build the six stage images (no model downloads; mock mode needs none)
+        run: |
+          for stage in sentence-gen tts degrade stt solver select-publish; do
+            docker buildx build --load \
+              --cache-from "type=gha,scope=ci-${stage}" \
+              --cache-to "type=gha,mode=max,scope=ci-${stage}" \
+              --build-arg SKIP_VOICE_DOWNLOAD=1 --build-arg SKIP_MODEL_DOWNLOAD=1 \
+              -f "images/${stage}/Dockerfile" -t "${IMAGE_PREFIX}/${stage}:${IMAGE_TAG}" .
+          done
+      - name: Create kind cluster and load the images
+        run: |
+          curl -fsSLo kind "https://kind.sigs.k8s.io/dl/${KIND_VERSION}/kind-linux-amd64"
+          chmod +x kind && sudo mv kind /usr/local/bin/kind
+          kind create cluster --name cw --wait 120s
+          for stage in sentence-gen tts degrade stt solver select-publish; do
+            kind load docker-image --name cw "${IMAGE_PREFIX}/${stage}:${IMAGE_TAG}"
+          done
+      - name: Stage the live queue for the run
+        run: crossed-wires seed-publish --out "$RUNNER_TEMP/seed"
+      - name: Run the factory end to end (mock mode)
+        # Seed and candidate count are the pair the staged-run unit test proves publishable
+        run: |
+          python k8s/driver.py --run-id ci --mode mock --candidates 4 --parallelism 4 \
+            --date "$RUN_DATE" --seed 20261204 --publish-count 1 \
+            --image-prefix "$IMAGE_PREFIX" --image-tag "$IMAGE_TAG" --image-pull-policy Never \
+            --storage-class standard --seed-dir "$RUNNER_TEMP/seed" \
+            --export-dir "$RUNNER_TEMP/export" --export-subpath . \
+            --status-file "$RUNNER_TEMP/status.json" --job-timeout 600
+      - name: Verify every stage output, schema, audio budget and solver curve
+        run: crossed-wires verify-run --work-dir "$RUNNER_TEMP/export/work"
+      - name: Sync into the checkout as the nightly does (validated, all-or-nothing)
+        run: |
+          crossed-wires sync-publish --export-dir "$RUNNER_TEMP/export/work/publish" \
+            --today "$RUN_DATE"
+          git status --short
+      - name: Cluster diagnostics
+        if: failure()
+        run: |
+          kubectl get all -A || true
+          kubectl get events -A --sort-by=.lastTimestamp | tail -50 || true

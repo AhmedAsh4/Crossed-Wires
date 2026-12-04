@@ -1,0 +1,239 @@
+name: Nightly factory
+
+on:
+  schedule:
+    - cron: "17 2 * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Engine mode (scheduled runs are always real)"
+        type: choice
+        options: [real, hybrid, mock]
+        default: real
+      candidates:
+        description: "Candidate sentences (1-20; 18 leaves one Gemini call for solving)"
+        type: string
+        default: "18"
+      date:
+        description: "Treat this UTC day as today (YYYY-MM-DD); empty = now"
+        type: string
+        default: ""
+      dry_run:
+        description: "Run and validate everything, but do not commit or push"
+        type: boolean
+        default: false
+      backfill_days:
+        description: "Publish this many days at once (0 = fill the 7-day buffer deficit)"
+        type: string
+        default: "0"
+
+permissions:
+  contents: read
+
+# Shared with veto-puzzle.yml: one writer to publish/queue.json at a time
+concurrency:
+  group: publish-queue
+  cancel-in-progress: false
+
+jobs:
+  factory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 54
+    permissions:
+      contents: write
+    outputs:
+      stage: ${{ steps.report.outputs.stage }}
+      buffer: ${{ steps.report.outputs.buffer }}
+      day: ${{ steps.report.outputs.day }}
+    env:
+      MODE: ${{ inputs.mode || 'real' }}
+      CANDIDATES: ${{ inputs.candidates || '18' }}
+      DATE_INPUT: ${{ inputs.date }}
+      DRY_RUN: ${{ inputs.dry_run && 'true' || 'false' }}
+      BACKFILL: ${{ inputs.backfill_days || '0' }}
+      K3D_VERSION: v5.8.3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install factory CLI
+        run: |
+          echo "STAGE_FILE=$RUNNER_TEMP/stage" >> "$GITHUB_ENV"
+          echo setup > "$RUNNER_TEMP/stage"
+          pip install -e "factory[publish]"
+
+      - name: Validate inputs
+        run: |
+          case "$MODE" in real|hybrid|mock) ;; *) echo "::error::bad mode"; exit 1 ;; esac
+          if ! [[ "$CANDIDATES" =~ ^[0-9]+$ ]] || (( CANDIDATES < 1 || CANDIDATES > 20 )); then
+            echo "::error::candidates must be 1-20"; exit 1
+          fi
+          if ! [[ "$BACKFILL" =~ ^[0-9]+$ ]] || (( BACKFILL > 7 )); then
+            echo "::error::backfill_days must be 0-7"; exit 1
+          fi
+          if [ -n "$DATE_INPUT" ]; then
+            [[ "$DATE_INPUT" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] \
+              || { echo "::error::date must be YYYY-MM-DD"; exit 1; }
+            echo "TODAY=$DATE_INPUT" >> "$GITHUB_ENV"
+          else
+            echo "TODAY=$(date -u +%F)" >> "$GITHUB_ENV"
+          fi
+
+      - name: Require the Gemini key in real mode
+        if: env.MODE == 'real'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ -z "$GEMINI_API_KEY" ]; then
+            echo "::error::GEMINI_API_KEY repository secret is not set"
+            exit 1
+          fi
+
+      - name: Plan the run (first open day, per-date seed, publish count)
+        run: |
+          echo plan > "$STAGE_FILE"
+          crossed-wires plan-nightly --today "$TODAY" > "$RUNNER_TEMP/plan.json"
+          first=$(jq -r .firstSlot "$RUNNER_TEMP/plan.json")
+          count=$(jq -r .publishCount "$RUNNER_TEMP/plan.json")
+          if (( BACKFILL > 0 )); then count=$BACKFILL; fi
+          echo "FIRST_SLOT=$first" >> "$GITHUB_ENV"
+          echo "PUBLISH_COUNT=$count" >> "$GITHUB_ENV"
+          jq '{todayUtc, firstSlot, seed, publishCount, runway: .buffer.runwayDays}' \
+            "$RUNNER_TEMP/plan.json"
+
+      - name: Calibrate from yesterday's players (neutral if stats are off or down)
+        env:
+          STATS_API_URL: ${{ vars.STATS_API_URL }}
+        run: |
+          echo calibration > "$STAGE_FILE"
+          crossed-wires fetch-calibration --url "${STATS_API_URL:-}" --today "$TODAY" \
+            > "$RUNNER_TEMP/calibration.json"
+          rate=$(jq -r '.solveRate // empty' "$RUNNER_TEMP/calibration.json")
+          plays=$(jq -r '.plays // 0' "$RUNNER_TEMP/calibration.json")
+          echo "CAL_RATE=$rate" >> "$GITHUB_ENV"
+          echo "CAL_PLAYS=$plays" >> "$GITHUB_ENV"
+          jq '{date, solveRate, plays, source}' "$RUNNER_TEMP/calibration.json"
+
+      - name: Stage the live queue and used sentences for the cluster
+        run: |
+          echo seed > "$STAGE_FILE"
+          crossed-wires seed-publish --out "$RUNNER_TEMP/seed"
+
+      - name: Create k3d cluster
+        run: |
+          echo cluster > "$STAGE_FILE"
+          curl -fsSLo k3d \
+            "https://github.com/k3d-io/k3d/releases/download/${K3D_VERSION}/k3d-linux-amd64"
+          chmod +x k3d && sudo mv k3d /usr/local/bin/k3d
+          k3d cluster create cw --no-lb --wait --timeout 180s \
+            --k3s-arg "--disable=traefik@server:0"
+
+      - name: Run the factory
+        timeout-minutes: 45
+        env:
+          # Only this step sees the key; the driver hands it to the per-run Secret on stdin
+          GEMINI_API_KEY: ${{ inputs.mode != 'hybrid' && inputs.mode != 'mock' && secrets.GEMINI_API_KEY || '' }}
+        run: |
+          echo factory > "$STAGE_FILE"
+          cal=()
+          if [ -n "$CAL_RATE" ]; then
+            cal=(--yesterday-solve-rate "$CAL_RATE" --yesterday-plays "$CAL_PLAYS")
+          fi
+          python k8s/driver.py --run-id "n${GITHUB_RUN_ID}" --mode "$MODE" \
+            --candidates "$CANDIDATES" --parallelism 4 \
+            --date "$FIRST_SLOT" --publish-count "$PUBLISH_COUNT" "${cal[@]}" \
+            --image-prefix "ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/crossed-wires" \
+            --image-tag latest --storage-class local-path \
+            --seed-dir "$RUNNER_TEMP/seed" --export-dir "$RUNNER_TEMP/export" \
+            --status-file "$RUNNER_TEMP/status.json" --job-timeout 900 --cleanup
+
+      - name: Validate and sync the new days into the repo
+        run: |
+          echo sync > "$STAGE_FILE"
+          set +e
+          crossed-wires sync-publish --export-dir "$RUNNER_TEMP/export/publish" \
+            --today "$TODAY" > "$RUNNER_TEMP/sync.json"
+          code=$?
+          set -e
+          jq '{synced, added, error, runway: .buffer.runwayDays}' "$RUNNER_TEMP/sync.json"
+          if [ "$code" = 3 ]; then
+            echo select-publish > "$STAGE_FILE"
+            echo "::error::no candidate passed acceptance; nothing to publish"
+          fi
+          exit "$code"
+
+      - name: Commit and push
+        if: env.DRY_RUN != 'true'
+        run: |
+          echo push > "$STAGE_FILE"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add publish/queue.json web/public/puzzles
+          days=$(jq -r '[.added[].date] | join(", ")' "$RUNNER_TEMP/sync.json")
+          git commit -m "chore(puzzles): publish ${days} [nightly]"
+          git pull --rebase origin master
+          git push origin HEAD:master
+
+      - name: Dry run summary
+        if: env.DRY_RUN == 'true'
+        run: git status --short
+
+      - name: Report stage and buffer
+        id: report
+        if: always()
+        run: |
+          stage=$(cat "$RUNNER_TEMP/stage" 2>/dev/null || echo setup)
+          status="$RUNNER_TEMP/status.json"
+          if [ -f "$status" ] && [ "$(jq -r .ok "$status")" = false ]; then
+            stage=$(jq -r '.failedStage // "factory"' "$status")
+          fi
+          # Only a plain stage name leaves this job: never a message, URL or value
+          [[ "$stage" =~ ^[a-z0-9-]{1,40}$ ]] || stage=unknown
+          day="${TODAY:-$(date -u +%F)}"
+          buffer=$(crossed-wires buffer-status --today "$day" | jq -r .runwayDays || true)
+          [[ "$buffer" =~ ^[0-9]+$ ]] || buffer="?"
+          {
+            echo "stage=$stage"
+            echo "buffer=$buffer"
+            echo "day=$day"
+          } >> "$GITHUB_OUTPUT"
+
+  alert:
+    needs: factory
+    if: always() && needs.factory.result != 'success' && needs.factory.result != 'skipped'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - name: Open or update the factory-alert issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RESULT: ${{ needs.factory.result }}
+          STAGE: ${{ needs.factory.outputs.stage || 'unknown (timed out or cancelled)' }}
+          BUFFER: ${{ needs.factory.outputs.buffer || '?' }}
+          DAY: ${{ needs.factory.outputs.day }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh label create factory-alert --color B60205 \
+            --description "Nightly puzzle factory failed" --force
+          body=$(printf '%s\n' \
+            "Nightly factory run ${RESULT} for UTC day ${DAY:-?}." \
+            "" \
+            "- Run: ${RUN_URL}" \
+            "- Failed stage: \`${STAGE}\`" \
+            "- Buffer: ${BUFFER} day(s) of fresh puzzles left (target 7)." \
+            "" \
+            "At 0 days the site replays the newest earlier puzzle under archive rules." \
+            "See docs/PUBLISHING.md for recovery and backfill.")
+          existing=$(gh issue list --label factory-alert --state open \
+            --json number --jq '.[0].number // empty')
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body "$body"
+          else
+            gh issue create --title "Nightly factory failed" --label factory-alert --body "$body"
+          fi
