@@ -21,3 +21,9 @@ work/
 .env.*
 !.env.example
 *.log
+
+# Cloudflare / test output / private tuning log
+.wrangler/
+test-results/
+playwright-report/
+tuning/*.jsonl

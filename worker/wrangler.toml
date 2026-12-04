@@ -1,0 +1,20 @@
+# Crossed Wires stats Worker. Workers Free + D1 Free only: no paid plan, no billing.
+# Over a free limit, Cloudflare refuses requests instead of charging, and the game
+# never waits on this Worker, so players notice nothing.
+name = "crossed-wires-stats"
+main = "src/index.ts"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+[vars]
+# Pages origins allowed to post completions (comma-separated, no trailing slash)
+ALLOWED_ORIGINS = "https://crossed-wires.pages.dev"
+# D1 rows written per UTC day: sample 1 in 10 above 80%, stop above 95% (free: 100,000)
+WRITE_BUDGET_PER_DAY = "80000"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "crossed-wires-stats"
+# Paste the id printed by `npx wrangler d1 create crossed-wires-stats` (see docs/PUBLISHING.md)
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
