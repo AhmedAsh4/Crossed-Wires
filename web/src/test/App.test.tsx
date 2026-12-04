@@ -12,6 +12,7 @@ import {
   type PuzzleIndex,
 } from "@crossed-wires/game-core";
 import App from "../App";
+import { trimSilence } from "../audio/micCapture";
 
 const PUBLIC_PUZZLES_DIR = path.resolve(__dirname, "../../public/puzzles");
 const INDEX_JSON = JSON.parse(
@@ -26,7 +27,8 @@ const PUZZLE_2026_12_03 = JSON.parse(
 
 function installFixtureFetch() {
   vi.spyOn(globalThis, "fetch").mockImplementation(async (input) => {
-    const url = typeof input === "string" ? input : input instanceof URL ? input.toString() : input.url;
+    const url =
+      typeof input === "string" ? input : input instanceof URL ? input.toString() : input.url;
     if (url.endsWith("puzzles/index.json")) {
       return new Response(JSON.stringify(INDEX_JSON), {
         status: 200,
@@ -49,6 +51,25 @@ function installFixtureFetch() {
   });
 }
 
+describe("trimSilence helper", () => {
+  it("strips leading and trailing silence while preserving speech margin", () => {
+    const sr = 16000;
+    const samples = new Float32Array(sr * 3);
+    // Insert speech burst between 1.0s and 1.5s
+    for (let i = sr; i < Math.floor(sr * 1.5); i += 1) {
+      samples[i] = 0.25;
+    }
+    const trimmed = trimSilence(samples, sr);
+    expect(trimmed.length).toBeLessThan(sr * 1.2);
+    expect(trimmed.length).toBeGreaterThan(sr * 0.5);
+  });
+
+  it("caps pure silence to 0.5 seconds", () => {
+    const samples = new Float32Array(16000 * 2);
+    expect(trimSilence(samples, 16000).length).toBe(8000);
+  });
+});
+
 describe("Crossed Wires UI", () => {
   beforeEach(() => {
     cleanup();
@@ -69,7 +90,7 @@ describe("Crossed Wires UI", () => {
     expect(window.HTMLMediaElement.prototype.play).not.toHaveBeenCalled();
   });
 
-  it("plays daily call end-to-end with typed guesses, reveals words + category after guess 3, and shares spoiler-free result", async () => {
+  it("plays daily call end-to-end with typed guesses, explains Call Log clearly, and shares spoiler-free result", async () => {
     const user = userEvent.setup();
     render(<App />);
 
@@ -82,48 +103,56 @@ describe("Crossed Wires UI", () => {
     await user.click(await screen.findByRole("button", { name: "Start today's call" }));
     expect(screen.getByRole("button", { name: "Pick up" })).toBeInTheDocument();
 
-    await user.click(screen.getByRole("button", { name: "Pick up" }));
+    await user.click(screen.getByRole("button", { name: "Pick up handset" }));
     expect(screen.getByRole("button", { name: "Pause round 10" })).toBeInTheDocument();
     expect(screen.getByRole("img", { name: "Guess 1 of 6" })).toBeInTheDocument();
 
     const slotsGroup = screen.getByLabelText("Word slots");
     expect(within(slotsGroup).getAllByLabelText(/Word \d+ blank/)).toHaveLength(6);
 
-    const input = screen.getByLabelText("Your guess");
+    const input = screen.getByRole("textbox", { name: "Your guess" });
 
-    // Guess 1: match "my" -> reveals first slot, advances to round 9 / guess 2
     await user.type(input, "my hat{enter}");
     expect(within(slotsGroup).getByText("My")).toBeInTheDocument();
     expect(screen.getByRole("img", { name: "Guess 2 of 6" })).toBeInTheDocument();
-    expect(screen.queryByText("Animals")).not.toBeInTheDocument();
+    expect(screen.queryByLabelText("Category hint: Animals")).not.toBeInTheDocument();
 
-    // Guess 2: match "cat" -> advances to round 8 / guess 3
     await user.type(input, "cat{enter}");
     expect(within(slotsGroup).getByText("cat")).toBeInTheDocument();
     expect(screen.getByRole("img", { name: "Guess 3 of 6" })).toBeInTheDocument();
-    expect(screen.queryByText("Animals")).not.toBeInTheDocument();
+    expect(screen.queryByLabelText("Category hint: Animals")).not.toBeInTheDocument();
 
-    // Guess 3: match "stole" -> unlocks category chip "Animals" after guess 3
     await user.type(input, "stole{enter}");
     expect(within(slotsGroup).getByText("stole")).toBeInTheDocument();
-    expect(screen.getByText("Animals")).toBeInTheDocument();
+    expect(screen.getByLabelText("Category hint: Animals")).toBeInTheDocument();
     expect(screen.getByRole("img", { name: "Guess 4 of 6" })).toBeInTheDocument();
 
-    // Guess 4: full winning sentence
     await user.type(input, "my cat stole the neighbour's sandwich{enter}");
-    expect(await screen.findByRole("heading", { name: "Line cleared in 4 guesses" })).toBeInTheDocument();
+    expect(
+      await screen.findByRole("heading", { name: "Line cleared in 4 guesses" })
+    ).toBeInTheDocument();
     expect(screen.getByText("My cat stole the neighbour's sandwich.")).toBeInTheDocument();
 
-    const scoresList = screen.getByLabelText("Guess scores");
-    expect(within(scoresList).getByText("R10")).toBeInTheDocument();
-    expect(within(scoresList).getByText("R07")).toBeInTheDocument();
+    const callLog = screen.getByLabelText("Guess scores");
+    expect(within(callLog).getByText("Word match (90% wins)")).toBeInTheDocument();
+    expect(within(callLog).getByText("Try 1")).toBeInTheDocument();
+    expect(within(callLog).getByText("Round 10")).toBeInTheDocument();
+    expect(within(callLog).getByText("\u201Cmy hat\u201D")).toBeInTheDocument();
+    expect(within(callLog).getAllByText("1/5 words").length).toBeGreaterThanOrEqual(1);
+    expect(within(callLog).getByText("Try 4")).toBeInTheDocument();
+    expect(within(callLog).getByText("Round 7")).toBeInTheDocument();
+    expect(within(callLog).getByText("5/5 words")).toBeInTheDocument();
+    expect(within(callLog).getByText("100%")).toBeInTheDocument();
 
-    // Share result uses game-core formatter without spoilers
     let expectedState = createInitialState(PUZZLE_2026_12_04);
     expectedState = gameReducer(expectedState, { type: "START_CALL" }, PUZZLE_2026_12_04);
     expectedState = gameReducer(expectedState, { type: "PICK_UP" }, PUZZLE_2026_12_04);
     for (const g of ["my hat", "cat", "stole", "my cat stole the neighbour's sandwich"]) {
-      expectedState = gameReducer(expectedState, { type: "SET_DRAFT_GUESS", text: g }, PUZZLE_2026_12_04);
+      expectedState = gameReducer(
+        expectedState,
+        { type: "SET_DRAFT_GUESS", text: g },
+        PUZZLE_2026_12_04
+      );
       expectedState = gameReducer(expectedState, { type: "SUBMIT_GUESS" }, PUZZLE_2026_12_04);
     }
     const expectedShare = formatShareResult(expectedState, PUZZLE_2026_12_04);
@@ -141,7 +170,7 @@ describe("Crossed Wires UI", () => {
     await user.click(await screen.findByRole("button", { name: "Start today's call" }));
     await user.click(screen.getByRole("button", { name: "Pick up" }));
 
-    const input = screen.getByLabelText("Your guess");
+    const input = screen.getByRole("textbox", { name: "Your guess" });
     for (let i = 0; i < 6; i += 1) {
       await user.type(input, "completely unrelated guess{enter}");
     }
@@ -158,11 +187,10 @@ describe("Crossed Wires UI", () => {
     await user.click(await screen.findByRole("button", { name: "Start today's call" }));
     await user.click(screen.getByRole("button", { name: "Pick up" }));
 
-    await user.click(screen.getByRole("button", { name: "Say your guess" }));
-    const input = screen.getByLabelText("Your guess") as HTMLInputElement;
+    await user.click(screen.getByRole("button", { name: /Say your guess/ }));
+    const input = screen.getByRole("textbox", { name: "Your guess" }) as HTMLInputElement;
     expect(input.value).toBe("my cat stole the neighbor");
 
-    // Player edits transcript before dialing it in
     await user.type(input, " sandwich");
     await user.click(screen.getByRole("button", { name: "Dial it in" }));
 
@@ -182,14 +210,14 @@ describe("Crossed Wires UI", () => {
     await user.click(screen.getByRole("button", { name: "Start today's call" }));
     await user.click(screen.getByRole("button", { name: "Pick up" }));
 
-    const input = screen.getByLabelText("Your guess");
+    const input = screen.getByRole("textbox", { name: "Your guess" });
     await user.type(input, "my cat{enter}");
     await user.type(input, "stole{enter}");
     await user.type(input, "sandwich{enter}");
 
     const slotsGroup = screen.getByLabelText("Word slots");
     expect(within(slotsGroup).getAllByLabelText(/Word \d+ blank/)).toHaveLength(6);
-    expect(screen.queryByText("Animals")).not.toBeInTheDocument();
+    expect(screen.queryByLabelText("Category hint: Animals")).not.toBeInTheDocument();
   });
 
   it("persists mute preference across remounts", async () => {
@@ -216,7 +244,10 @@ describe("Crossed Wires UI", () => {
 
     await user.click(await screen.findByRole("button", { name: "Start today's call" }));
     await user.click(screen.getByRole("button", { name: "Pick up" }));
-    await user.type(screen.getByLabelText("Your guess"), "my cat stole the neighbour's sandwich{enter}");
+    await user.type(
+      screen.getByRole("textbox", { name: "Your guess" }),
+      "my cat stole the neighbour's sandwich{enter}"
+    );
 
     await user.click(await screen.findByRole("button", { name: "Hear the whole chain" }));
     const chainRegion = screen.getByRole("region", { name: "Full chain replay" });
@@ -248,11 +279,13 @@ describe("Crossed Wires UI", () => {
     await user.click(screen.getByRole("button", { name: "Start archive call" }));
     await user.click(screen.getByRole("button", { name: "Pick up" }));
     await user.type(
-      screen.getByLabelText("Your guess"),
+      screen.getByRole("textbox", { name: "Your guess" }),
       "the baker dropped fresh cinnamon rolls{enter}"
     );
 
-    expect(await screen.findByRole("heading", { name: "Line cleared in 1 guess" })).toBeInTheDocument();
+    expect(
+      await screen.findByRole("heading", { name: "Line cleared in 1 guess" })
+    ).toBeInTheDocument();
     expect(screen.getByText("The baker dropped fresh cinnamon rolls.")).toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: "Your stats" }));

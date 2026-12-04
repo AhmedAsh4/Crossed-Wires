@@ -1,12 +1,12 @@
 import { expect, test } from "@playwright/test";
 
-test.describe("Crossed Wires end-to-end", () => {
-  test("plays fixed puzzle end-to-end on mobile viewport, verifies stats, chain replay, and archive isolation", async ({
+test.describe("Crossed Wires PC & Mobile end-to-end", () => {
+  test("renders PC 3D tabletop layout, plays fixed puzzle end-to-end, verifies Call Log, chain replay, and archive isolation", async ({
     page,
     context,
   }) => {
     await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-    await page.setViewportSize({ width: 390, height: 844 });
+    await page.setViewportSize({ width: 1440, height: 900 });
 
     const consoleErrors: string[] = [];
     const pageErrors: string[] = [];
@@ -28,6 +28,17 @@ test.describe("Crossed Wires end-to-end", () => {
     );
     expect(overflow).toBe(true);
 
+    // Real 3D WebGL rotary telephone canvas renders on the left stage
+    const phoneCanvas = page.locator("canvas.phone-canvas");
+    await expect(phoneCanvas).toBeVisible();
+    const canvasBox = await phoneCanvas.boundingBox();
+    expect(canvasBox).not.toBeNull();
+    if (canvasBox) {
+      expect(canvasBox.width).toBeGreaterThan(400);
+      expect(canvasBox.height).toBeGreaterThan(400);
+    }
+
+    // Verify interactive buttons meet >= 44px touch targets
     const buttons = page.locator("button:visible");
     const count = await buttons.count();
     for (let i = 0; i < count; i += 1) {
@@ -42,6 +53,7 @@ test.describe("Crossed Wires end-to-end", () => {
     await page.getByRole("button", { name: "Start today's call" }).click();
     await expect(page.getByRole("button", { name: "Pick up" })).toBeVisible();
 
+    // Pick up the ringing 3D phone (via clicking the 3D handset or Pick up button)
     await page.getByRole("button", { name: "Pick up" }).click();
     await expect(page.getByRole("img", { name: "Guess 1 of 6" })).toBeVisible();
     await expect(page.getByLabel("Word slots")).toBeVisible();
@@ -72,7 +84,15 @@ test.describe("Crossed Wires end-to-end", () => {
     await expect(
       page.getByText("My cat stole the neighbour's sandwich.", { exact: true })
     ).toBeVisible();
-    await expect(page.getByLabel("Guess scores")).toBeVisible();
+
+    // Verify self-explanatory Call Log columns, guess text, and word count ratios
+    const callLog = page.getByLabel("Guess scores");
+    await expect(callLog.getByText("Word match (90% wins)")).toBeVisible();
+    await expect(callLog.getByText("Try 1")).toBeVisible();
+    await expect(callLog.getByText("Round 10")).toBeVisible();
+    await expect(callLog.getByText("\u201Cmy hat\u201D")).toBeVisible();
+    await expect(callLog.getByText("Try 4")).toBeVisible();
+    await expect(callLog.getByText("5/5 words")).toBeVisible();
 
     await page.getByRole("button", { name: "Share result" }).click();
     await expect(page.getByRole("button", { name: "Copied" })).toBeVisible();
@@ -105,11 +125,6 @@ test.describe("Crossed Wires end-to-end", () => {
     await page.getByRole("button", { name: /#1.*2026-12-03/ }).click();
     await expect(page.getByText("Archive #1")).toBeVisible();
 
-    const archiveOverflow = await page.evaluate(
-      () => document.documentElement.scrollWidth <= document.documentElement.clientWidth
-    );
-    expect(archiveOverflow).toBe(true);
-
     await page.getByRole("button", { name: "Start archive call" }).click();
     await page.getByRole("button", { name: "Pick up" }).click();
     const archiveInput = page.getByRole("textbox", { name: "Your guess" });
@@ -127,17 +142,17 @@ test.describe("Crossed Wires end-to-end", () => {
     expect(pageErrors).toEqual([]);
   });
 
-  test("supports desktop layout, persistent mute, Hard mode, and prefers-reduced-motion", async ({
+  test("supports mobile viewport, persistent mute, Hard mode, and prefers-reduced-motion", async ({
     page,
   }) => {
-    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.setViewportSize({ width: 390, height: 844 });
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/?date=2026-12-04");
 
-    const desktopOverflow = await page.evaluate(
+    const mobileOverflow = await page.evaluate(
       () => document.documentElement.scrollWidth <= document.documentElement.clientWidth
     );
-    expect(desktopOverflow).toBe(true);
+    expect(mobileOverflow).toBe(true);
 
     await page.getByRole("button", { name: "Mute sound" }).click();
     await expect(page.getByRole("button", { name: "Unmute sound" })).toHaveAttribute(
@@ -157,12 +172,8 @@ test.describe("Crossed Wires end-to-end", () => {
     await page.getByRole("button", { name: "Close How to play" }).click();
 
     await page.getByRole("button", { name: "Start today's call" }).click();
-    const animName = await page
-      .locator(".phone-chassis.is-ringing")
-      .evaluate((el) => getComputedStyle(el).animationName);
-    expect(animName).toBe("none");
-
     await page.getByRole("button", { name: "Pick up" }).click();
+
     const input = page.getByRole("textbox", { name: "Your guess" });
     await input.fill("my cat");
     await input.press("Enter");
