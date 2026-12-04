@@ -9,9 +9,9 @@
   "scripts": {
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "migrate:local": "wrangler d1 migrations apply crossed-wires-stats --local",
-    "migrate:remote": "wrangler d1 migrations apply crossed-wires-stats --remote",
-    "deploy": "wrangler deploy"
+    "migrate:local": "npx --yes wrangler@4 d1 migrations apply crossed-wires-stats --local",
+    "migrate:remote": "npx --yes wrangler@4 d1 migrations apply crossed-wires-stats --remote",
+    "deploy": "npx --yes wrangler@4 deploy"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",
