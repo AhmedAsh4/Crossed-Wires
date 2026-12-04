@@ -67,6 +67,9 @@ describe("Crossed Wires UI", () => {
     cleanup();
     vi.restoreAllMocks();
     window.localStorage.clear();
+    // Fixtures run on #2's day; only Date is faked so audio and UI timers stay real
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-12-04T12:00:00Z"));
     window.history.replaceState({}, "", "/?date=2026-12-04");
     vi.spyOn(window.HTMLMediaElement.prototype, "play").mockResolvedValue(undefined);
     installFixtureFetch();
@@ -298,4 +301,55 @@ describe("Crossed Wires UI", () => {
     expect(statValues[0]?.textContent).toBe("0");
     expect(statValues[2]?.textContent).toBe("0");
   });
+
+  it("refuses a shared link to a day not yet played", async () => {
+    vi.setSystemTime(new Date("2026-12-03T12:00:00Z"));
+    render(<App />);
+    await expectTodaysCall();
+    expect(screen.queryByRole("button", { name: "Back to today" })).not.toBeInTheDocument();
+    expect(window.location.search).not.toContain("2026-12-04");
+  });
+
+  it("replays the newest call under archive rules when today has no puzzle", async () => {
+    vi.setSystemTime(new Date("2026-12-06T12:00:00Z"));
+    window.history.replaceState({}, "", "/");
+    render(<App />);
+    expect(await screen.findByRole("button", { name: "Start archive call" })).toBeInTheDocument();
+    // No new UI: no way back to a "today" that does not exist
+    expect(screen.queryByRole("button", { name: "Back to today" })).not.toBeInTheDocument();
+    expect(window.location.search).toBe("");
+  });
+
+  it("previews an upcoming call for blind tuning without saving or counting it", async () => {
+    vi.setSystemTime(new Date("2026-12-03T12:00:00Z"));
+    window.history.replaceState({}, "", "/?preview=1&date=2026-12-04");
+    const user = userEvent.setup();
+    render(<App />);
+    const writeTextSpy = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: { writeText: writeTextSpy },
+    });
+
+    await user.click(await screen.findByRole("button", { name: "Start archive call" }));
+    expect(screen.queryByText("My cat stole the neighbour's sandwich.")).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Pick up" }));
+    await user.type(firstBlank(), "my hat{enter}");
+    await user.type(firstBlank(), "my cat stole the neighbour's sandwich{enter}");
+    expect(
+      await screen.findByRole("heading", { name: "Line cleared in 2 guesses" })
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/^Streak/)).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: "Copy tuning line" }));
+    const line = JSON.parse(String(writeTextSpy.mock.calls.at(-1)?.[0]));
+    expect(line).toMatchObject({ date: "2026-12-04", puzzleNumber: 2, won: true });
+    expect(line.attemptScores).toHaveLength(2);
+    expect(JSON.stringify(line)).not.toContain("hat");
+    expect(Object.keys(window.localStorage).some((k) => k.includes("2026-12-04"))).toBe(false);
+  });
 });
+
+async function expectTodaysCall(): Promise<void> {
+  expect(await screen.findByRole("button", { name: "Start today's call" })).toBeInTheDocument();
+}

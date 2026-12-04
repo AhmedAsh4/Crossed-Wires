@@ -15,7 +15,12 @@ export interface LoadedPuzzleBundle {
   archiveEntries: PuzzleIndexEntry[];
   puzzle: PuzzleDocument;
   puzzleBaseUrl: string;
+  /** Archive rules: no streak, no countdown (also the tuning preview and a missing day). */
   isArchive: boolean;
+  /** Unlisted blind-tuning preview: any date, never saved, never sent as stats. */
+  isPreview: boolean;
+  /** Today has no puzzle, so the newest earlier one is being replayed. */
+  isFallback: boolean;
 }
 
 function getBaseUrl(): string {
@@ -54,16 +59,19 @@ export async function fetchPuzzleIndex(): Promise<PuzzleIndex> {
 
 export async function loadPuzzleByDate(
   requestedDate?: string | null,
-  now: Date = new Date()
+  now: Date = new Date(),
+  preview = false
 ): Promise<LoadedPuzzleBundle> {
   const base = getBaseUrl();
   const index = await fetchPuzzleIndex();
   const dailyEntry = resolveDailyAnchor(index, now);
-  const requested = requestedDate
-    ? resolvePuzzleEntryByDate(index, requestedDate)
-    : null;
+  const found = requestedDate ? resolvePuzzleEntryByDate(index, requestedDate) : null;
+  // Days not yet played open only in the unlisted preview, never from a shared link
+  const requested = found && (preview || found.date <= dailyEntry.date) ? found : null;
   const activeEntry = requested ?? dailyEntry;
-  const isArchive = activeEntry.date < dailyEntry.date;
+  const isFallback = dailyEntry.date !== getUtcDateString(now);
+  // A missing day replays the newest earlier call under archive rules: no streak, no clock
+  const isArchive = preview || isFallback || activeEntry.date < dailyEntry.date;
 
   const puzzleUrl = `${base}${activeEntry.puzzlePath.replace(/^\/+/, "")}`;
   const res = await fetch(puzzleUrl);
@@ -83,5 +91,7 @@ export async function loadPuzzleByDate(
     puzzle,
     puzzleBaseUrl,
     isArchive,
+    isPreview: preview,
+    isFallback,
   };
 }

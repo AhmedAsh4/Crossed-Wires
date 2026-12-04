@@ -148,7 +148,7 @@ export function App() {
           onOpenHelp={() => setHelpOpen(true)}
         />
 
-        {bundle?.isArchive ? (
+        {bundle?.isArchive && bundle.activeEntry.date !== bundle.dailyEntry.date ? (
           <div className="archive-bar">
             <button
               type="button"
@@ -227,6 +227,7 @@ export function App() {
                     state={state}
                     puzzle={bundle.puzzle}
                     isArchive={bundle.isArchive}
+                    isPreview={bundle.isPreview}
                     streak={session.stats.currentStreak}
                     onTogglePlay={session.togglePlay}
                     onAnnounce={setAnnouncement}

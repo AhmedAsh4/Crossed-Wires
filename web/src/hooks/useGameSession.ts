@@ -16,6 +16,7 @@ import {
 } from "@crossed-wires/game-core";
 import { loadPreferences, savePreferences } from "../data/preferences";
 import { loadPuzzleByDate, type LoadedPuzzleBundle } from "../data/puzzleLoader";
+import { sendCompletion } from "../data/telemetry";
 import { SfxPlayer } from "../audio/sfxPlayer";
 import { useRoundAudio, type RoundAudioController } from "../audio/useRoundAudio";
 
@@ -41,12 +42,16 @@ export interface GameSession {
   retryLoad: () => void;
 }
 
+const isFinished = (s: GameState | null): boolean => s?.phase === "won" || s?.phase === "lost";
+
 function hydrateState(
   puzzle: PuzzleDocument,
   isArchive: boolean,
-  prefs: { muted: boolean; hardMode: boolean }
+  prefs: { muted: boolean; hardMode: boolean },
+  isPreview = false
 ): GameState {
-  const saved = loadDayProgress(window.localStorage, puzzle.date);
+  // The tuning preview always starts clean and never touches saved progress
+  const saved = isPreview ? null : loadDayProgress(window.localStorage, puzzle.date);
   if (saved && saved.puzzleId === puzzle.id) {
     const safePhase = saved.phase === "ringing" ? "idle" : saved.phase;
     const hardMode =
@@ -78,6 +83,12 @@ function readDateParam(): string | null {
   if (typeof window === "undefined") return null;
   const val = new URLSearchParams(window.location.search).get("date");
   return val && /^\d{4}-\d{2}-\d{2}$/.test(val) ? val : null;
+}
+
+// Unlisted blind-tuning preview: ?preview=1&date=YYYY-MM-DD
+function readPreviewParam(): boolean {
+  if (typeof window === "undefined") return false;
+  return new URLSearchParams(window.location.search).get("preview") === "1";
 }
 
 function updateUrlDate(dateStr: string | null, isArchive: boolean): void {
@@ -120,10 +131,10 @@ export function useGameSession(): GameSession {
     sfxRef.current?.stopRing();
 
     try {
-      const loaded = await loadPuzzleByDate(requestedDate);
+      const loaded = await loadPuzzleByDate(requestedDate, new Date(), readPreviewParam());
       const prefs = loadPreferences();
       sfxRef.current?.setMuted(prefs.muted);
-      const initial = hydrateState(loaded.puzzle, loaded.isArchive, prefs);
+      const initial = hydrateState(loaded.puzzle, loaded.isArchive, prefs, loaded.isPreview);
       setBundle(loaded);
       setState(initial);
       setStats(loadStats(window.localStorage));
@@ -132,7 +143,9 @@ export function useGameSession(): GameSession {
       } else {
         setLastTelemetry(null);
       }
-      updateUrlDate(loaded.activeEntry.date, loaded.isArchive);
+      // A replayed missing day keeps a clean URL so tomorrow's visit opens tomorrow's call
+      const pinned = loaded.isPreview || loaded.activeEntry.date !== loaded.dailyEntry.date;
+      updateUrlDate(loaded.activeEntry.date, pinned);
     } catch (err) {
       setLoadError(err instanceof Error ? err.message : "Could not load daily call");
     } finally {
@@ -150,12 +163,20 @@ export function useGameSession(): GameSession {
   bundleRef.current = bundle;
 
   const commitState = useCallback((next: GameState, puzzle: PuzzleDocument) => {
+    const previous = stateRef.current;
     setState(next);
+    if (bundleRef.current?.isPreview) {
+      // Preview games leave no trace: no saved day, no streak, no stats sent
+      if (isFinished(next)) setLastTelemetry(buildAnonymousResult(next, puzzle));
+      return;
+    }
     saveDayProgress(window.localStorage, next);
-    if (next.phase === "won" || next.phase === "lost") {
+    if (isFinished(next)) {
       const updatedStats = recordCompletedGame(window.localStorage, next);
       setStats(updatedStats);
       setLastTelemetry(buildAnonymousResult(next, puzzle));
+      // Only the moment the call ends counts; replaying the answer afterwards does not
+      if (!isFinished(previous)) sendCompletion(next, puzzle);
     }
   }, []);
 

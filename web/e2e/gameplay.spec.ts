@@ -7,6 +7,11 @@ async function writeGuess(page: Page, text: string): Promise<void> {
   await page.keyboard.press("Enter");
 }
 
+// Every run plays on puzzle #2's day, whatever the real date is
+test.beforeEach(async ({ page }) => {
+  await page.clock.setFixedTime(new Date("2026-12-04T12:00:00Z"));
+});
+
 test.describe("Crossed Wires PC & Mobile end-to-end", () => {
   test("renders PC 3D tabletop layout, plays fixed puzzle end-to-end, verifies Call Log, clean-original playback, and archive isolation", async ({
     page,
@@ -171,5 +176,46 @@ test.describe("Crossed Wires PC & Mobile end-to-end", () => {
     await expect(
       page.getByLabel("Word slots").getByRole("textbox", { name: /^Word \d+$/ })
     ).toHaveCount(6);
+  });
+});
+
+test.describe("Publishing surface", () => {
+  test("serves the production headers: CSP, no microphone, cache rules", async ({ request }) => {
+    const home = await request.get("/");
+    const csp = home.headers()["content-security-policy"] ?? "";
+    expect(csp).toContain("default-src 'self'");
+    expect(csp).toContain("script-src 'self'");
+    expect(csp).toMatch(/connect-src 'self'( https:\/\/[^;\s]+)?;/);
+    expect(csp).not.toContain("__STATS_ORIGIN__");
+    expect(home.headers()["permissions-policy"]).toContain("microphone=()");
+
+    const index = await request.get("/puzzles/index.json");
+    expect(index.headers()["cache-control"]).toBe("public, max-age=60, must-revalidate");
+    const day = await request.get("/puzzles/2026-12-04/puzzle.json");
+    expect(day.headers()["cache-control"]).toContain("must-revalidate");
+    expect(day.headers()["cache-control"]).not.toContain("immutable");
+  });
+
+  test("unlisted ops page shows the buffer and degrades without stats", async ({ page }) => {
+    const errors: string[] = [];
+    page.on("console", (msg) => {
+      if (msg.type() === "error") errors.push(msg.text());
+    });
+    page.on("pageerror", (err) => errors.push(err.message));
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/?ops=1");
+
+    await expect(page.getByRole("heading", { name: "Switchboard log" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Solve rate by day" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Solved by round" })).toBeVisible();
+    await expect(page.getByText("1 of 7 days ready")).toBeVisible();
+    await expect(page.getByText(/Stats are off for this build/)).toBeVisible();
+    await expect(page.getByText(/Repeat in play/)).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "Start today's call" })).toHaveCount(0);
+    const fits = await page.evaluate(
+      () => document.documentElement.scrollWidth <= document.documentElement.clientWidth
+    );
+    expect(fits).toBe(true);
+    expect(errors).toEqual([]);
   });
 });

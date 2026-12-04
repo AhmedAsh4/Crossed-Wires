@@ -1,0 +1,234 @@
+/* The switchboard log: the operator's ruled ledger page on the same lamp-lit desk.
+   Unlisted (?ops=1 or /ops). Every colour and face comes from tokens.css. */
+
+.ops {
+  min-height: 100dvh;
+  padding: var(--space-12) var(--gutter);
+  background:
+    radial-gradient(ellipse at 50% 0%, var(--color-room-2), transparent 70%),
+    var(--color-room);
+}
+
+.ops-page {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: var(--line) var(--space-8) var(--space-12) calc(var(--margin-x) + var(--space-6));
+  border-radius: var(--radius-paper);
+  background:
+    linear-gradient(to right, transparent calc(var(--margin-x) - 1px), var(--color-margin) calc(var(--margin-x) - 1px), var(--color-margin) var(--margin-x), transparent var(--margin-x)),
+    repeating-linear-gradient(to bottom, transparent 0, transparent calc(var(--line) - 1px), var(--color-page-rule) calc(var(--line) - 1px), var(--color-page-rule) var(--line)),
+    var(--color-paper);
+  color: var(--color-ink);
+  box-shadow: var(--shadow-object);
+}
+
+.ops-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-6);
+  margin-bottom: var(--line);
+}
+
+.ops-head h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-head);
+  font-weight: 400;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.ops-head p {
+  margin: 0;
+  color: var(--color-ink-muted);
+}
+
+.ops-alert,
+.ops-note {
+  margin: 0 0 var(--space-6);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid currentColor;
+  border-radius: var(--radius-paper);
+  background: var(--color-paper-2);
+}
+
+/* The one alarm on the page: a repeat puzzle is in play */
+.ops-alert {
+  color: var(--color-stamp);
+  font-weight: 700;
+}
+
+.ops-note {
+  color: var(--color-ink-muted);
+}
+
+/* Two ledger columns ruled apart, not a grid of floating cards */
+.ops-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--space-10);
+  row-gap: var(--space-10);
+}
+
+.ops-card {
+  min-width: 0;
+}
+
+.ops-card:nth-child(odd) {
+  padding-right: var(--space-10);
+  border-right: 1px solid var(--color-paper-rule);
+}
+
+.ops-card h2 {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 400;
+  text-wrap: balance;
+}
+
+.ops-card > p {
+  margin: 0 0 var(--space-3);
+  color: var(--color-ink-muted);
+}
+
+.ops-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  font-size: var(--text-sm);
+}
+
+.ops-key span::before {
+  content: "";
+  display: inline-block;
+  width: 18px;
+  margin-right: var(--space-2);
+  vertical-align: middle;
+  border-top: 2px solid var(--color-ink);
+}
+
+.ops-key .key-bot::before {
+  border-top-style: dashed;
+  border-top-color: var(--color-ink-muted);
+}
+
+.ops-key .key-target::before {
+  border-top-style: dashed;
+  border-top-color: var(--color-stamp);
+}
+
+.ops-chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.ops-axis line {
+  stroke: var(--color-paper-rule);
+  stroke-width: 1;
+}
+
+.ops-axis text {
+  fill: var(--color-ink-muted);
+  font-family: var(--font-type);
+  font-size: 11px;
+}
+
+.ops-target {
+  stroke: var(--color-stamp);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 4;
+}
+
+.ops-series-players polyline,
+.ops-series-bot polyline {
+  fill: none;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.ops-series-players polyline {
+  stroke: var(--color-ink);
+}
+
+.ops-series-players circle {
+  fill: var(--color-ink);
+}
+
+.ops-series-bot polyline {
+  stroke: var(--color-ink-muted);
+  stroke-dasharray: 5 4;
+}
+
+.ops-series-bot circle {
+  fill: var(--color-paper);
+  stroke: var(--color-ink-muted);
+  stroke-width: 1.5;
+}
+
+.ops-bar {
+  fill: var(--color-ink);
+}
+
+/* Seven days ahead as seven slots on the page: filled ones hold a puzzle */
+.ops-slots {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ops-slots li {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-2) var(--space-1);
+  border: 1px solid var(--color-ink);
+  border-radius: var(--radius-paper);
+  font-size: var(--text-sm);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.ops-slots .is-ready {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.ops-slots .is-empty {
+  border-style: dashed;
+  color: var(--color-ink-muted);
+}
+
+@media (max-width: 760px) {
+  .ops {
+    padding: var(--space-4) var(--space-2);
+  }
+
+  .ops-page {
+    padding: var(--space-6) var(--space-4) var(--space-8) calc(var(--margin-x) * 0.5 + var(--space-4));
+    background:
+      repeating-linear-gradient(to bottom, transparent 0, transparent calc(var(--line) - 1px), var(--color-page-rule) calc(var(--line) - 1px), var(--color-page-rule) var(--line)),
+      var(--color-paper);
+  }
+
+  .ops-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ops-card:nth-child(odd) {
+    padding-right: 0;
+    border-right: 0;
+  }
+
+  .ops-slots {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
