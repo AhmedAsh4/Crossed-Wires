@@ -5,6 +5,7 @@ interface GuessBarProps {
   value: string;
   micSupported: boolean;
   micState: MicState;
+  sttProgress: number | null;
   onChange: (value: string) => void;
   onSubmit: () => void;
   onToggleMic: () => void;
@@ -14,6 +15,7 @@ export function GuessBar({
   value,
   micSupported,
   micState,
+  sttProgress,
   onChange,
   onSubmit,
   onToggleMic,
@@ -28,9 +30,11 @@ export function GuessBar({
       ? "Stop recording"
       : micState === "transcribing"
         ? "Transcribing speech"
-        : micSupported
-          ? "Say your guess"
-          : "Microphone unavailable";
+        : !micSupported
+          ? "Microphone unavailable"
+          : sttProgress !== null && sttProgress < 100
+            ? `Say your guess (voice ready ${sttProgress}%)`
+            : "Say your guess";
 
   const isRecording = micState === "recording";
   const isTranscribing = micState === "transcribing";
@@ -52,6 +56,12 @@ export function GuessBar({
         ) : (
           <Mic size={20} strokeWidth={1.75} aria-hidden="true" />
         )}
+
+        {sttProgress !== null && sttProgress < 100 && !isRecording && !isTranscribing ? (
+          <span className="mic-progress-pct" aria-hidden="true">
+            {sttProgress}%
+          </span>
+        ) : null}
       </button>
 
       <label htmlFor="guess-input" className="sr-only">

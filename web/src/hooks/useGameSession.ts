@@ -35,6 +35,7 @@ export interface GameSession {
   micState: MicState;
   micError: string | null;
   sttStatus: string;
+  sttProgress: number | null;
   startCall: () => void;
   pickUp: () => void;
   togglePlay: () => void;
@@ -115,6 +116,7 @@ export function useGameSession(customSttAdapter?: BrowserSttAdapter): GameSessio
   const [micState, setMicState] = useState<MicState>("idle");
   const [micError, setMicError] = useState<string | null>(null);
   const [sttStatus, setSttStatus] = useState<string>("idle");
+  const [sttProgress, setSttProgress] = useState<number | null>(null);
   const [reloadNonce, setReloadNonce] = useState(0);
 
   const sfxRef = useRef<SfxPlayer | null>(null);
@@ -124,7 +126,11 @@ export function useGameSession(customSttAdapter?: BrowserSttAdapter): GameSessio
 
   const sttRef = useRef<BrowserSttAdapter | null>(null);
   if (!sttRef.current) {
-    sttRef.current = customSttAdapter ?? createWhisperSttAdapter();
+    sttRef.current =
+      customSttAdapter ??
+      createWhisperSttAdapter((pct) => {
+        setSttProgress(pct);
+      });
   }
   useEffect(() => {
     if (customSttAdapter) {
@@ -132,14 +138,37 @@ export function useGameSession(customSttAdapter?: BrowserSttAdapter): GameSessio
     }
   }, [customSttAdapter]);
 
+  const preloadTimerRef = useRef<number | null>(null);
   const activeRecordingRef = useRef<ActiveRecording | null>(null);
 
   useEffect(() => {
+    if (!customSttAdapter && isSpeechCaptureSupported()) {
+      preloadTimerRef.current = window.setTimeout(() => {
+        const adapter = sttRef.current;
+        if (adapter && adapter.getStatus() === "idle") {
+          setSttStatus("loading");
+          void adapter
+            .preload()
+            .then(() => {
+              setSttStatus(adapter.getStatus());
+              setSttProgress(null);
+            })
+            .catch(() => {
+              setSttStatus(adapter.getStatus());
+              setSttProgress(null);
+            });
+        }
+      }, 900);
+    }
+
     return () => {
+      if (preloadTimerRef.current !== null) {
+        window.clearTimeout(preloadTimerRef.current);
+      }
       activeRecordingRef.current?.cancel();
       sfxRef.current?.dispose();
     };
-  }, []);
+  }, [customSttAdapter]);
 
   const loadTargetDate = useCallback(async (requestedDate: string | null) => {
     setLoading(true);
@@ -229,13 +258,23 @@ export function useGameSession(customSttAdapter?: BrowserSttAdapter): GameSessio
       sfx.startRing();
     }
     dispatchAction({ type: "START_CALL" });
+    if (preloadTimerRef.current !== null) {
+      window.clearTimeout(preloadTimerRef.current);
+      preloadTimerRef.current = null;
+    }
     const adapter = sttRef.current;
     if (adapter && adapter.getStatus() === "idle") {
       setSttStatus("loading");
       void adapter
         .preload()
-        .then(() => setSttStatus(adapter.getStatus()))
-        .catch(() => setSttStatus(adapter.getStatus()));
+        .then(() => {
+          setSttStatus(adapter.getStatus());
+          setSttProgress(null);
+        })
+        .catch(() => {
+          setSttStatus(adapter.getStatus());
+          setSttProgress(null);
+        });
     }
   }, [dispatchAction]);
 
@@ -471,6 +510,7 @@ export function useGameSession(customSttAdapter?: BrowserSttAdapter): GameSessio
     micState,
     micError,
     sttStatus,
+    sttProgress,
     startCall,
     pickUp,
     togglePlay,
