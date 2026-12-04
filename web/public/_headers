@@ -19,10 +19,13 @@
 /sfx/*
   Cache-Control: public, max-age=31536000, immutable
 
-# The calendar of calls: re-checked every minute so a new or vetoed day shows up fast
+# The calendar of calls: re-checked every minute so a new or vetoed day shows up fast.
+# Puzzle files hold the answers: robots.txt keeps crawlers out, noindex covers the rest.
 /puzzles/index.json
   Cache-Control: public, max-age=60, must-revalidate
+  X-Robots-Tag: noindex, nofollow
 
 # A day's puzzle.json and .opus rounds: a veto rewrites future folders, so revalidate
 /puzzles/:date/*
   Cache-Control: public, max-age=300, must-revalidate
+  X-Robots-Tag: noindex, nofollow

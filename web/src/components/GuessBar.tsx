@@ -12,6 +12,11 @@ interface GuessBarProps {
 
 type Blanks = Record<number, string>;
 
+// Longer than any word a sentence holds, short enough that a blank never outgrows a phone
+const MAX_BLANK_CHARS = 40;
+// Room to paste a whole sentence into one blank and have it spread over the rest
+const MAX_PASTE_CHARS = 300;
+
 /**
  * Spreads words over the blanks from `fromIndex` on, in sentence order. A word that matches a
  * revealed word is consumed by it, so a whole sentence (typed or pasted) lands in place.
@@ -67,8 +72,11 @@ export function GuessBar({
   };
 
   const updateBlanks = (next: Blanks) => {
-    setBlanks(next);
-    onChange(composeGuess(slots, next));
+    const capped = Object.fromEntries(
+      Object.entries(next).map(([index, word]) => [index, word.slice(0, MAX_BLANK_CHARS)])
+    );
+    setBlanks(capped);
+    onChange(composeGuess(slots, capped));
   };
 
   // The first slot of the run of revealed words written just before this blank
@@ -140,6 +148,7 @@ export function GuessBar({
               className="word-blank"
               type="text"
               value={word}
+              maxLength={MAX_PASTE_CHARS}
               aria-label={`Word ${slot.index + 1}`}
               style={{ width: `max(64px, ${word.length + 2}ch)` }}
               onChange={(event) => handleBlankChange(slot.index, event.target.value)}

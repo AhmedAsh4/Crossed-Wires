@@ -64,6 +64,10 @@ export function HowToPlayDialog({
           <span>Replay round</span>
         </span>
       </div>
+
+      <p className="dialog-foot">
+        <a href="/privacy.html">Privacy</a>
+      </p>
     </ModalDialog>
   );
 }

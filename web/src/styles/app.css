@@ -650,6 +650,7 @@ button:disabled {
 /* A blank waiting for a word: the writing line, a touch heavier than the page's rules */
 .word-blank {
   min-width: 0;
+  max-width: 100%;
   height: var(--line);
   padding: 0 var(--space-1);
   border: 0;
@@ -894,6 +895,23 @@ button:disabled {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
+}
+
+/* The one way out to the privacy page: quiet, at the foot of How to play */
+.dialog-foot {
+  margin: var(--space-6) 0 0;
+  font-size: var(--text-sm);
+}
+
+.dialog-foot a {
+  display: inline-block;
+  min-height: 24px;
+  color: var(--color-ink-muted);
+  text-underline-offset: 3px;
+}
+
+.dialog-foot a:hover {
+  color: var(--color-ink);
 }
 
 .keycap {

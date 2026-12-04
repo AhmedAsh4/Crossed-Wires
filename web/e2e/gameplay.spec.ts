@@ -168,6 +168,16 @@ test.describe("Crossed Wires PC & Mobile end-to-end", () => {
     await page.getByRole("button", { name: "Start today's call" }).click();
     await page.getByRole("button", { name: "Pick up" }).click();
 
+    // A runaway word is capped and its blank never pushes the page sideways on a phone
+    const firstBlank = page.getByRole("textbox", { name: /^Word \d+$/ }).first();
+    await firstBlank.fill("x".repeat(80));
+    await expect(firstBlank).toHaveValue("x".repeat(40));
+    const fitsWithLongWord = await page.evaluate(
+      () => document.documentElement.scrollWidth <= document.documentElement.clientWidth
+    );
+    expect(fitsWithLongWord).toBe(true);
+    await firstBlank.fill("");
+
     await writeGuess(page, "my cat");
     await writeGuess(page, "stole");
     await writeGuess(page, "sandwich");
@@ -194,6 +204,16 @@ test.describe("Publishing surface", () => {
     const day = await request.get("/puzzles/2026-12-04/puzzle.json");
     expect(day.headers()["cache-control"]).toContain("must-revalidate");
     expect(day.headers()["cache-control"]).not.toContain("immutable");
+
+    // Puzzle files hold the answers: kept out of search
+    expect(day.headers()["x-robots-tag"]).toContain("noindex");
+    expect(index.headers()["x-robots-tag"]).toContain("noindex");
+    const privacy = await request.get("/privacy.html");
+    expect(privacy.status()).toBe(200);
+    expect(await privacy.text()).toMatch(/does\s+not\s+store\s+your\s+IP\s+address/);
+    const robots = await (await request.get("/robots.txt")).text();
+    expect(robots).toContain("Disallow: /puzzles/");
+    expect(robots).toContain("Disallow: /ops");
   });
 
   test("unlisted ops page shows the buffer and degrades without stats", async ({ page }) => {

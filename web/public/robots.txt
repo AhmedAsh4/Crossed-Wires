@@ -1,0 +1,5 @@
+# The game page is welcome in search. Puzzle files hold the day's answer (and queued
+# days' answers), and the ops page is for the operator: keep crawlers out of both.
+User-agent: *
+Disallow: /puzzles/
+Disallow: /ops
