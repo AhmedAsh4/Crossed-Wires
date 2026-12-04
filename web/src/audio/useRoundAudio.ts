@@ -1,16 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import {
-  getCurrentReplayStep,
-  type GameState,
-  type PuzzleDocument,
-} from "@crossed-wires/game-core";
+import { type GameState, type PuzzleDocument } from "@crossed-wires/game-core";
 
 export interface UseRoundAudioOptions {
   puzzle: PuzzleDocument | null;
   puzzleBaseUrl: string;
   state: GameState | null;
   onSetPlaying: (playing: boolean) => void;
-  onAdvanceReplay: () => void;
 }
 
 export interface RoundAudioController {
@@ -29,12 +24,9 @@ export function resolveActiveAudioFile(
   if (state.phase === "call") {
     return `round-${String(state.currentRound).padStart(2, "0")}.opus`;
   }
+  // After the call, the clean original sentence
   if (state.phase === "won" || state.phase === "lost") {
-    const step = getCurrentReplayStep(state);
-    if (step === null || step === "clean") {
-      return puzzle.cleanAudioFile;
-    }
-    return `round-${String(step).padStart(2, "0")}.opus`;
+    return puzzle.cleanAudioFile;
   }
   return null;
 }
@@ -51,7 +43,6 @@ export function useRoundAudio({
   puzzleBaseUrl,
   state,
   onSetPlaying,
-  onAdvanceReplay,
 }: UseRoundAudioOptions): RoundAudioController {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const loadedSrcRef = useRef<string>("");
@@ -63,15 +54,11 @@ export function useRoundAudio({
   const [audioError, setAudioError] = useState<string | null>(null);
 
   const onSetPlayingRef = useRef(onSetPlaying);
-  const onAdvanceReplayRef = useRef(onAdvanceReplay);
   onSetPlayingRef.current = onSetPlaying;
-  onAdvanceReplayRef.current = onAdvanceReplay;
 
   const activeFile = useMemo(() => resolveActiveAudioFile(state, puzzle), [state, puzzle]);
   const activeSrc = activeFile ? `${puzzleBaseUrl}${activeFile}` : null;
 
-  const stateRef = useRef(state);
-  stateRef.current = state;
 
   useEffect(() => {
     const audio = new Audio();
@@ -87,16 +74,7 @@ export function useRoundAudio({
 
     const handleEnded = () => {
       setProgress(1);
-      const current = stateRef.current;
-      if (
-        current &&
-        (current.phase === "won" || current.phase === "lost") &&
-        current.replayIndex !== null
-      ) {
-        onAdvanceReplayRef.current();
-      } else {
-        onSetPlayingRef.current(false);
-      }
+      onSetPlayingRef.current(false);
     };
 
     const handleError = () => {
@@ -184,7 +162,6 @@ export function useRoundAudio({
     state?.isPlaying,
     state?.phase,
     state?.dialSpinCount,
-    state?.replayIndex,
   ]);
 
   const replayCurrentTrack = useCallback(() => {

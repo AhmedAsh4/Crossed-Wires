@@ -1,7 +1,6 @@
 import { Pause, Play, RotateCcw } from "lucide-react";
 
 interface AudioDeckProps {
-  currentRound: number;
   isPlaying: boolean;
   progress: number;
   onTogglePlay: () => void;
@@ -15,16 +14,13 @@ const BAR_HEIGHTS = [
 ];
 
 export function AudioDeck({
-  currentRound,
   isPlaying,
   progress,
   onTogglePlay,
   onReplay,
   onSeek,
 }: AudioDeckProps) {
-  const playLabel = isPlaying
-    ? `Pause round ${currentRound}`
-    : `Play round ${currentRound}`;
+  const playLabel = isPlaying ? "Pause the line" : "Play the line";
 
   const handleTrackClick = (event: React.MouseEvent<HTMLButtonElement>) => {
     const rect = event.currentTarget.getBoundingClientRect();
@@ -63,7 +59,7 @@ export function AudioDeck({
         className={`waveform-track${isPlaying ? " is-playing" : ""}`}
         onClick={handleTrackClick}
         onKeyDown={handleTrackKeyDown}
-        aria-label={`Round ${currentRound} audio progress`}
+        aria-label="Line audio progress"
       >
         {BAR_HEIGHTS.map((height, idx) => {
           const threshold = (idx + 1) / BAR_HEIGHTS.length;
@@ -88,7 +84,7 @@ export function AudioDeck({
         type="button"
         className="deck-replay-btn"
         onClick={onReplay}
-        aria-label={`Replay round ${currentRound}`}
+        aria-label="Replay the line"
       >
         <RotateCcw size={18} strokeWidth={1.75} aria-hidden="true" />
       </button>

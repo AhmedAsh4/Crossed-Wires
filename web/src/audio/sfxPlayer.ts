@@ -7,6 +7,15 @@ const SFX_PATHS: Record<SfxName, string> = {
   "hang-up": "sfx/hang-up.opus",
 };
 
+/** One ring cycle and its two bell strikes, in seconds, measured from sfx/ring.opus.
+ * The 3D phone shakes on the same windows, so both read from here. */
+export const RING_PERIOD_S = 3.6;
+export const RING_STRIKES: ReadonlyArray<readonly [number, number]> = [
+  [0.02, 0.68],
+  [0.72, 1.47],
+];
+const SYNTH_LOOKAHEAD_MS = 250;
+
 function getAssetBase(): string {
   const base = import.meta.env.BASE_URL ?? "/";
   return base.endsWith("/") ? base : `${base}/`;
@@ -21,6 +30,11 @@ export class SfxPlayer {
   private ringSource: AudioBufferSourceNode | null = null;
   private ringTimer: number | null = null;
   private ringing = false;
+  // Audio-clock time the ring began; late decodes and unmutes join this cycle
+  private ringStartAt: number | null = null;
+  private synthCycle = -1;
+  // Every synthesized strike goes through this, so stopping cuts strikes booked ahead
+  private ringBus: GainNode | null = null;
 
   setMuted(muted: boolean): void {
     this.muted = muted;
@@ -62,12 +76,14 @@ export class SfxPlayer {
 
   startRing(): void {
     this.ringing = true;
+    this.ringStartAt = this.ctx ? this.ctx.currentTime : null;
     if (!this.unlocked || this.muted) return;
     this.startRingAudio();
   }
 
   stopRing(): void {
     this.ringing = false;
+    this.ringStartAt = null;
     this.stopRingAudio();
   }
 
@@ -117,29 +133,52 @@ export class SfxPlayer {
     this.stopRingAudio();
     const ctx = this.ctx;
     if (!ctx) return;
+    if (this.ringStartAt === null) this.ringStartAt = ctx.currentTime;
+    const elapsed = Math.max(0, ctx.currentTime - this.ringStartAt);
     const buf = this.buffers.get("ring");
     if (buf) {
       try {
         const src = ctx.createBufferSource();
         src.buffer = buf;
         src.loop = true;
+        // Loop on the exact period the phone animates to, not the file's padded length
+        src.loopStart = 0;
+        src.loopEnd = Math.min(RING_PERIOD_S, buf.duration);
         const gain = ctx.createGain();
         gain.gain.value = 0.55;
         src.connect(gain);
         gain.connect(ctx.destination);
-        src.start();
+        src.start(0, elapsed % RING_PERIOD_S);
         this.ringSource = src;
         return;
       } catch {
         // Fallback below
       }
     }
-    this.playRingToneBurst();
+    try {
+      this.ringBus = ctx.createGain();
+      this.ringBus.connect(ctx.destination);
+    } catch {
+      return;
+    }
+    this.synthCycle = Math.floor(elapsed / RING_PERIOD_S) - 1;
+    this.scheduleSynthRing();
     this.ringTimer = window.setInterval(() => {
       if (this.ringing && !this.muted) {
-        this.playRingToneBurst();
+        this.scheduleSynthRing();
       }
-    }, 3600);
+    }, SYNTH_LOOKAHEAD_MS);
+  }
+
+  // Schedules synthesized strikes for the current and next cycle on the ring clock
+  private scheduleSynthRing(): void {
+    const ctx = this.ctx;
+    if (!ctx || this.ringStartAt === null) return;
+    const upcoming = Math.floor((ctx.currentTime - this.ringStartAt) / RING_PERIOD_S) + 1;
+    for (let k = this.synthCycle + 1; k <= upcoming; k += 1) {
+      this.playRingStrikes(ctx, this.ringStartAt + k * RING_PERIOD_S);
+    }
+    this.synthCycle = Math.max(this.synthCycle, upcoming);
   }
 
   private stopRingAudio(): void {
@@ -155,6 +194,10 @@ export class SfxPlayer {
     if (this.ringTimer !== null) {
       window.clearInterval(this.ringTimer);
       this.ringTimer = null;
+    }
+    if (this.ringBus) {
+      this.ringBus.disconnect();
+      this.ringBus = null;
     }
   }
 
@@ -178,16 +221,16 @@ export class SfxPlayer {
     this.playToneFallback(name);
   }
 
-  private playRingToneBurst(): void {
-    const ctx = this.ctx;
-    if (!ctx) return;
+  private playRingStrikes(ctx: AudioContext, cycleStart: number): void {
+    const bus = this.ringBus;
+    if (!bus) return;
     try {
-      const now = ctx.currentTime;
-      for (const burstStart of [0.02, 0.72]) {
-        const burstEnd = burstStart + 0.44;
+      for (const [strikeStart, strikeEnd] of RING_STRIKES) {
         let step = 0;
-        for (let t = burstStart; t <= burstEnd; t += 0.025) {
-          const hit = now + t;
+        for (let t = strikeStart; t <= strikeEnd; t += 0.025) {
+          const hit = cycleStart + t;
+          step += 1;
+          if (hit < ctx.currentTime) continue;
           const freq = step % 2 === 0 ? 2060 : 2340;
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
@@ -196,10 +239,9 @@ export class SfxPlayer {
           gain.gain.setValueAtTime(0.08, hit);
           gain.gain.exponentialRampToValueAtTime(0.001, hit + 0.055);
           osc.connect(gain);
-          gain.connect(ctx.destination);
+          gain.connect(bus);
           osc.start(hit);
           osc.stop(hit + 0.06);
-          step += 1;
         }
       }
     } catch {

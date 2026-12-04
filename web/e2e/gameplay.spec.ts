@@ -1,7 +1,14 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
+
+// Writes a guess the way a player does: into the first open blank, key by key, then Enter
+async function writeGuess(page: Page, text: string): Promise<void> {
+  await page.getByRole("textbox", { name: /^Word \d+$/ }).first().click();
+  await page.keyboard.type(text);
+  await page.keyboard.press("Enter");
+}
 
 test.describe("Crossed Wires PC & Mobile end-to-end", () => {
-  test("renders PC 3D tabletop layout, plays fixed puzzle end-to-end, verifies Call Log, chain replay, and archive isolation", async ({
+  test("renders PC 3D tabletop layout, plays fixed puzzle end-to-end, verifies Call Log, clean-original playback, and archive isolation", async ({
     page,
     context,
   }) => {
@@ -19,9 +26,7 @@ test.describe("Crossed Wires PC & Mobile end-to-end", () => {
 
     await page.goto("/?date=2026-12-04");
 
-    await expect(
-      page.getByRole("heading", { name: "Someone's calling. The line is terrible." })
-    ).toBeVisible();
+    await expect(page.getByRole("button", { name: "Start today's call" })).toBeVisible();
 
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth <= document.documentElement.clientWidth
@@ -58,25 +63,21 @@ test.describe("Crossed Wires PC & Mobile end-to-end", () => {
     await expect(page.getByRole("img", { name: "Guess 1 of 6" })).toBeVisible();
     await expect(page.getByLabel("Word slots")).toBeVisible();
 
-    const input = page.getByRole("textbox", { name: "Your guess" });
-    await input.fill("my hat");
-    await input.press("Enter");
+    await writeGuess(page, "my hat");
     await expect(page.getByLabel("Word slots").getByText("My")).toBeVisible();
     await expect(page.getByRole("img", { name: "Guess 2 of 6" })).toBeVisible();
 
-    await input.fill("cat");
-    await input.press("Enter");
+    await writeGuess(page, "cat");
     await expect(page.getByLabel("Word slots").getByText("cat")).toBeVisible();
     await expect(page.getByRole("img", { name: "Guess 3 of 6" })).toBeVisible();
 
-    await input.fill("stole");
-    await input.press("Enter");
+    await writeGuess(page, "stole");
     await expect(page.getByLabel("Word slots").getByText("stole")).toBeVisible();
     await expect(page.getByLabel("Category hint: Animals")).toBeVisible();
     await expect(page.getByRole("img", { name: "Guess 4 of 6" })).toBeVisible();
 
-    await input.fill("my cat stole the neighbour's sandwich");
-    await input.press("Enter");
+    // Writing the sentence in order: the written words are skipped, the rest fill the blanks
+    await writeGuess(page, "my cat stole the neighbour's sandwich");
 
     await expect(
       page.getByRole("heading", { name: "Line cleared in 4 guesses" })
@@ -85,14 +86,13 @@ test.describe("Crossed Wires PC & Mobile end-to-end", () => {
       page.getByText("My cat stole the neighbour's sandwich.", { exact: true })
     ).toBeVisible();
 
-    // Verify self-explanatory Call Log columns, guess text, and word count ratios
+    // The guess log shows each guess and its score, nothing else
     const callLog = page.getByLabel("Guess scores");
-    await expect(callLog.getByText("Word match (90% wins)")).toBeVisible();
-    await expect(callLog.getByText("Try 1")).toBeVisible();
-    await expect(callLog.getByText("Round 10")).toBeVisible();
-    await expect(callLog.getByText("\u201Cmy hat\u201D")).toBeVisible();
-    await expect(callLog.getByText("Try 4")).toBeVisible();
-    await expect(callLog.getByText("5/5 words")).toBeVisible();
+    await expect(callLog.locator(".ledger-text").first()).toHaveText("my hat");
+    // Each word is underlined only on the line where it was first got right
+    await expect(callLog.locator(".ledger-word.is-hit")).toHaveCount(5);
+    await expect(page.getByText(/^Next call in \d{2}:\d{2}:\d{2}$/)).toBeVisible();
+    await expect(callLog.getByText("100%", { exact: true })).toBeVisible();
 
     await page.getByRole("button", { name: "Share result" }).click();
     await expect(page.getByRole("button", { name: "Copied" })).toBeVisible();
@@ -100,18 +100,9 @@ test.describe("Crossed Wires PC & Mobile end-to-end", () => {
     expect(clipboardText).toContain("Crossed Wires #2 4/6");
     expect(clipboardText).not.toMatch(/sandwich|neighbour|cat|Animals/i);
 
-    await page.getByRole("button", { name: "Hear the whole chain" }).click();
-    const chainRegion = page.getByRole("region", { name: "Full chain replay" });
-    await expect(chainRegion.getByText("Clean original")).toBeVisible();
-
-    const nextStep = chainRegion.getByRole("button", { name: "Next chain step" });
-    for (let step = 1; step <= 10; step += 1) {
-      await nextStep.click();
-    }
-    await expect(chainRegion.getByText("Round 10")).toBeVisible();
-    await expect(
-      chainRegion.getByText("Why is hot towards the main of the ground moisture?")
-    ).toBeVisible();
+    // No chain replay on the result page: only the clean original plays
+    await expect(page.getByRole("button", { name: /whole chain/i })).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "Play original sentence" })).toBeVisible();
 
     await page.getByRole("button", { name: "Your stats" }).click();
     const statsDialog = page.getByRole("dialog", { name: "Your stats" });
@@ -123,13 +114,11 @@ test.describe("Crossed Wires PC & Mobile end-to-end", () => {
 
     await page.getByRole("button", { name: "Past calls" }).click();
     await page.getByRole("button", { name: /#1.*2026-12-03/ }).click();
-    await expect(page.getByText("Archive #1")).toBeVisible();
+    await expect(page.getByRole("button", { name: "Back to today" })).toBeVisible();
 
     await page.getByRole("button", { name: "Start archive call" }).click();
     await page.getByRole("button", { name: "Pick up" }).click();
-    const archiveInput = page.getByRole("textbox", { name: "Your guess" });
-    await archiveInput.fill("the baker dropped fresh cinnamon rolls");
-    await archiveInput.press("Enter");
+    await writeGuess(page, "the baker dropped fresh cinnamon rolls");
     await expect(
       page.getByRole("heading", { name: "Line cleared in 1 guess" })
     ).toBeVisible();
@@ -174,15 +163,13 @@ test.describe("Crossed Wires PC & Mobile end-to-end", () => {
     await page.getByRole("button", { name: "Start today's call" }).click();
     await page.getByRole("button", { name: "Pick up" }).click();
 
-    const input = page.getByRole("textbox", { name: "Your guess" });
-    await input.fill("my cat");
-    await input.press("Enter");
-    await input.fill("stole");
-    await input.press("Enter");
-    await input.fill("sandwich");
-    await input.press("Enter");
+    await writeGuess(page, "my cat");
+    await writeGuess(page, "stole");
+    await writeGuess(page, "sandwich");
 
     await expect(page.getByLabel("Category hint: Animals")).toHaveCount(0);
-    await expect(page.getByLabel("Word slots").getByLabel(/Word \d+ blank/)).toHaveCount(6);
+    await expect(
+      page.getByLabel("Word slots").getByRole("textbox", { name: /^Word \d+$/ })
+    ).toHaveCount(6);
   });
 });

@@ -1,46 +1,59 @@
 import { useEffect, useState } from "react";
-import { Check, Pause, Play, Share2, Volume2 } from "lucide-react";
+import { Check, Pause, Play, Share2 } from "lucide-react";
 import {
   formatShareResult,
   type GameState,
   type PuzzleDocument,
 } from "@crossed-wires/game-core";
-import { ChainReplayPanel } from "./ChainReplayPanel";
+import { CallLedger } from "./CallLedger";
+
+const SECOND_MS = 1000;
+
+function msUntilNextUtcDay(now: number): number {
+  const next = new Date(now);
+  next.setUTCHours(24, 0, 0, 0);
+  return next.getTime() - now;
+}
+
+function formatCountdown(ms: number): string {
+  const total = Math.max(0, Math.ceil(ms / SECOND_MS));
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return `${pad(Math.floor(total / 3600))}:${pad(Math.floor((total % 3600) / 60))}:${pad(total % 60)}`;
+}
+
+// Daily calls roll over at midnight UTC, the same clock that picks today's puzzle
+function NextCallCountdown() {
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    const timer = window.setInterval(() => setNow(Date.now()), SECOND_MS);
+    return () => window.clearInterval(timer);
+  }, []);
+  const remaining = formatCountdown(msUntilNextUtcDay(now));
+  return <span>Next call in {remaining}</span>;
+}
 
 interface ResultViewProps {
   state: GameState;
   puzzle: PuzzleDocument;
+  isArchive: boolean;
+  streak: number;
   onTogglePlay: () => void;
-  onStartChainReplay: () => void;
-  onStopChainReplay: () => void;
-  onAdvanceChainReplay: () => void;
-  onJumpToReplayStep: (index: number) => void;
   onAnnounce: (message: string) => void;
 }
 
 export function ResultView({
   state,
   puzzle,
+  isArchive,
+  streak,
   onTogglePlay,
-  onStartChainReplay,
-  onStopChainReplay,
-  onAdvanceChainReplay,
-  onJumpToReplayStep,
   onAnnounce,
 }: ResultViewProps) {
   const [copied, setCopied] = useState(false);
-  const [chainOpen, setChainOpen] = useState(false);
 
   useEffect(() => {
-    setChainOpen(false);
     setCopied(false);
   }, [puzzle.id]);
-
-  useEffect(() => {
-    if (state.replayIndex !== null && state.replayIndex > 0) {
-      setChainOpen(true);
-    }
-  }, [state.replayIndex]);
 
   useEffect(() => {
     if (!copied) return;
@@ -52,11 +65,6 @@ export function ResultView({
     state.phase === "won"
       ? `Line cleared in ${state.attemptsUsed} ${state.attemptsUsed === 1 ? "guess" : "guesses"}`
       : "The line went dead";
-
-  const totalContentWords = Math.max(
-    1,
-    puzzle.words.filter((word) => !word.isArticle).length
-  );
 
   const handleShare = async () => {
     const shareText = formatShareResult(state, puzzle);
@@ -71,42 +79,18 @@ export function ResultView({
     onAnnounce("Result copied to clipboard");
   };
 
-  const handleHearChain = () => {
-    setChainOpen(true);
-    onStartChainReplay();
-  };
-
-  const handlePlayClean = () => {
-    if (state.replayIndex !== null && state.replayIndex > 0) {
-      onJumpToReplayStep(0);
-      return;
-    }
-    onTogglePlay();
-  };
-
-  const isCleanPlaying =
-    state.isPlaying && (state.replayIndex === null || state.replayIndex === 0);
-
   return (
     <>
-      <div className="result-head-row">
-        <h2 className="slip-head">{outcomeTitle}</h2>
-        <span
-          className={`result-stamp${state.phase === "won" ? " is-won" : ""}`}
-          aria-hidden="true"
-        >
-          {state.phase === "won" ? "Cleared" : "Dead line"}
-        </span>
-      </div>
+      <h2 className="slip-head">{outcomeTitle}</h2>
 
       <div className="reveal-card">
         <button
           type="button"
           className="deck-play-btn"
-          onClick={handlePlayClean}
-          aria-label={isCleanPlaying ? "Pause original sentence" : "Play original sentence"}
+          onClick={onTogglePlay}
+          aria-label={state.isPlaying ? "Pause original sentence" : "Play original sentence"}
         >
-          {isCleanPlaying ? (
+          {state.isPlaying ? (
             <Pause size={20} strokeWidth={2} fill="currentColor" aria-hidden="true" />
           ) : (
             <Play size={20} strokeWidth={2} fill="currentColor" aria-hidden="true" />
@@ -115,65 +99,17 @@ export function ResultView({
         <p className="reveal-sentence">{puzzle.originalSentence}</p>
       </div>
 
-      <section className="call-log" aria-label="Guess scores">
-        <div className="call-log-head">
-          <span>Attempt</span>
-          <span>Word match ({state.winThresholdPct}% wins)</span>
-          <span className="call-log-head-score">Score</span>
-        </div>
+      <CallLedger
+        history={state.history}
+        label="Guess scores"
+        winThresholdPct={state.winThresholdPct}
+        original={puzzle.originalSentence}
+      />
 
-        <div className="call-log-rows">
-          {state.history.map((record) => {
-            const isWin = record.pct >= state.winThresholdPct;
-            const matchedCount = record.matchedIndices.length;
-
-            return (
-              <div key={record.attempt} className="call-log-row">
-                <div className="call-log-attempt">
-                  <span className="attempt-try tabular">Try {record.attempt}</span>
-                  <span className="attempt-round tabular">Round {record.round}</span>
-                </div>
-
-                <div className="call-log-middle">
-                  <p className="attempt-guess-text">
-                    {"\u201C"}
-                    {record.guessText}
-                    {"\u201D"}
-                  </p>
-                  <span className="score-track" aria-hidden="true">
-                    <span
-                      className={`score-fill${isWin ? " is-win" : ""}`}
-                      style={{ "--fill": String(record.pct / 100) } as React.CSSProperties}
-                    />
-                    <span className="score-threshold-mark" />
-                  </span>
-                </div>
-
-                <div className="call-log-score">
-                  <span className="score-pct">{record.pct}%</span>
-                  <span className="score-words">
-                    {matchedCount}/{totalContentWords} words
-                  </span>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </section>
-
-      {chainOpen ? (
-        <ChainReplayPanel
-          state={state}
-          puzzle={puzzle}
-          onTogglePlay={onTogglePlay}
-          onAdvance={onAdvanceChainReplay}
-          onJumpToStep={onJumpToReplayStep}
-          onClose={() => {
-            setChainOpen(false);
-            onStopChainReplay();
-          }}
-        />
-      ) : null}
+      <p className="next-call tabular">
+        {isArchive ? null : <NextCallCountdown />}
+        <span>Streak {streak}</span>
+      </p>
 
       <div className="result-actions">
         <button type="button" className="stamp-btn" onClick={handleShare}>
@@ -183,11 +119,6 @@ export function ResultView({
             <Share2 size={18} strokeWidth={2} aria-hidden="true" />
           )}
           <span>{copied ? "Copied" : "Share result"}</span>
-        </button>
-
-        <button type="button" className="quiet-btn" onClick={handleHearChain}>
-          <Volume2 size={18} strokeWidth={1.75} aria-hidden="true" />
-          <span>Hear the whole chain</span>
         </button>
       </div>
     </>

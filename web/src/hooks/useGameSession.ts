@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   buildAnonymousResult,
   createInitialState,
+  findRepeatedGuess,
   gameReducer,
   loadDayProgress,
   loadStats,
@@ -44,11 +45,9 @@ export interface GameSession {
   toggleHardMode: () => void;
   setDraftGuess: (text: string) => void;
   submitGuess: () => void;
+  // The earlier attempt the current draft repeats, set when its submit was refused
+  repeatAttempt: number | null;
   toggleMicRecording: () => Promise<void>;
-  startChainReplay: () => void;
-  stopChainReplay: () => void;
-  advanceChainReplay: () => void;
-  jumpToReplayStep: (targetIndex: number) => void;
   selectPuzzleDate: (dateStr: string | null) => Promise<void>;
   retryLoad: () => void;
 }
@@ -60,7 +59,6 @@ function hydrateState(
 ): GameState {
   const saved = loadDayProgress(window.localStorage, puzzle.date);
   if (saved && saved.puzzleId === puzzle.id) {
-    const finished = saved.phase === "won" || saved.phase === "lost";
     const safePhase = saved.phase === "ringing" ? "idle" : saved.phase;
     const hardMode =
       safePhase === "idle" && saved.attemptsUsed === 0
@@ -74,7 +72,7 @@ function hydrateState(
       muted: prefs.muted,
       audioUnlocked: safePhase === "call" ? saved.audioUnlocked : false,
       isPlaying: false,
-      replayIndex: finished ? null : saved.replayIndex,
+      replayIndex: null,
     };
   }
   const fresh = createInitialState(puzzle, {
@@ -118,6 +116,7 @@ export function useGameSession(customSttAdapter?: BrowserSttAdapter): GameSessio
   const [sttStatus, setSttStatus] = useState<string>("idle");
   const [sttProgress, setSttProgress] = useState<number | null>(null);
   const [reloadNonce, setReloadNonce] = useState(0);
+  const [repeatAttempt, setRepeatAttempt] = useState<number | null>(null);
 
   const sfxRef = useRef<SfxPlayer | null>(null);
   if (!sfxRef.current) {
@@ -239,16 +238,11 @@ export function useGameSession(customSttAdapter?: BrowserSttAdapter): GameSessio
     [dispatchAction]
   );
 
-  const onAdvanceReplay = useCallback(() => {
-    dispatchAction({ type: "ADVANCE_CHAIN_REPLAY" });
-  }, [dispatchAction]);
-
   const audio = useRoundAudio({
     puzzle: bundle?.puzzle ?? null,
     puzzleBaseUrl: bundle?.puzzleBaseUrl ?? "/",
     state,
     onSetPlaying,
-    onAdvanceReplay,
   });
 
   const startCall = useCallback(() => {
@@ -294,12 +288,9 @@ export function useGameSession(customSttAdapter?: BrowserSttAdapter): GameSessio
     if (!current || !currentBundle) return;
     sfxRef.current?.unlock();
     if (current.phase === "won" || current.phase === "lost") {
+      // After the call, play and pause the clean original sentence
       const unlocked = current.audioUnlocked ? current : { ...current, audioUnlocked: true };
-      const action =
-        unlocked.replayIndex === null
-          ? ({ type: "START_CHAIN_REPLAY" } as const)
-          : ({ type: "TOGGLE_PLAY" } as const);
-      const next = gameReducer(unlocked, action, currentBundle.puzzle);
+      const next = gameReducer(unlocked, { type: "TOGGLE_PLAY" }, currentBundle.puzzle);
       if (next !== current) {
         commitState(next, currentBundle.puzzle);
       }
@@ -363,6 +354,7 @@ export function useGameSession(customSttAdapter?: BrowserSttAdapter): GameSessio
 
   const setDraftGuess = useCallback(
     (text: string) => {
+      setRepeatAttempt(null);
       dispatchAction({ type: "SET_DRAFT_GUESS", text });
     },
     [dispatchAction]
@@ -373,6 +365,10 @@ export function useGameSession(customSttAdapter?: BrowserSttAdapter): GameSessio
     const currentBundle = bundleRef.current;
     if (!current || !currentBundle) return;
     sfxRef.current?.unlock();
+    // A guess already tried would only burn an attempt: point back at it instead
+    const repeated = findRepeatedGuess(current.history, current.draftGuess);
+    setRepeatAttempt(repeated);
+    if (repeated !== null) return;
     const next = gameReducer(current, { type: "SUBMIT_GUESS" }, currentBundle.puzzle);
     if (next === current) return;
 
@@ -437,51 +433,6 @@ export function useGameSession(customSttAdapter?: BrowserSttAdapter): GameSessio
     }
   }, [customSttAdapter, dispatchAction]);
 
-  const startChainReplay = useCallback(() => {
-    const current = stateRef.current;
-    const currentBundle = bundleRef.current;
-    if (!current || !currentBundle) return;
-    sfxRef.current?.unlock();
-    const unlocked = current.audioUnlocked ? current : { ...current, audioUnlocked: true };
-    const next = gameReducer(unlocked, { type: "START_CHAIN_REPLAY" }, currentBundle.puzzle);
-    if (next !== current) {
-      commitState(next, currentBundle.puzzle);
-    }
-  }, [commitState]);
-
-  const stopChainReplay = useCallback(() => {
-    dispatchAction({ type: "STOP_CHAIN_REPLAY" });
-  }, [dispatchAction]);
-
-  const advanceChainReplay = useCallback(() => {
-    const current = stateRef.current;
-    const currentBundle = bundleRef.current;
-    if (!current || !currentBundle) return;
-    sfxRef.current?.unlock();
-    const unlocked = current.audioUnlocked ? current : { ...current, audioUnlocked: true };
-    const next = gameReducer(unlocked, { type: "ADVANCE_CHAIN_REPLAY" }, currentBundle.puzzle);
-    if (next !== current) {
-      commitState(next, currentBundle.puzzle);
-    }
-  }, [commitState]);
-
-  const jumpToReplayStep = useCallback(
-    (targetIndex: number) => {
-      const current = stateRef.current;
-      const currentBundle = bundleRef.current;
-      if (!current || !currentBundle) return;
-      sfxRef.current?.unlock();
-      const unlocked = current.audioUnlocked ? current : { ...current, audioUnlocked: true };
-      let next = gameReducer(unlocked, { type: "START_CHAIN_REPLAY" }, currentBundle.puzzle);
-      const bounded = Math.max(0, Math.min(targetIndex, next.replaySequence.length - 1));
-      for (let i = 0; i < bounded; i += 1) {
-        next = gameReducer(next, { type: "ADVANCE_CHAIN_REPLAY" }, currentBundle.puzzle);
-      }
-      commitState(next, currentBundle.puzzle);
-    },
-    [commitState]
-  );
-
   const selectPuzzleDate = useCallback(
     async (dateStr: string | null) => {
       await loadTargetDate(dateStr);
@@ -519,11 +470,8 @@ export function useGameSession(customSttAdapter?: BrowserSttAdapter): GameSessio
     toggleHardMode,
     setDraftGuess,
     submitGuess,
+    repeatAttempt,
     toggleMicRecording,
-    startChainReplay,
-    stopChainReplay,
-    advanceChainReplay,
-    jumpToReplayStep,
     selectPuzzleDate,
     retryLoad,
   };

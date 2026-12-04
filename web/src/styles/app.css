@@ -1,4 +1,4 @@
-/* Crossed Wires: one dark room, one bulb, one phone, and paper slips on the table.
+/* Crossed Wires: a lamp-lit study, a walnut desk, one phone, and paper slips on the desk.
    Every colour and face comes from tokens.css. */
 
 *,
@@ -189,10 +189,6 @@ button:disabled {
   padding: var(--space-4) var(--gutter) 0;
 }
 
-.archive-bar-label {
-  color: var(--color-ink-dark-muted);
-}
-
 .archive-bar .quiet-btn {
   border-color: var(--color-device-rule);
   color: var(--color-ink-dark);
@@ -256,15 +252,41 @@ button:disabled {
   }
 }
 
-.slip-meta {
-  display: flex;
-  justify-content: space-between;
-  gap: var(--space-4);
-  margin: 0;
-  padding-bottom: var(--space-2);
-  border-bottom: 1px dashed var(--color-paper-rule);
-  font-size: var(--text-sm);
-  color: var(--color-ink-muted);
+/* Before the call the slip is only a tag on the table in front of the phone */
+.slip.is-idle,
+.slip.is-ringing {
+  grid-column: 1;
+  align-self: end;
+  justify-self: center;
+  width: fit-content;
+  padding: var(--space-6) var(--space-8);
+}
+
+/* During the call and after it the slip is a ruled notebook page: blue-grey rules, a red margin,
+   and every block below is a whole number of lines tall so writing sits on the rules */
+.slip.is-page {
+  gap: var(--line);
+  padding: var(--line) var(--space-6) var(--line) calc(var(--margin-x) + var(--space-4));
+  line-height: var(--line);
+  background-color: var(--color-paper);
+  background-image:
+    linear-gradient(
+      to right,
+      transparent calc(var(--margin-x) - 2px),
+      var(--color-margin) calc(var(--margin-x) - 2px) var(--margin-x),
+      transparent var(--margin-x)
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0 calc(var(--line) - 1px),
+      var(--color-page-rule) calc(var(--line) - 1px) var(--line)
+    );
+  background-attachment: local;
+}
+
+.slip.is-page .slip-head {
+  font-size: var(--text-page-head);
+  line-height: var(--line);
 }
 
 .slip-head {
@@ -276,12 +298,6 @@ button:disabled {
   color: var(--color-ink);
   overflow-wrap: break-word;
   min-width: 0;
-}
-
-.slip-body {
-  margin: 0;
-  max-width: 34ch;
-  color: var(--color-ink-muted);
 }
 
 /* The one filled action: a rubber stamp in oxblood */
@@ -447,23 +463,25 @@ button:disabled {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
-  gap: var(--space-3) var(--space-2);
+  gap: 0 var(--space-3);
 }
 
+/* One ruled line per row of blanks; the words are written in by hand as they come through */
 .word-slot {
   display: inline-grid;
   place-items: end center;
   min-width: 56px;
-  height: 36px;
-  padding: 0 var(--space-1) 2px;
+  height: var(--line);
+  padding: 0 var(--space-1);
   border-bottom: 2px solid var(--color-ink);
-  font-size: var(--text-md);
-  font-weight: 700;
+  font-family: var(--font-hand);
+  font-size: var(--text-hand);
+  font-weight: 500;
+  line-height: var(--line);
   color: var(--color-ink);
 }
 
 .word-slot.is-article {
-  font-weight: 400;
   color: var(--color-ink-muted);
   border-bottom-color: var(--color-ink-muted);
 }
@@ -492,6 +510,7 @@ button:disabled {
   background: var(--color-paper-3);
   color: var(--color-ink);
   font-size: var(--text-sm);
+  line-height: 1.5;
   rotate: -3deg;
   box-shadow: var(--shadow-small);
 }
@@ -517,17 +536,25 @@ button:disabled {
   list-style: none;
 }
 
+/* Each guess on its own ruled line; the number hangs in the margin left of the red rule */
 .ledger-row {
   display: grid;
-  grid-template-columns: 20px minmax(0, 1fr) auto;
+  grid-template-columns: var(--margin-x) minmax(0, 1fr) auto;
   align-items: baseline;
-  gap: var(--space-3);
-  padding: var(--space-1) 0;
-  border-bottom: 1px dotted var(--color-paper-rule);
+  min-height: var(--line);
+  margin-left: calc(var(--margin-x) * -1);
+  line-height: var(--line);
   animation: ink-in var(--dur-long) var(--ease) both;
 }
 
+/* Drop the handwriting so its baseline rests on the rule, not mid-line */
+.ledger-row > * {
+  translate: 0 var(--ink-drop);
+}
+
 .ledger-num {
+  padding-right: var(--space-6);
+  text-align: right;
   font-size: var(--text-sm);
   color: var(--color-ink-muted);
 }
@@ -535,47 +562,124 @@ button:disabled {
 .ledger-text {
   min-width: 0;
   overflow-wrap: break-word;
-  color: var(--color-ink-muted);
-  text-decoration: line-through;
-  text-decoration-color: var(--color-ink-muted);
+  font-family: var(--font-hand);
+  font-size: var(--text-hand);
+  font-weight: 500;
+  color: var(--color-ink);
 }
 
+/* Words that missed are struck through in red pen; words that counted stay, underlined */
+.ledger-word {
+  text-decoration: line-through;
+  text-decoration-color: var(--color-stamp);
+  text-decoration-thickness: 2px;
+}
+
+.ledger-word.is-hit {
+  text-decoration: underline;
+  text-decoration-color: var(--color-stamp);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+/* Articles, and words already got right on an earlier line: left as written */
+.ledger-word.is-plain {
+  text-decoration: none;
+}
+
+/* A guess tried again: its earlier line is boxed in red and jolts */
+.ledger-row.is-repeat .ledger-text {
+  outline: 2px solid var(--color-stamp);
+  outline-offset: 2px;
+  border-radius: var(--radius-control);
+  animation: repeat-jolt var(--dur-long) var(--ease);
+}
+
+@keyframes repeat-jolt {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-4px);
+  }
+  75% {
+    transform: translateX(4px);
+  }
+}
+
+/* Scores marked in red pen; the winning one is kept and circled */
 .ledger-pct {
-  font-weight: 700;
+  padding: 0 var(--space-2);
+  margin-left: var(--space-3);
+  font-family: var(--font-hand);
+  font-size: var(--text-hand);
+  font-weight: 500;
   color: var(--color-stamp);
+}
+
+.ledger-row.is-win .ledger-word {
+  text-decoration: none;
+}
+
+.ledger-row.is-win .ledger-pct {
+  outline: 2px solid var(--color-stamp);
+  outline-offset: -4px;
+  border-radius: var(--radius-round);
 }
 
 /* ───────── Guess line ───────── */
 
+/* The sentence on its own lines, full width; mic and send stand on a two-line band under it */
 .guess-form {
   display: grid;
   grid-template-columns: 44px minmax(0, 1fr) 48px;
+  grid-template-rows: auto calc(var(--line) * 2);
   align-items: center;
-  gap: var(--space-3);
+  column-gap: var(--space-3);
 }
 
-.guess-input {
-  width: 100%;
+.guess-form .slots-row {
+  grid-column: 1 / -1;
+}
+
+.guess-form .submit-btn {
+  grid-column: 3;
+}
+
+/* A blank waiting for a word: the writing line, a touch heavier than the page's rules */
+.word-blank {
   min-width: 0;
-  height: 48px;
+  height: var(--line);
   padding: 0 var(--space-1);
   border: 0;
-  border-bottom: 2px solid var(--color-ink);
   border-radius: 0;
   background: transparent;
+  box-shadow: inset 0 -2px 0 var(--color-ink);
   color: var(--color-ink);
-  font: inherit;
-  font-size: var(--text-md);
+  font-family: var(--font-hand);
+  font-size: var(--text-hand);
+  font-weight: 500;
+  line-height: var(--line);
+  text-align: center;
 }
 
-.guess-input::placeholder {
+/* Focus: only the writing line changes, heavier and in red pen; no box around the word */
+.word-blank:focus-visible {
+  outline: none;
+  box-shadow: inset 0 -4px 0 var(--color-stamp);
+}
+
+/* Result footer: when the next call rings, and the run of wins so far */
+.next-call {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 var(--space-4);
+  margin: 0;
+  font-size: var(--text-base);
+  line-height: var(--line);
   color: var(--color-ink-muted);
-}
-
-.guess-input:focus-visible {
-  outline: 2px solid var(--color-focus-paper);
-  outline-offset: 2px;
-  background: var(--color-paper-2);
 }
 
 .mic-btn {
@@ -604,18 +708,6 @@ button:disabled {
   border-color: var(--color-stamp);
   background: var(--color-stamp);
   color: var(--color-stamp-ink);
-}
-
-.mic-progress-pct {
-  position: absolute;
-  right: -8px;
-  bottom: -8px;
-  padding: 0 var(--space-1);
-  border-radius: var(--radius-paper);
-  background: var(--color-ink);
-  color: var(--color-paper);
-  font-size: 12px;
-  line-height: 18px;
 }
 
 .submit-btn {
@@ -657,155 +749,22 @@ button:disabled {
 
 /* ───────── Result ───────── */
 
-.result-head-row {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: var(--space-4);
-}
-
-.result-stamp {
-  flex: none;
-  margin-top: var(--space-1);
-  padding: var(--space-1) var(--space-3);
-  border: 2px solid var(--color-stamp);
-  border-radius: var(--radius-control);
-  color: var(--color-stamp);
-  font-family: var(--font-display);
-  font-size: var(--text-lg);
-  line-height: 1.2;
-  rotate: -8deg;
-  opacity: 0.88;
-  animation: stamp-down var(--dur-short) var(--ease) both;
-  animation-delay: var(--dur-long);
-}
-
-@keyframes stamp-down {
-  from {
-    opacity: 0;
-    transform: scale(1.4);
-  }
-  to {
-    opacity: 0.88;
-    transform: scale(1);
-  }
-}
-
+/* The answer, written out in full on the page */
 .reveal-card {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: var(--space-4);
-  padding: var(--space-4) 0;
-  border-top: 2px solid var(--color-ink);
-  border-bottom: 1px solid var(--color-paper-rule);
+  min-height: calc(var(--line) * 2);
 }
 
 .reveal-sentence {
   margin: 0;
-  font-family: var(--font-display);
+  font-family: var(--font-hand);
   font-size: var(--text-reveal);
-  line-height: 1.2;
+  font-weight: 500;
+  line-height: var(--line);
   overflow-wrap: break-word;
   min-width: 0;
-}
-
-.call-log {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-}
-
-.call-log-head,
-.call-log-row {
-  display: grid;
-  grid-template-columns: 72px minmax(0, 1fr) 76px;
-  gap: var(--space-3);
-}
-
-.call-log-head {
-  font-size: var(--text-sm);
-  color: var(--color-ink-muted);
-}
-
-.call-log-head-score {
-  text-align: right;
-}
-
-.call-log-rows {
-  display: flex;
-  flex-direction: column;
-}
-
-.call-log-row {
-  align-items: center;
-  padding: var(--space-2) 0;
-  border-bottom: 1px dotted var(--color-paper-rule);
-}
-
-.call-log-attempt,
-.call-log-score {
-  display: flex;
-  flex-direction: column;
-  font-size: var(--text-sm);
-  line-height: 1.3;
-}
-
-.attempt-try {
-  font-weight: 700;
-}
-
-.attempt-round,
-.score-words {
-  color: var(--color-ink-muted);
-}
-
-.call-log-middle {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-  min-width: 0;
-}
-
-.attempt-guess-text {
-  margin: 0;
-  overflow-wrap: break-word;
-}
-
-.score-track {
-  position: relative;
-  display: block;
-  height: 6px;
-  background: var(--color-paper-3);
-}
-
-.score-fill {
-  position: absolute;
-  inset: 0;
-  background: var(--color-ink-muted);
-  transform: scaleX(var(--fill));
-  transform-origin: left;
-}
-
-.score-fill.is-win {
-  background: var(--color-stamp);
-}
-
-.score-threshold-mark {
-  position: absolute;
-  top: -3px;
-  bottom: -3px;
-  left: 90%;
-  width: 2px;
-  background: var(--color-ink);
-}
-
-.call-log-score {
-  align-items: flex-end;
-}
-
-.score-pct {
-  font-weight: 700;
-  font-size: var(--text-base);
 }
 
 .result-actions {
@@ -821,73 +780,6 @@ button:disabled {
   padding: 0 var(--space-3);
   font-size: var(--text-base);
   white-space: nowrap;
-}
-
-/* ───────── Chain replay: back on the tape machine ───────── */
-
-.chain-panel {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  padding: var(--space-4);
-  border-radius: var(--radius-device);
-  background: var(--color-device);
-  color: var(--color-ink-dark);
-}
-
-.chain-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-}
-
-.chain-step-label {
-  margin: 0;
-  color: var(--color-ink-dark-muted);
-}
-
-.chain-controls {
-  display: flex;
-  gap: var(--space-1);
-}
-
-.chain-caption {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: var(--text-lg);
-  line-height: 1.25;
-  min-height: 2.5em;
-}
-
-.chain-rail {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-1);
-}
-
-.chain-pill {
-  min-width: 44px;
-  height: 44px;
-  padding: 0 var(--space-2);
-  border: 1px solid var(--color-device-rule);
-  border-radius: var(--radius-control);
-  background: transparent;
-  color: var(--color-ink-dark-muted);
-  font-size: var(--text-sm);
-  transition:
-    color var(--dur-micro) var(--ease),
-    background-color var(--dur-micro) var(--ease);
-}
-
-.chain-pill:hover {
-  color: var(--color-ink-dark);
-}
-
-.chain-pill.is-active {
-  border-color: var(--color-tungsten);
-  background: var(--color-tungsten);
-  color: var(--color-room);
 }
 
 /* ───────── Dialogs: manila folders ───────── */
@@ -1202,6 +1094,14 @@ button:disabled {
     overflow: visible;
     padding: var(--space-8) var(--space-5) var(--space-6);
   }
+
+  /* The tag sits just in front of the phone, not at the foot of the screen */
+  .slip.is-idle,
+  .slip.is-ringing {
+    align-self: start;
+    margin-top: var(--space-16);
+    padding: var(--space-6) var(--space-8);
+  }
 }
 
 @media (max-width: 420px) {
@@ -1223,7 +1123,7 @@ button:disabled {
   .cw-dialog[open],
   .word-slot.is-revealed,
   .ledger-row,
-  .result-stamp,
+  .ledger-row.is-repeat .ledger-text,
   .waveform-track.is-playing .wave-bar,
   .spin-icon {
     animation: none;

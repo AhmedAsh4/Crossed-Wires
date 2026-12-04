@@ -18,9 +18,9 @@ export function HowToPlayDialog({
   return (
     <ModalDialog open={open} title="How to play" onClose={onClose}>
       <ol className="dialog-list">
-        <li>Listen to round 10, the most garbled call on the line.</li>
+        <li>Listen to the call. It starts out badly garbled.</li>
         <li>Say or type your guess, then edit the text before dialing it in.</li>
-        <li>Each wrong guess plays a clearer round and reveals matching words in place.</li>
+        <li>Each wrong guess plays a clearer line and reveals matching words in place.</li>
         <li>After guess 3, the sentence category appears. Reach 90% within 6 guesses.</li>
       </ol>
 
