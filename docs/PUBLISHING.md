@@ -23,6 +23,9 @@ Work through this once. Every item is a free tier that refuses work instead of c
       nothing is charged. Never "upgrade" the project.
 - [ ] **GitHub:** the repository is public (Actions minutes are free for public repos),
       and the six GHCR packages are public (free storage and pulls).
+- [ ] **GitHub default branch is `master`.** Scheduled workflows run only from the
+      default branch, and Run workflow buttons only list workflows that exist there. If
+      the default is anything else, the nightly never fires.
 - [ ] **Cloudflare:** Pages Free and Workers Free with D1 Free. Do not add a payment
       method or subscribe to Workers Paid. On the free plan, requests past the daily
       limit are refused, not billed.
