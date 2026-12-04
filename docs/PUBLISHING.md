@@ -38,7 +38,8 @@ Work through this once. Every item is a free tier that refuses work instead of c
 | Name | Kind | Used by | Value |
 |---|---|---|---|
 | `GEMINI_API_KEY` | secret | nightly-factory | Free-tier AI Studio key (see checklist) |
-| `STATS_API_URL` | variable | nightly-factory | `https://crossed-wires-stats.<you>.workers.dev`, or unset |
+| `STATS_API_URL` | variable | nightly-factory, site-check | `https://crossed-wires-stats.<you>.workers.dev`, or unset |
+| `SITE_URL` | variable | site-check | `https://crossed-wires.pages.dev`, or unset until launch |
 
 Only the nightly's "Require the key" and "Run the factory" steps receive the key. The
 driver hands it to a per-run Kubernetes Secret on stdin, so it never appears in a
@@ -181,6 +182,39 @@ archive rules (no streak, no stats), and the ops page shows "Repeat in play".
 
 Re-run from Actions once the cause is fixed. `backfill_days` catches up several days at
 once.
+
+## When the live site breaks
+
+`site-check.yml` runs daily at 05:47 UTC (and by hand). It fetches `SITE_URL`, the live
+`/puzzles/index.json` and today's puzzle file. If any is missing it opens an issue
+labelled `site-alert`, or comments on the open one. The stats Worker is checked too, but
+only as a warning, since play never depends on it. With `SITE_URL` unset the check does
+nothing.
+
+There is no client-side error tracker, on purpose: it would need a paid service or
+would send player data. Billing is capped by the zero-billing checklist above, so there
+is no cost spike to watch for.
+
+## Backups and rollback
+
+- **Puzzles and the queue** live in git. To undo a bad nightly, `git revert` its commit
+  and push; Pages rebuilds from master.
+- **The site:** Workers & Pages → the project → Deployments → pick an earlier build →
+  Rollback. This is instant and does not touch git, so fix master before the next push.
+- **The stats Worker:** `npx --yes wrangler@4 rollback` from `worker/` restores the
+  previous deployment.
+- **D1:** Time Travel can restore the database to a point in the recent past
+  (`npx --yes wrangler@4 d1 time-travel restore crossed-wires-stats --timestamp=<ISO>`).
+  Check the retention window on your plan; the Free plan keeps about 7 days. The data
+  is anonymous aggregates only, so losing it costs calibration history, not player data.
+- **Player progress and stats** live in each browser's local storage. There is nothing
+  server-side to back up or restore.
+
+## Privacy page
+
+`web/public/privacy.html` is linked from How to play. Before launch, replace
+`CONTACT_EMAIL_PLACEHOLDER` (twice) with a real contact address. Keep the page in step
+with `shared/schemas/stats.schema.json` and the localStorage keys if either changes.
 
 ## Blind tuning (2–4 weeks before launch)
 

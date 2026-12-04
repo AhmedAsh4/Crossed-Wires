@@ -1,0 +1,76 @@
+name: Site check
+
+# The nightly alerts when the factory fails. This catches the other half: the live site
+# not serving today's puzzle (a failed Pages build, a bad deploy, a missing day).
+on:
+  schedule:
+    - cron: "47 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      SITE_URL: ${{ vars.SITE_URL }}
+      STATS_API_URL: ${{ vars.STATS_API_URL }}
+    steps:
+      - name: Live site serves today's puzzle
+        run: |
+          if [ -z "$SITE_URL" ]; then
+            echo "::notice::SITE_URL repository variable not set; nothing to check yet"
+            exit 0
+          fi
+          base="${SITE_URL%/}"
+          today=$(date -u +%F)
+          curl -fsS --max-time 20 -o /dev/null "$base/"
+          curl -fsS --max-time 20 -o index.json "$base/puzzles/index.json"
+          path=$(jq -r --arg d "$today" '.puzzles[] | select(.date == $d) | .puzzlePath' index.json)
+          if [ -z "$path" ]; then
+            echo "::error::the live site has no puzzle for $today (players get a repeat)"
+            exit 1
+          fi
+          curl -fsS --max-time 20 -o /dev/null "$base/${path#/}"
+          ahead=$(jq --arg d "$today" '[.puzzles[] | select(.date > $d)] | length' index.json)
+          echo "Today's puzzle is live; $ahead more day(s) deployed ahead."
+
+      - name: Stats service (informational; play never depends on it)
+        if: env.STATS_API_URL != ''
+        run: |
+          if ! curl -fsS --max-time 20 -o /dev/null "${STATS_API_URL%/}/api/stats/summary"; then
+            echo "::warning::the stats service did not answer; players are unaffected"
+          fi
+
+  alert:
+    needs: check
+    if: failure()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - name: Open or update the site-alert issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh label create site-alert --color B60205 \
+            --description "The live site is not serving today's puzzle" --force
+          body=$(printf '%s\n' \
+            "The live site check failed for UTC day $(date -u +%F)." \
+            "" \
+            "- Run: ${RUN_URL}" \
+            "" \
+            "Check the latest Cloudflare Pages deployment; roll back from the Pages" \
+            "dashboard if it broke. See docs/PUBLISHING.md, Backups and rollback.")
+          existing=$(gh issue list --label site-alert --state open \
+            --json number --jq '.[0].number // empty')
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body "$body"
+          else
+            gh issue create --title "Live site check failed" --label site-alert --body "$body"
+          fi
