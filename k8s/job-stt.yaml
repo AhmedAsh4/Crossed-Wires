@@ -1,0 +1,60 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: stage-stt-round-1
+  namespace: crossed-wires-nightly
+  labels:
+    app.kubernetes.io/part-of: crossed-wires
+    crossed-wires/stage: stt
+    crossed-wires/round: "1"
+spec:
+  completionMode: Indexed
+  completions: 20
+  parallelism: 4
+  backoffLimit: 1
+  template:
+    spec:
+      restartPolicy: Never
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+      containers:
+        - name: stt
+          image: ghcr.io/crossed-wires/stt:latest
+          env:
+            - name: CW_ROUND
+              value: "1"
+          args:
+            - --work-dir
+            - /work
+            - --round
+            - "$(CW_ROUND)"
+            - --mode
+            - "$(CW_MODE)"
+            - --garble-config
+            - /etc/crossed-wires/garble-default.yaml
+          envFrom:
+            - configMapRef:
+                name: factory-config
+          resources:
+            requests:
+              cpu: "600m"
+              memory: "1Gi"
+            limits:
+              cpu: "900m"
+              memory: "2Gi"
+          volumeMounts:
+            - name: work
+              mountPath: /work
+            - name: config
+              mountPath: /etc/crossed-wires
+              readOnly: true
+      volumes:
+        - name: work
+          persistentVolumeClaim:
+            claimName: factory-work-pvc
+        - name: config
+          configMap:
+            name: factory-config

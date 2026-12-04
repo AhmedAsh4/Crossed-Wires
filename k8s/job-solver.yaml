@@ -1,0 +1,59 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: stage-solver
+  namespace: crossed-wires-nightly
+  labels:
+    app.kubernetes.io/part-of: crossed-wires
+    crossed-wires/stage: solver
+spec:
+  completionMode: Indexed
+  completions: 20
+  parallelism: 4
+  backoffLimit: 1
+  template:
+    spec:
+      restartPolicy: Never
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+      containers:
+        - name: solver
+          image: ghcr.io/crossed-wires/solver:latest
+          args:
+            - --work-dir
+            - /work
+            - --trials
+            - "3"
+            - --mode
+            - "$(CW_MODE)"
+            - --garble-config
+            - /etc/crossed-wires/garble-default.yaml
+          envFrom:
+            - configMapRef:
+                name: factory-config
+            - secretRef:
+                name: factory-secrets
+                optional: true
+          resources:
+            requests:
+              cpu: "600m"
+              memory: "1536Mi"
+            limits:
+              cpu: "900m"
+              memory: "2560Mi"
+          volumeMounts:
+            - name: work
+              mountPath: /work
+            - name: config
+              mountPath: /etc/crossed-wires
+              readOnly: true
+      volumes:
+        - name: work
+          persistentVolumeClaim:
+            claimName: factory-work-pvc
+        - name: config
+          configMap:
+            name: factory-config

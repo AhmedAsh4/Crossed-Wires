@@ -1,0 +1,51 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: stage-select-publish
+  namespace: crossed-wires-nightly
+  labels:
+    app.kubernetes.io/part-of: crossed-wires
+    crossed-wires/stage: select-publish
+spec:
+  backoffLimit: 0
+  template:
+    spec:
+      restartPolicy: Never
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+      containers:
+        - name: select-publish
+          image: ghcr.io/crossed-wires/select-publish:latest
+          args:
+            - --work-dir
+            - /work
+            - --publish-dir
+            - /work/publish
+            - --garble-config
+            - /etc/crossed-wires/garble-default.yaml
+          envFrom:
+            - configMapRef:
+                name: factory-config
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "256Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+          volumeMounts:
+            - name: work
+              mountPath: /work
+            - name: config
+              mountPath: /etc/crossed-wires
+              readOnly: true
+      volumes:
+        - name: work
+          persistentVolumeClaim:
+            claimName: factory-work-pvc
+        - name: config
+          configMap:
+            name: factory-config

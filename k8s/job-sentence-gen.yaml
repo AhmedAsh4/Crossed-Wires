@@ -1,0 +1,58 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: stage-sentence-gen
+  namespace: crossed-wires-nightly
+  labels:
+    app.kubernetes.io/part-of: crossed-wires
+    crossed-wires/stage: sentence-gen
+spec:
+  backoffLimit: 1
+  template:
+    spec:
+      restartPolicy: Never
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+      containers:
+        - name: sentence-gen
+          image: ghcr.io/crossed-wires/sentence-gen:latest
+          args:
+            - --work-dir
+            - /work
+            - --candidates
+            - "$(CW_CANDIDATES)"
+            - --seed
+            - "$(CW_SEED)"
+            - --mode
+            - "$(CW_MODE)"
+            - --garble-config
+            - /etc/crossed-wires/garble-default.yaml
+          envFrom:
+            - configMapRef:
+                name: factory-config
+            - secretRef:
+                name: factory-secrets
+                optional: true
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "256Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+          volumeMounts:
+            - name: work
+              mountPath: /work
+            - name: config
+              mountPath: /etc/crossed-wires
+              readOnly: true
+      volumes:
+        - name: work
+          persistentVolumeClaim:
+            claimName: factory-work-pvc
+        - name: config
+          configMap:
+            name: factory-config

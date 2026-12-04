@@ -1,0 +1,28 @@
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: factory-quota
+  namespace: crossed-wires-nightly
+spec:
+  hard:
+    requests.cpu: "3200m"
+    requests.memory: "8Gi"
+    limits.cpu: "3800m"
+    limits.memory: "12Gi"
+    pods: "12"
+    persistentvolumeclaims: "2"
+---
+apiVersion: v1
+kind: LimitRange
+metadata:
+  name: factory-pod-defaults
+  namespace: crossed-wires-nightly
+spec:
+  limits:
+    - type: Container
+      defaultRequest:
+        cpu: "400m"
+        memory: "512Mi"
+      default:
+        cpu: "900m"
+        memory: "2500Mi"

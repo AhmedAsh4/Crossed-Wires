@@ -1,0 +1,83 @@
+# Local laptop development compose stack: 1 candidate across all 6 pipeline stages.
+# Usage example:
+#   docker compose run --rm sentence-gen --candidates 1 --seed 20261204 --mode mock
+#   docker compose run --rm tts --round 1 --candidate-index 0 --mode mock
+#   docker compose run --rm degrade --round 1 --candidate-index 0 --mode mock
+#   docker compose run --rm stt --round 1 --candidate-index 0 --mode mock
+#   docker compose run --rm solver --candidate-index 0 --mode mock
+#   docker compose run --rm select-publish --publish-dir /publish
+
+services:
+  sentence-gen:
+    build:
+      context: .
+      dockerfile: images/sentence-gen/Dockerfile
+    image: crossed-wires/sentence-gen:dev
+    user: "1000:1000"
+    environment:
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      CW_SEED: ${CW_SEED:-20261204}
+      CW_CANDIDATES: ${CW_CANDIDATES:-1}
+    volumes:
+      - ./work:/work
+    command: ["--work-dir", "/work", "--candidates", "${CW_CANDIDATES:-1}", "--seed", "${CW_SEED:-20261204}", "--mode", "${CW_MODE:-real}"]
+
+  tts:
+    build:
+      context: .
+      dockerfile: images/tts/Dockerfile
+    image: crossed-wires/tts:dev
+    user: "1000:1000"
+    environment:
+      CW_CANDIDATE_INDEX: ${CW_CANDIDATE_INDEX:-0}
+    volumes:
+      - ./work:/work
+    command: ["--work-dir", "/work", "--round", "${CW_ROUND:-1}", "--mode", "${CW_MODE:-real}"]
+
+  degrade:
+    build:
+      context: .
+      dockerfile: images/degrade/Dockerfile
+    image: crossed-wires/degrade:dev
+    user: "1000:1000"
+    environment:
+      CW_CANDIDATE_INDEX: ${CW_CANDIDATE_INDEX:-0}
+    volumes:
+      - ./work:/work
+    command: ["--work-dir", "/work", "--round", "${CW_ROUND:-1}", "--mode", "${CW_MODE:-real}"]
+
+  stt:
+    build:
+      context: .
+      dockerfile: images/stt/Dockerfile
+    image: crossed-wires/stt:dev
+    user: "1000:1000"
+    environment:
+      CW_CANDIDATE_INDEX: ${CW_CANDIDATE_INDEX:-0}
+    volumes:
+      - ./work:/work
+    command: ["--work-dir", "/work", "--round", "${CW_ROUND:-1}", "--mode", "${CW_MODE:-real}"]
+
+  solver:
+    build:
+      context: .
+      dockerfile: images/solver/Dockerfile
+    image: crossed-wires/solver:dev
+    user: "1000:1000"
+    environment:
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      CW_CANDIDATE_INDEX: ${CW_CANDIDATE_INDEX:-0}
+    volumes:
+      - ./work:/work
+    command: ["--work-dir", "/work", "--mode", "${CW_MODE:-real}"]
+
+  select-publish:
+    build:
+      context: .
+      dockerfile: images/select-publish/Dockerfile
+    image: crossed-wires/select-publish:dev
+    user: "1000:1000"
+    volumes:
+      - ./work:/work
+      - ./publish:/publish
+    command: ["--work-dir", "/work", "--publish-dir", "/publish"]
