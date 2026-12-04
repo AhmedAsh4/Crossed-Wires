@@ -1,4 +1,4 @@
-import { scoreGuess } from "../scoring/scorer.js";
+import { scoreGuess, tokenizeWords } from "../scoring/scorer.js";
 import type {
   GameConfigOptions,
   GameState,
@@ -140,6 +140,7 @@ export function gameReducer(
       if (state.phase !== "call") return state;
       const trimmed = state.draftGuess.trim();
       if (!trimmed) return state;
+      if (findRepeatedGuess(state.history, trimmed) !== null) return state;
 
       const result = scoreGuess(puzzle.originalSentence, trimmed);
       const nextAttempts = state.attemptsUsed + 1;
@@ -228,6 +229,21 @@ export function gameReducer(
       return state;
     }
   }
+}
+
+function contentKey(text: string): string {
+  return tokenizeWords(text)
+    .filter((slot) => !slot.isArticle)
+    .map((slot) => slot.normalized)
+    .join(" ");
+}
+
+/** The attempt number of an earlier guess with the same words (case, punctuation and articles ignored), or null. */
+export function findRepeatedGuess(history: GuessRecord[], guess: string): number | null {
+  const key = contentKey(guess);
+  if (!key) return null;
+  const match = history.find((record) => contentKey(record.guessText) === key);
+  return match ? match.attempt : null;
 }
 
 export function getVisibleSlots(

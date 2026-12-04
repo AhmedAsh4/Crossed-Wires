@@ -693,6 +693,97 @@
           5
         ]
       }
+    },
+    {
+      "name": "fuzzy_missing_letter_uk_us",
+      "original": "My cat stole the neighbour's sandwich.",
+      "guess": "my cat stole the neigbor's sandwich",
+      "expected": {
+        "score": 1.0,
+        "pct": 100,
+        "matchedCount": 5,
+        "totalCount": 5,
+        "orderScore": 1.0,
+        "matchedIndices": [
+          0,
+          1,
+          2,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "name": "fuzzy_transposed_letters",
+      "original": "The kitchen window was open.",
+      "guess": "the kicthen widnow was open",
+      "expected": {
+        "score": 1.0,
+        "pct": 100,
+        "matchedCount": 4,
+        "totalCount": 4,
+        "orderScore": 1.0,
+        "matchedIndices": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "name": "fuzzy_changed_letter",
+      "original": "Grandma lost her garden gloves.",
+      "guess": "grandma lost her gardem gloves",
+      "expected": {
+        "score": 1.0,
+        "pct": 100,
+        "matchedCount": 5,
+        "totalCount": 5,
+        "orderScore": 1.0,
+        "matchedIndices": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "name": "fuzzy_short_words_not_forgiven",
+      "original": "The cat sat on the mat.",
+      "guess": "the car sat on the map",
+      "expected": {
+        "score": 0.5,
+        "pct": 50,
+        "matchedCount": 2,
+        "totalCount": 4,
+        "orderScore": 1.0,
+        "matchedIndices": [
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "name": "split_word_joined",
+      "original": "My cat stole the neighbour's sandwich.",
+      "guess": "my cat stole the neighbour's sand wich",
+      "expected": {
+        "score": 1.0,
+        "pct": 100,
+        "matchedCount": 5,
+        "totalCount": 5,
+        "orderScore": 1.0,
+        "matchedIndices": [
+          0,
+          1,
+          2,
+          4,
+          5
+        ]
+      }
     }
   ]
 }

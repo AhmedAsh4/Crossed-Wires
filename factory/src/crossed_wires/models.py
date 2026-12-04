@@ -6,7 +6,7 @@ from dataclasses import asdict, dataclass, field
 from typing import Any, Literal
 
 SttModelName = Literal["tiny", "base"]
-MatchKind = Literal["exact", "variant", "phonetic"]
+MatchKind = Literal["exact", "variant", "phonetic", "fuzzy"]
 
 
 @dataclass(frozen=True)
@@ -36,6 +36,8 @@ class MatchDetail:
     guess_index: int
     guess_word: str
     match_type: MatchKind
+    # 2 when a word split in two ("sand wich") matched as one; the pair starts at guess_index
+    guess_span: int = 1
 
 
 @dataclass(frozen=True)

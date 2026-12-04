@@ -1,5 +1,5 @@
 export type SttModelName = "tiny" | "base";
-export type MatchKind = "exact" | "variant" | "phonetic";
+export type MatchKind = "exact" | "variant" | "phonetic" | "fuzzy";
 export type GamePhase = "idle" | "ringing" | "call" | "won" | "lost";
 export type InputMode = "voice" | "typed" | "mixed";
 export type ReplayStep = "clean" | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10;
@@ -71,6 +71,8 @@ export interface MatchDetail {
   originalIndex: number;
   originalWord: string;
   guessIndex: number;
+  // 2 when a word split in two ("sand wich") matched as one; the pair starts at guessIndex
+  guessSpan: number;
   guessWord: string;
   matchType: MatchKind;
 }

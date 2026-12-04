@@ -432,14 +432,51 @@ def words_match(orig_norm: str, guess_norm: str) -> MatchKind | None:
             if any(len(code) >= 2 for code in l_overlap):
                 return "phonetic"
 
+    # Near spellings of longer words: the raw words or their lemmas are at least 75% alike
+    if _is_fuzzy(orig_norm, guess_norm) or _is_fuzzy(orig_lemma, guess_lemma):
+        return "fuzzy"
+
     return None
+
+
+# Three-letter words are left out: one letter apart there is usually a different word (cat, car)
+FUZZY_MIN_LENGTH = 4
+
+
+def _is_fuzzy(a: str, b: str) -> bool:
+    """At least 75% alike: edits needed are at most a quarter of the longer word (4 * edits <= length)."""
+    if min(len(a), len(b)) < FUZZY_MIN_LENGTH:
+        return False
+    return 4 * edit_distance(a, b) <= max(len(a), len(b))
+
+
+def edit_distance(a: str, b: str) -> int:
+    """Letters dropped, added or changed, with two swapped neighbours counting as one edit."""
+    rows: list[list[int]] = []
+    for i in range(len(a) + 1):
+        row: list[int] = []
+        for j in range(len(b) + 1):
+            if i == 0 or j == 0:
+                row.append(i + j)
+                continue
+            cost = 0 if a[i - 1] == b[j - 1] else 1
+            best = min(rows[i - 1][j] + 1, row[j - 1] + 1, rows[i - 1][j - 1] + cost)
+            if i > 1 and j > 1 and a[i - 1] == b[j - 2] and a[i - 2] == b[j - 1]:
+                best = min(best, rows[i - 2][j - 2] + 1)
+            row.append(best)
+        rows.append(row)
+    return rows[len(a)][len(b)]
 
 
 _MATCH_PRIORITY: dict[MatchKind, int] = {
     "exact": 0,
     "variant": 1,
     "phonetic": 2,
+    "fuzzy": 3,
 }
+
+# Split-word matches rank after all single-word ones
+_JOINED_PRIORITY_OFFSET = 4
 
 
 def _compute_order_score(pairs: list[tuple[int, int]]) -> float:
@@ -479,22 +516,33 @@ def score_guess(original: str, guess: str) -> ScoreResult:
             matches=[],
         )
 
-    candidates: list[tuple[int, int, int, int, MatchKind, WordSlot, WordSlot]] = []
+    # (priority, distance, original index, guess index, guess span, guess word, kind, original slot)
+    candidates: list[tuple[int, int, int, int, int, str, MatchKind, WordSlot]] = []
     for oi, o_slot in enumerate(orig_content):
         for gi, g_slot in enumerate(guess_content):
             kind = words_match(o_slot.normalized, g_slot.normalized)
             if kind is not None:
                 candidates.append(
-                    (
-                        _MATCH_PRIORITY[kind],
-                        abs(oi - gi),
-                        o_slot.index,
-                        g_slot.index,
-                        kind,
-                        o_slot,
-                        g_slot,
-                    )
+                    (_MATCH_PRIORITY[kind], abs(oi - gi), o_slot.index, g_slot.index, 1, g_slot.text, kind, o_slot)
                 )
+            # A word split in two ("sand wich"): the pair, read as one word, can match.
+            # Ranked after every single-word match so it never steals a cleaner pairing.
+            nxt = guess_content[gi + 1] if gi + 1 < len(guess_content) else None
+            if nxt is not None and nxt.index == g_slot.index + 1:
+                joined_kind = words_match(o_slot.normalized, g_slot.normalized + nxt.normalized)
+                if joined_kind is not None:
+                    candidates.append(
+                        (
+                            _MATCH_PRIORITY[joined_kind] + _JOINED_PRIORITY_OFFSET,
+                            abs(oi - gi),
+                            o_slot.index,
+                            g_slot.index,
+                            2,
+                            f"{g_slot.text} {nxt.text}",
+                            joined_kind,
+                            o_slot,
+                        )
+                    )
 
     candidates.sort(key=lambda item: (item[0], item[1], item[2], item[3]))
 
@@ -502,18 +550,20 @@ def score_guess(original: str, guess: str) -> ScoreResult:
     used_guess: set[int] = set()
     matches: list[MatchDetail] = []
 
-    for _, _, o_idx, g_idx, kind, o_slot, g_slot in candidates:
-        if o_idx in used_orig or g_idx in used_guess:
+    for _, _, o_idx, g_idx, span, g_word, kind, o_slot in candidates:
+        guess_indices = [g_idx, g_idx + 1] if span == 2 else [g_idx]
+        if o_idx in used_orig or any(gi in used_guess for gi in guess_indices):
             continue
         used_orig.add(o_idx)
-        used_guess.add(g_idx)
+        used_guess.update(guess_indices)
         matches.append(
             MatchDetail(
                 original_index=o_slot.index,
                 original_word=o_slot.text,
-                guess_index=g_slot.index,
-                guess_word=g_slot.text,
+                guess_index=g_idx,
+                guess_word=g_word,
                 match_type=kind,
+                guess_span=span,
             )
         )
 

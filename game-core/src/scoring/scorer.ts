@@ -433,14 +433,52 @@ export function wordsMatch(origNorm: string, guessNorm: string): MatchKind | nul
     }
   }
 
+  // Near spellings of longer words: the raw words or their lemmas are at least 75% alike
+  if (isFuzzy(origNorm, guessNorm) || isFuzzy(origLemma, guessLemma)) return "fuzzy";
+
   return null;
+}
+
+// Three-letter words are left out: one letter apart there is usually a different word (cat, car)
+const FUZZY_MIN_LENGTH = 4;
+
+/** At least 75% alike: edits needed are at most a quarter of the longer word (4 * edits <= length). */
+function isFuzzy(a: string, b: string): boolean {
+  if (Math.min(a.length, b.length) < FUZZY_MIN_LENGTH) return false;
+  return 4 * editDistance(a, b) <= Math.max(a.length, b.length);
+}
+
+/** Letters dropped, added or changed, with two swapped neighbours counting as one edit. */
+export function editDistance(a: string, b: string): number {
+  const rows: number[][] = [];
+  for (let i = 0; i <= a.length; i += 1) {
+    const row: number[] = [];
+    for (let j = 0; j <= b.length; j += 1) {
+      if (i === 0 || j === 0) {
+        row.push(i + j);
+        continue;
+      }
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      let best = Math.min((rows[i - 1]?.[j] ?? 0) + 1, (row[j - 1] ?? 0) + 1, (rows[i - 1]?.[j - 1] ?? 0) + cost);
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) {
+        best = Math.min(best, (rows[i - 2]?.[j - 2] ?? 0) + 1);
+      }
+      row.push(best);
+    }
+    rows.push(row);
+  }
+  return rows[a.length]?.[b.length] ?? 0;
 }
 
 const MATCH_PRIORITY: Record<MatchKind, number> = {
   exact: 0,
   variant: 1,
   phonetic: 2,
+  fuzzy: 3,
 };
+
+// Split-word matches rank after all single-word ones
+const JOINED_PRIORITY_OFFSET = 4;
 
 function round6(value: number): number {
   return Math.round(value * 1_000_000) / 1_000_000;
@@ -500,9 +538,10 @@ export function scoreGuess(original: string, guess: string): ScoreResult {
     dist: number;
     origIndex: number;
     guessIndex: number;
+    guessSpan: number;
+    guessWord: string;
     kind: MatchKind;
     origSlot: WordSlot;
-    guessSlot: WordSlot;
   }
 
   const candidates: CandidateMatch[] = [];
@@ -515,10 +554,29 @@ export function scoreGuess(original: string, guess: string): ScoreResult {
           dist: Math.abs(oi - gi),
           origIndex: oSlot.index,
           guessIndex: gSlot.index,
+          guessSpan: 1,
+          guessWord: gSlot.text,
           kind,
           origSlot: oSlot,
-          guessSlot: gSlot,
         });
+      }
+      // A word split in two ("sand wich"): the pair, read as one word, can match.
+      // Ranked after every single-word match so it never steals a cleaner pairing.
+      const next = guessContent[gi + 1];
+      if (next && next.index === gSlot.index + 1) {
+        const joinedKind = wordsMatch(oSlot.normalized, gSlot.normalized + next.normalized);
+        if (joinedKind !== null) {
+          candidates.push({
+            prio: MATCH_PRIORITY[joinedKind] + JOINED_PRIORITY_OFFSET,
+            dist: Math.abs(oi - gi),
+            origIndex: oSlot.index,
+            guessIndex: gSlot.index,
+            guessSpan: 2,
+            guessWord: `${gSlot.text} ${next.text}`,
+            kind: joinedKind,
+            origSlot: oSlot,
+          });
+        }
       }
     });
   });
@@ -535,14 +593,16 @@ export function scoreGuess(original: string, guess: string): ScoreResult {
   const matches: MatchDetail[] = [];
 
   for (const c of candidates) {
-    if (usedOrig.has(c.origIndex) || usedGuess.has(c.guessIndex)) continue;
+    const guessIndices = c.guessSpan === 2 ? [c.guessIndex, c.guessIndex + 1] : [c.guessIndex];
+    if (usedOrig.has(c.origIndex) || guessIndices.some((gi) => usedGuess.has(gi))) continue;
     usedOrig.add(c.origIndex);
-    usedGuess.add(c.guessIndex);
+    guessIndices.forEach((gi) => usedGuess.add(gi));
     matches.push({
       originalIndex: c.origSlot.index,
       originalWord: c.origSlot.text,
-      guessIndex: c.guessSlot.index,
-      guessWord: c.guessSlot.text,
+      guessIndex: c.guessIndex,
+      guessSpan: c.guessSpan,
+      guessWord: c.guessWord,
       matchType: c.kind,
     });
   }

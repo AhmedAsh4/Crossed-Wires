@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   createInitialState,
+  findRepeatedGuess,
   gameReducer,
   getCurrentReplayStep,
   getVisibleSlots,
@@ -157,15 +158,34 @@ describe("gameReducer state machine", () => {
     loseState = gameReducer(loseState, { type: "PICK_UP" }, puzzle);
 
     const expectedRounds = [10, 9, 8, 7, 6, 5];
+    // Distinct guesses: a repeated one is refused without spending an attempt
+    const wrongGuesses = ["dog bus", "red kite", "blue lamp", "old shoe", "wet road", "hot tea"];
     for (let i = 0; i < 6; i += 1) {
       expect(loseState.currentRound).toBe(expectedRounds[i]);
-      loseState = gameReducer(loseState, { type: "SET_DRAFT_GUESS", text: "wrong guess" }, puzzle);
+      loseState = gameReducer(loseState, { type: "SET_DRAFT_GUESS", text: wrongGuesses[i] }, puzzle);
       loseState = gameReducer(loseState, { type: "SUBMIT_GUESS" }, puzzle);
     }
     expect(loseState.phase).toBe("lost");
     expect(loseState.attemptsUsed).toBe(6);
     expect(loseState.dialSpinCount).toBe(6);
     expect(getCurrentReplayStep(loseState)).toBe("clean");
+  });
+
+  it("refuses a guess with the same words as an earlier one, ignoring case, punctuation and articles", () => {
+    const puzzle = makePuzzle();
+    let state = createInitialState(puzzle);
+    state = gameReducer(state, { type: "START_CALL" }, puzzle);
+    state = gameReducer(state, { type: "PICK_UP" }, puzzle);
+    state = gameReducer(state, { type: "SET_DRAFT_GUESS", text: "dog bus" }, puzzle);
+    state = gameReducer(state, { type: "SUBMIT_GUESS" }, puzzle);
+    expect(state.attemptsUsed).toBe(1);
+
+    expect(findRepeatedGuess(state.history, "The Dog, bus!")).toBe(1);
+    expect(findRepeatedGuess(state.history, "dog bus stop")).toBeNull();
+
+    state = gameReducer(state, { type: "SET_DRAFT_GUESS", text: "Dog, bus" }, puzzle);
+    state = gameReducer(state, { type: "SUBMIT_GUESS" }, puzzle);
+    expect(state.attemptsUsed).toBe(1);
   });
 
   it("suppresses word reveals and category hints in hard mode, and toggles article visibility", () => {
