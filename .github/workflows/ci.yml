@@ -76,15 +76,13 @@ jobs:
         working-directory: web
         run: npm run test:e2e
       - name: Sloplint (0 FAIL, 0 WARN)
-        # ponytail: sloplint ships with the Hallmark skill, not with this repo. Drop the
-        # script at tools/sloplint.mjs to make this gate run in CI.
+        # Vendored from the Hallmark skill (MIT, tools/LICENSE-sloplint). It exits non-zero
+        # on FAIL/REFLEX only, so the summary line is checked for WARN too.
         run: |
-          if [ ! -f tools/sloplint.mjs ]; then
-            echo "::notice::tools/sloplint.mjs not present; sloplint runs locally only"
-            exit 0
-          fi
           node tools/sloplint.mjs web/src/styles/tokens.css web/src/styles/app.css \
-            web/src/styles/ops.css --genre atmospheric --scope app
+            web/src/styles/ops.css --genre atmospheric --scope app | tee sloplint.txt
+          grep -qE '^sloplint: 0 FAIL, 0 WARN\b' sloplint.txt \
+            || { echo "::error::sloplint reported warnings"; exit 1; }
 
   worker:
     runs-on: ubuntu-latest

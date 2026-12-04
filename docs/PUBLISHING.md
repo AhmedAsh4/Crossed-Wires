@@ -244,5 +244,6 @@ With no stats URL it still shows the buffer and the bot curve.
 - **`dry_run` in real mode still spends that day's Gemini quota.** Rehearse in `mock`.
 - **Argo** (`k8s/argo/`) is the stretch replacement for `k8s/driver.py`. It has no step
   that seeds the live queue into the run, so use the driver for publishing nights.
-- **Sloplint** is a local design gate from the Hallmark skill. CI runs it only when the
-  script is vendored at `tools/sloplint.mjs`.
+- **Sloplint** (`tools/sloplint.mjs`) is vendored from the Hallmark skill under MIT
+  (`tools/LICENSE-sloplint`). CI fails the web job on any FAIL or WARN. Re-copy the
+  script when the skill updates it.
