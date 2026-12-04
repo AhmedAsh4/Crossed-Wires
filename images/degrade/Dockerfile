@@ -1,7 +1,8 @@
 FROM python:3.12-slim-bookworm
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
-    PYTHONUNBUFFERED=1
+    PYTHONUNBUFFERED=1 \
+    CW_CONFIG_DIR=/app/factory/config
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends ffmpeg sox libsox-fmt-all \

@@ -3,6 +3,9 @@
 from __future__ import annotations
 
 import re
+import shutil
+import subprocess
+import wave
 from pathlib import Path
 from typing import Protocol
 
@@ -274,6 +277,46 @@ class DeterministicMockSTT:
         return " ".join(out_tokens)
 
 
+def load_whisper_audio(audio_path: Path):
+    """Decode audio to 16 kHz mono float32 numpy array without relying on PyAV metadata kwargs."""
+    import numpy as np  # type: ignore[import-not-found]
+
+    if audio_path.suffix.lower() == ".wav":
+        with wave.open(str(audio_path), "rb") as wf:
+            if (
+                wf.getnchannels() == 1
+                and wf.getsampwidth() == 2
+                and wf.getframerate() == 16000
+            ):
+                pcm = wf.readframes(wf.getnframes())
+                return np.frombuffer(pcm, dtype=np.int16).astype(np.float32) / 32768.0
+
+    ffmpeg = shutil.which("ffmpeg")
+    if ffmpeg:
+        proc = subprocess.run(
+            [
+                ffmpeg,
+                "-hide_banner",
+                "-loglevel",
+                "error",
+                "-i",
+                str(audio_path),
+                "-f",
+                "s16le",
+                "-ac",
+                "1",
+                "-ar",
+                "16000",
+                "pipe:1",
+            ],
+            check=True,
+            capture_output=True,
+        )
+        return np.frombuffer(proc.stdout, dtype=np.int16).astype(np.float32) / 32768.0
+
+    return str(audio_path)
+
+
 class FasterWhisperSTTEngine:
     """Production CPU faster-whisper engine (`tiny` or `base`) with fixed decoding."""
 
@@ -302,8 +345,9 @@ class FasterWhisperSTTEngine:
     ) -> str:
         del seed, round_num, source_text  # Decoding is deterministic via beam_size=1, temperature=0
         model = self._get_model(model_name)
+        audio_input = load_whisper_audio(audio_path)
         segments, _ = model.transcribe(
-            str(audio_path),
+            audio_input,
             language="en",
             beam_size=1,
             temperature=0.0,

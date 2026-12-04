@@ -2,29 +2,26 @@ FROM python:3.12-slim-bookworm
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
-    PIPER_MODELS_DIR=/models/piper
+    PIPER_MODELS_DIR=/models/piper \
+    CW_CONFIG_DIR=/app/factory/config
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends curl ca-certificates \
     && rm -rf /var/lib/apt/lists/* \
     && groupadd --gid 1000 appgroup \
-    && useradd --uid 1000 --gid 1000 --create-home --shell /bin/bash appuser
-
-WORKDIR /app
-COPY factory /app/factory
-
-RUN pip install --no-cache-dir /app/factory piper-tts \
+    && useradd --uid 1000 --gid 1000 --create-home --shell /bin/bash appuser \
+    && pip install --no-cache-dir piper-tts \
     && mkdir -p /models/piper /work \
-    && chown -R appuser:appgroup /app /models /work
+    && chown -R appuser:appgroup /models /work
 
-# Bake Piper ONNX voices into the image during build (override SKIP_VOICE_DOWNLOAD=1 for offline cache builds)
+# Bake Piper ONNX voices BEFORE copying factory code so Docker caches voice downloads
 ARG SKIP_VOICE_DOWNLOAD=0
 RUN if [ "$SKIP_VOICE_DOWNLOAD" != "1" ]; then \
       set -e; \
       BASE="https://huggingface.co/rhasspy/piper-voices/resolve/main"; \
       for pair in \
         "en/en_US/amy/medium/en_US-amy-medium" \
-        "en/en_US/arctic/medium/en_US-arctic-medium" \
+        "en/en_US/lessac/medium/en_US-lessac-medium" \
         "en/en_US/bryce/medium/en_US-bryce-medium" \
         "en/en_US/danny/low/en_US-danny-low" \
         "en/en_US/hfc_female/medium/en_US-hfc_female-medium" \
@@ -41,6 +38,12 @@ RUN if [ "$SKIP_VOICE_DOWNLOAD" != "1" ]; then \
       done; \
       chown -R appuser:appgroup /models/piper; \
     fi
+
+WORKDIR /app
+COPY factory /app/factory
+
+RUN pip install --no-cache-dir /app/factory \
+    && chown -R appuser:appgroup /app
 
 USER 1000:1000
 

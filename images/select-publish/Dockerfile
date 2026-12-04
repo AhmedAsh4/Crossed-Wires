@@ -1,7 +1,8 @@
 FROM python:3.12-slim-bookworm
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
-    PYTHONUNBUFFERED=1
+    PYTHONUNBUFFERED=1 \
+    CW_CONFIG_DIR=/app/factory/config
 
 RUN groupadd --gid 1000 appgroup \
     && useradd --uid 1000 --gid 1000 --create-home --shell /bin/bash appuser

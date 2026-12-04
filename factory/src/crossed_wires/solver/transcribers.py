@@ -13,7 +13,7 @@ from typing import Protocol
 
 from crossed_wires.determinism import make_rng
 from crossed_wires.models import RoundResult
-from crossed_wires.pipeline.stt import _mutate_word_deterministically
+from crossed_wires.pipeline.stt import _mutate_word_deterministically, load_whisper_audio
 
 
 @dataclass(frozen=True)
@@ -52,8 +52,9 @@ class WhisperSmallTranscriber:
 
     def transcribe(self, audio_path: Path) -> str:
         model = self._ensure_model()
+        audio_input = load_whisper_audio(audio_path)
         segments, _ = model.transcribe(
-            str(audio_path),
+            audio_input,
             language="en",
             beam_size=1,
             temperature=0.0,

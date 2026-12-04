@@ -5,7 +5,7 @@ playable_rounds: [10, 9, 8, 7, 6, 5]
 # 10 distinct Piper voice IDs so consecutive rounds (and all 10 rounds) never repeat a voice
 voice_pool:
   - en_US-amy-medium
-  - en_US-arctic-medium
+  - en_US-lessac-medium
   - en_US-bryce-medium
   - en_US-danny-low
   - en_US-hfc_female-medium

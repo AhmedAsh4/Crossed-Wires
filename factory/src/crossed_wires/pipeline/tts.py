@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import math
+import os
 import shutil
 import struct
 import subprocess
@@ -100,11 +101,12 @@ class PiperTTSEngine:
     def __init__(
         self,
         piper_bin: str = "piper",
-        models_dir: Path | str = "/models/piper",
+        models_dir: Path | str | None = None,
         version: str = "piper-1.2.0",
     ) -> None:
         self.piper_bin = piper_bin
-        self.models_dir = Path(models_dir)
+        resolved = models_dir or os.environ.get("PIPER_MODELS_DIR", "/models/piper")
+        self.models_dir = Path(resolved)
         self.version = version
 
     def synthesize(self, text: str, voice: str, output_wav: Path, seed: int) -> None:

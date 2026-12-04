@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 from pathlib import Path
 from typing import Any
 
@@ -9,15 +10,27 @@ import yaml
 
 from crossed_wires.safety.filters import load_word_list
 
-# Default config directory relative to `factory/src/crossed_wires/config.py` -> `factory/config`
-DEFAULT_CONFIG_DIR = Path(__file__).resolve().parents[2] / "config"
+
+def _resolve_default_config_dir() -> Path:
+    env_dir = os.environ.get("CW_CONFIG_DIR")
+    if env_dir:
+        candidate = Path(env_dir)
+        if candidate.is_dir():
+            return candidate
+    repo_cfg = Path(__file__).resolve().parents[2] / "config"
+    if repo_cfg.is_dir():
+        return repo_cfg
+    return Path("/app/factory/config")
+
+
+DEFAULT_CONFIG_DIR = _resolve_default_config_dir()
 
 
 def load_yaml_config(path: Path) -> dict[str, Any]:
     """Load a YAML configuration mapping from disk."""
     data = yaml.safe_load(path.read_text(encoding="utf-8"))
     if not isinstance(data, dict):
-        raise ValueError(f"Expected YAML mapping in {path}")
+        raise TypeError(f"Expected YAML mapping in {path}")
     return data
 
 
