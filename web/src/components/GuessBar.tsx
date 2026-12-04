@@ -73,6 +73,7 @@ export function GuessBar({
         type="text"
         value={value}
         onChange={(event) => onChange(event.target.value)}
+        placeholder="Type what you heard"
         autoComplete="off"
         autoCorrect="off"
         spellCheck={false}

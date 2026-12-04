@@ -1,8 +1,9 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeft } from "lucide-react";
 import type { BrowserSttAdapter } from "@crossed-wires/game-core";
 import { AudioDeck } from "./components/AudioDeck";
 import { ArchiveDialog } from "./components/ArchiveDialog";
+import { CallLedger } from "./components/CallLedger";
 import { GuessBar } from "./components/GuessBar";
 import { Header } from "./components/Header";
 import { HowToPlayDialog } from "./components/HowToPlayDialog";
@@ -16,12 +17,37 @@ export interface AppProps {
   sttAdapter?: BrowserSttAdapter;
 }
 
+const JOLT_KEYFRAMES: Keyframe[] = [
+  { transform: "translateX(0)" },
+  { transform: "translateX(-6px) rotate(-0.4deg)" },
+  { transform: "translateX(5px) rotate(0.3deg)" },
+  { transform: "translateX(-3px)" },
+  { transform: "translateX(0)" },
+];
+const JOLT_MS = 320;
+
+function formatCallDate(isoDate: string): string {
+  const parsed = new Date(`${isoDate}T00:00:00Z`);
+  if (Number.isNaN(parsed.getTime())) return isoDate;
+  return new Intl.DateTimeFormat("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(parsed);
+}
+
+function prefersReducedMotion(): boolean {
+  return Boolean(window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches);
+}
+
 export function App({ sttAdapter }: AppProps) {
   const session = useGameSession(sttAdapter);
   const [helpOpen, setHelpOpen] = useState(false);
   const [statsOpen, setStatsOpen] = useState(false);
   const [archiveOpen, setArchiveOpen] = useState(false);
   const [announcement, setAnnouncement] = useState("");
+  const slipRef = useRef<HTMLElement | null>(null);
 
   const { state, bundle, togglePlay, replayRound } = session;
   const anyModalOpen = helpOpen || statsOpen || archiveOpen;
@@ -65,6 +91,20 @@ export function App({ sttAdapter }: AppProps) {
     }
   }, [session.micState, session.micError]);
 
+  // A missed guess jolts the slip, like a fist on the table
+  // Only a new miss jolts it; a resumed mid-call reload does not
+  const attemptsUsed = state?.attemptsUsed ?? 0;
+  const inCall = state?.phase === "call";
+  const seenAttemptsRef = useRef<number | null>(null);
+  useEffect(() => {
+    const previous = seenAttemptsRef.current;
+    seenAttemptsRef.current = attemptsUsed;
+    const slip = slipRef.current;
+    if (!inCall || previous === null || attemptsUsed <= previous || !slip) return;
+    if (typeof slip.animate !== "function" || prefersReducedMotion()) return;
+    slip.animate(JOLT_KEYFRAMES, { duration: JOLT_MS, easing: "ease-out" });
+  }, [attemptsUsed, inCall]);
+
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (anyModalOpen || !state) return;
@@ -98,17 +138,36 @@ export function App({ sttAdapter }: AppProps) {
 
   const statusText = useMemo(() => announcement, [announcement]);
 
+  const phase = state?.phase ?? "loading";
   const isDone = state?.phase === "won" || state?.phase === "lost";
   const lastWinAttempts = state?.phase === "won" ? state.attemptsUsed : null;
-  const guessDisplay = state
-    ? isDone
-      ? state.attemptsUsed
-      : Math.min(state.attemptsUsed + 1, state.maxGuesses)
-    : 1;
+  const guessDisplay = state ? Math.min(state.attemptsUsed + 1, state.maxGuesses) : 1;
+  const isReady = !session.loading && !session.loadError && state && bundle;
+
+  const callMeta = bundle ? (
+    <p className="slip-meta tabular">
+      <span>Call no. {bundle.puzzle.puzzleNumber}</span>
+      <span>{formatCallDate(bundle.puzzle.date)}</span>
+    </p>
+  ) : null;
 
   return (
-    <div className="desk-stage">
-      <div className="app-shell">
+    <div className={`room is-${phase}`}>
+      <section className="room-scene" aria-label="Rotary telephone stage">
+        {isReady ? (
+          <RotaryPhone3D
+            phase={state.phase}
+            attemptsUsed={state.attemptsUsed}
+            maxGuesses={state.maxGuesses}
+            dialSpinCount={state.dialSpinCount}
+            onStartCall={session.startCall}
+            onPickUp={session.pickUp}
+          />
+        ) : null}
+        <div className="scene-vignette" aria-hidden="true" />
+      </section>
+
+      <div className="room-hud">
         <Header
           muted={state?.muted ?? false}
           onToggleMute={session.toggleMute}
@@ -124,7 +183,7 @@ export function App({ sttAdapter }: AppProps) {
             </span>
             <button
               type="button"
-              className="archive-return-btn"
+              className="quiet-btn"
               onClick={() => {
                 void session.selectPuzzleDate(bundle.dailyEntry.date);
               }}
@@ -139,73 +198,56 @@ export function App({ sttAdapter }: AppProps) {
           {statusText}
         </p>
 
-        <main className="call-main">
-          {session.loading ? (
-            <div className="state-panel">
-              <p className="state-title">Connecting line…</p>
-            </div>
-          ) : session.loadError || !state || !bundle ? (
-            <div className="state-panel">
-              <p className="state-title">Line unavailable</p>
-              <button type="button" className="primary-btn" onClick={session.retryLoad}>
-                Try again
-              </button>
-            </div>
-          ) : (
-            <>
-              <section
-                className={`phone-viewport${isDone ? " is-done" : ""}`}
-                aria-label="Rotary telephone stage"
-              >
-                <RotaryPhone3D
-                  phase={state.phase}
-                  attemptsUsed={state.attemptsUsed}
-                  maxGuesses={state.maxGuesses}
-                  dialSpinCount={state.dialSpinCount}
-                  onStartCall={session.startCall}
-                  onPickUp={session.pickUp}
-                />
-                <div className="phone-vignette" aria-hidden="true" />
-                {state.phase === "call" ? (
-                  <div className="phone-readout-bar" aria-hidden="true">
-                    <span className="phone-readout-pill">
-                      Guess {guessDisplay}/{state.maxGuesses}
-                    </span>
-                    <span className="phone-readout-pill is-live">
-                      Round {state.currentRound}
-                    </span>
-                  </div>
-                ) : null}
-              </section>
-
-              <section className="console-column" aria-label="Call console">
+        <main className="room-main">
+          <section
+            ref={slipRef}
+            key={isDone ? "done" : phase}
+            className={`slip is-${phase}`}
+            aria-label="Call console"
+          >
+            {session.loading ? (
+              <p className="slip-head">Connecting the line</p>
+            ) : !isReady ? (
+              <>
+                <p className="slip-head">Line unavailable</p>
+                <button type="button" className="stamp-btn" onClick={session.retryLoad}>
+                  Try again
+                </button>
+              </>
+            ) : (
+              <>
                 {state.phase === "idle" ? (
                   <>
-                    <h2 className="idle-headline">
-                      Someone&apos;s calling. The line is terrible.
-                    </h2>
-                    <button
-                      type="button"
-                      className="primary-btn"
-                      onClick={session.startCall}
-                    >
+                    {callMeta}
+                    <h2 className="slip-head">Someone&apos;s calling. The line is terrible.</h2>
+                    <p className="slip-body">
+                      Work out what they said. You get {state.maxGuesses} guesses, and each
+                      miss plays a cleaner line.
+                    </p>
+                    <button type="button" className="stamp-btn" onClick={session.startCall}>
                       {bundle.isArchive ? "Start archive call" : "Start today's call"}
                     </button>
                   </>
                 ) : null}
 
                 {state.phase === "ringing" ? (
-                  <button
-                    type="button"
-                    className="primary-btn"
-                    onClick={session.pickUp}
-                  >
-                    Pick up
-                  </button>
+                  <>
+                    {callMeta}
+                    <h2 className="slip-head">It&apos;s for you</h2>
+                    <button type="button" className="stamp-btn" onClick={session.pickUp}>
+                      Pick up
+                    </button>
+                  </>
                 ) : null}
 
                 {state.phase === "call" ? (
                   <>
+                    <p className="slip-meta tabular">
+                      <span>Round {state.currentRound}</span>
+                      <span aria-hidden="true">
+                        Guess {guessDisplay} of {state.maxGuesses}
+                      </span>
+                    </p>
                     <AudioDeck
                       currentRound={state.currentRound}
                       isPlaying={state.isPlaying}
@@ -215,6 +257,7 @@ export function App({ sttAdapter }: AppProps) {
                       onSeek={session.audio.seekToFraction}
                     />
                     <WordSlots state={state} puzzle={bundle.puzzle} />
+                    <CallLedger history={state.history} />
                     <GuessBar
                       value={state.draftGuess}
                       micSupported={session.micSupported}
@@ -241,39 +284,39 @@ export function App({ sttAdapter }: AppProps) {
                     onAnnounce={setAnnouncement}
                   />
                 ) : null}
-              </section>
-            </>
-          )}
+              </>
+            )}
+          </section>
         </main>
-
-        <HowToPlayDialog
-          open={helpOpen}
-          hardMode={state?.hardMode ?? false}
-          hardModeLocked={Boolean(state && (state.attemptsUsed > 0 || isDone))}
-          onToggleHardMode={session.toggleHardMode}
-          onClose={() => setHelpOpen(false)}
-        />
-
-        <StatsDialog
-          open={statsOpen}
-          stats={session.stats}
-          lastWinAttempts={lastWinAttempts}
-          onClose={() => setStatsOpen(false)}
-        />
-
-        {bundle ? (
-          <ArchiveDialog
-            open={archiveOpen}
-            dailyEntry={bundle.dailyEntry}
-            archiveEntries={bundle.archiveEntries}
-            activeDate={bundle.activeEntry.date}
-            onSelectDate={(dateStr) => {
-              void session.selectPuzzleDate(dateStr);
-            }}
-            onClose={() => setArchiveOpen(false)}
-          />
-        ) : null}
       </div>
+
+      <HowToPlayDialog
+        open={helpOpen}
+        hardMode={state?.hardMode ?? false}
+        hardModeLocked={Boolean(state && (state.attemptsUsed > 0 || isDone))}
+        onToggleHardMode={session.toggleHardMode}
+        onClose={() => setHelpOpen(false)}
+      />
+
+      <StatsDialog
+        open={statsOpen}
+        stats={session.stats}
+        lastWinAttempts={lastWinAttempts}
+        onClose={() => setStatsOpen(false)}
+      />
+
+      {bundle ? (
+        <ArchiveDialog
+          open={archiveOpen}
+          dailyEntry={bundle.dailyEntry}
+          archiveEntries={bundle.archiveEntries}
+          activeDate={bundle.activeEntry.date}
+          onSelectDate={(dateStr) => {
+            void session.selectPuzzleDate(dateStr);
+          }}
+          onClose={() => setArchiveOpen(false)}
+        />
+      ) : null}
     </div>
   );
 }

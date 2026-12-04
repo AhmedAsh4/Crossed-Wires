@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import { Pause, Play, SkipBack, SkipForward, X } from "lucide-react";
 import {
   getCurrentReplayStep,
@@ -35,9 +36,18 @@ export function ChainReplayPanel({
   const currentIndex = state.replayIndex ?? 0;
   const activeStep: ReplayStep = getCurrentReplayStep(state) ?? "clean";
   const caption = getCaptionForStep(activeStep, puzzle);
+  const panelRef = useRef<HTMLElement | null>(null);
+
+  // The panel opens at the foot of the slip; bring it into view
+  useEffect(() => {
+    const panel = panelRef.current;
+    if (!panel || typeof panel.scrollIntoView !== "function") return;
+    const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+    panel.scrollIntoView({ block: "nearest", behavior: reduced ? "auto" : "smooth" });
+  }, []);
 
   return (
-    <section className="chain-panel" aria-label="Full chain replay">
+    <section ref={panelRef} className="chain-panel" aria-label="Full chain replay">
       <div className="chain-header">
         <p className="chain-step-label tabular">{getStepTitle(activeStep)}</p>
         <div className="chain-controls">

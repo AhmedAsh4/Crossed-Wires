@@ -161,7 +161,8 @@ describe("Crossed Wires UI", () => {
     expect(writeTextSpy).toHaveBeenCalledWith(expectedShare);
     expect(expectedShare).not.toMatch(/sandwich|neighbour|cat|Animals/i);
     expect(screen.getByRole("button", { name: "Copied" })).toBeInTheDocument();
-  });
+    // Long typed flow; a cold first run spends most of 5s on imports
+  }, 15_000);
 
   it("ends in loss after 6 wrong guesses and reveals the original sentence", async () => {
     const user = userEvent.setup();

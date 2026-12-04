@@ -89,7 +89,15 @@ export function ResultView({
 
   return (
     <>
-      <h2 className="result-heading">{outcomeTitle}</h2>
+      <div className="result-head-row">
+        <h2 className="slip-head">{outcomeTitle}</h2>
+        <span
+          className={`result-stamp${state.phase === "won" ? " is-won" : ""}`}
+          aria-hidden="true"
+        >
+          {state.phase === "won" ? "Cleared" : "Dead line"}
+        </span>
+      </div>
 
       <div className="reveal-card">
         <button
@@ -168,7 +176,7 @@ export function ResultView({
       ) : null}
 
       <div className="result-actions">
-        <button type="button" className="primary-btn" onClick={handleShare}>
+        <button type="button" className="stamp-btn" onClick={handleShare}>
           {copied ? (
             <Check size={18} strokeWidth={2} aria-hidden="true" />
           ) : (
@@ -177,7 +185,7 @@ export function ResultView({
           <span>{copied ? "Copied" : "Share result"}</span>
         </button>
 
-        <button type="button" className="secondary-btn" onClick={handleHearChain}>
+        <button type="button" className="quiet-btn" onClick={handleHearChain}>
           <Volume2 size={18} strokeWidth={1.75} aria-hidden="true" />
           <span>Hear the whole chain</span>
         </button>

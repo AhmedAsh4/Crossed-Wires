@@ -1,97 +1,96 @@
-/* Hallmark · shape: app screen · genre: atmospheric · theme: custom (by request) · posture: drenched · v2.0.0 */
-/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: none, cut redundant mobile card wrappers and moved phone into a live lit 3D desk stage */
-/* Hallmark · answered F4 · primary CTA is the tungsten amber pill while play, mic, and dial-submit are circular telephone hardware triggers */
-/* Hallmark · answered F7 · circular radii belong to hardware controls, waveform bars, and threshold pips */
+/* Hallmark · shape: app screen · genre: atmospheric · theme: custom (by request) · posture: drenched · signature: typed paper slips stamped in oxblood under one swinging bulb · redesign: full · v2.0.0 */
+/* Hallmark · pre-emit critique: self-scored, no fresh-context review run · weakest: the room is one lamp and one phone; the render tier of sloplint did not run (no puppeteer) */
+/* Hallmark · answered F4 · the oxblood stamp is the only filled action; play, mic and dial are round hardware on the tape machine */
+/* Hallmark · answered F7 · round shapes belong to hardware knobs and waveform bars, paper stays square-cut */
 
 :root {
-  /* Deep soot interrogation room & tabletop */
-  --color-room: oklch(12% 0.010 48);
-  --color-paper: oklch(16% 0.012 48);
-  --color-paper-2: oklch(21% 0.014 48);
-  --color-paper-3: oklch(26% 0.016 48);
-  --color-rule: oklch(38% 0.018 52 / 0.55);
-  --color-rule-strong: oklch(54% 0.022 55);
+  /* The room: soot and the dark beyond the lamp */
+  --color-room: oklch(10% 0.008 50);
+  --color-room-2: oklch(14% 0.010 50);
+  --color-device: oklch(16% 0.010 50);
+  --color-device-2: oklch(22% 0.012 50);
+  --color-device-rule: oklch(90% 0.025 80 / 0.12);
 
-  /* Aged manila parchment dossier & evidence cards */
-  --color-cream: oklch(89% 0.036 84);
-  --color-cream-2: oklch(83% 0.038 82);
-  --color-cream-3: oklch(75% 0.040 80);
-  --color-cream-rule: oklch(34% 0.022 54 / 0.25);
+  /* Ink on the dark room */
+  --color-ink-dark: oklch(90% 0.025 80);
+  --color-ink-dark-muted: oklch(72% 0.022 75);
 
-  /* Ink roles (all verified >= 4.5:1 AA on paired surfaces) */
-  --color-ink: oklch(91% 0.024 82);
-  --color-ink-muted: oklch(74% 0.024 72);
-  --color-ink-on-cream: oklch(18% 0.018 45);
-  --color-ink-on-cream-muted: oklch(40% 0.022 50);
+  /* Manila paper: slips, ledger, folders */
+  --color-paper: oklch(87% 0.040 84);
+  --color-paper-2: oklch(82% 0.044 82);
+  --color-paper-3: oklch(76% 0.046 80);
+  --color-paper-rule: oklch(22% 0.020 45 / 0.20);
+  --color-tape: oklch(90% 0.030 92 / 0.62);
 
-  /* Dark oxblood-crimson bakelite controls */
-  --color-bakelite-control: oklch(40% 0.160 25);
-  --color-bakelite-control-hover: oklch(35% 0.155 25);
-  --color-bakelite-control-active: oklch(31% 0.145 25);
-  --color-bakelite-ink: oklch(94% 0.020 82);
+  /* Typewriter ink on paper (>= 4.5:1 on --color-paper-2) */
+  --color-ink: oklch(19% 0.020 45);
+  --color-ink-muted: oklch(38% 0.026 50);
 
-  /* Phosphor-amber tungsten lamp accent & focus rings */
-  --color-accent: oklch(78% 0.150 76);
-  --color-accent-hover: oklch(82% 0.145 76);
-  --color-accent-active: oklch(72% 0.150 76);
-  --color-accent-ink: oklch(18% 0.018 45);
-  --color-focus: oklch(83% 0.160 78);
-  --color-focus-on-cream: oklch(18% 0.018 45);
+  /* Oxblood stamp ink: the one accent */
+  --color-stamp: oklch(42% 0.150 27);
+  --color-stamp-hover: oklch(37% 0.145 27);
+  --color-stamp-active: oklch(33% 0.135 27);
+  --color-stamp-ink: oklch(95% 0.020 82);
 
-  /* Semantic score bands */
-  --color-score-win: oklch(78% 0.150 76);
-  --color-score-mid: oklch(89% 0.036 84);
+  /* Tungsten: the bulb, live audio and focus on dark */
+  --color-tungsten: oklch(80% 0.140 76);
+  --color-focus-dark: oklch(84% 0.150 78);
+  --color-focus-paper: oklch(19% 0.020 45);
 
-  /* Shadows, highlights, vignette & backdrop */
-  --color-shadow-deep: oklch(6% 0.008 45 / 0.65);
-  --color-shadow-soft: oklch(6% 0.008 45 / 0.36);
-  --color-highlight-top: oklch(96% 0.018 82 / 0.22);
-  --color-vignette: oklch(6% 0.008 45 / 0.58);
-  --color-backdrop: oklch(6% 0.008 45 / 0.80);
+  /* Shadow and dark */
+  --color-shadow: oklch(4% 0.006 45 / 0.62);
+  --color-shadow-soft: oklch(4% 0.006 45 / 0.34);
+  --color-vignette: oklch(4% 0.006 45 / 0.92);
+  --color-backdrop: oklch(5% 0.006 45 / 0.82);
 
-  /* Fonts: Display, Body, and single Outlier Mono for measured figures */
-  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
-  --font-body: "Inter", system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  /* Faces: an old printed serif for what is said, a typewriter for what is typed */
+  --font-display: "IM Fell English", "Iowan Old Style", Georgia, serif;
+  --font-type: "Courier Prime", "Courier New", ui-monospace, monospace;
 
   /* 4px spacing scale */
-  --space-3xs: 2px;
-  --space-2xs: 4px;
-  --space-xs: 8px;
-  --space-sm: 12px;
-  --space-md: 16px;
-  --space-20: 20px;
-  --space-lg: 24px;
-  --space-xl: 40px;
-  --space-2xl: 64px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
 
-  /* Concentric radii */
-  --radius-xs: 6px;
-  --radius-sm: 10px;
-  --radius-md: 14px;
-  --radius-lg: 18px;
-  --radius-pill: 999px;
+  /* Radii: paper is cut square, hardware is round */
+  --radius-paper: 2px;
+  --radius-control: 6px;
+  --radius-device: 12px;
+  --radius-round: 999px;
 
   /* Type scale */
-  --text-xs: 13px;
   --text-sm: 14px;
   --text-base: 16px;
   --text-md: 18px;
   --text-lg: 22px;
-  --text-wordmark: clamp(1.125rem, 4.4vw, 1.625rem);
-  --text-result: clamp(1.75rem, 3.2vw, 2.25rem);
-  --text-hero: clamp(2rem, 4vw, 3rem);
+  --text-wordmark: 28px;
+  --text-head: clamp(2rem, 1.4rem + 1.6vw, 2.75rem);
+  --text-reveal: clamp(1.5rem, 1.2rem + 0.8vw, 1.875rem);
+  --text-stat: 40px;
+
+  /* Layout */
+  --slip-width: clamp(360px, 31vw, 460px);
+  --gutter: clamp(16px, 3vw, 48px);
 
   /* Z layers */
-  --z-base: 1;
-  --z-raised: 10;
+  --z-scene: 0;
+  --z-hud: 10;
   --z-modal: 400;
 
-  /* Motion */
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-in: cubic-bezier(0.64, 0, 0.78, 0);
-  --ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);
+  /* Motion: one curve, three durations */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --dur-micro: 120ms;
   --dur-short: 220ms;
   --dur-long: 420ms;
+
+  /* Object shadows (neutral) */
+  --shadow-object: 0 24px 48px var(--color-shadow), 0 2px 6px var(--color-shadow-soft);
+  --shadow-small: 0 2px 4px var(--color-shadow-soft);
 }

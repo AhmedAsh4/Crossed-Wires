@@ -13,6 +13,103 @@ export interface RotaryPhone3DProps {
 
 const DIAL_ANGLES_DEG = [-65, -25, 15, 55, 95, 135];
 
+// Wide screens: shift the phone left so the paper slip on the right never covers it
+const SHIFT_MIN_WIDTH = 900;
+const SCENE_SHIFT = 0.26;
+// Camera sits back so the table and the dark around the phone read as a room;
+// narrow or portrait screens pull back further so the lifted handset stays in frame
+const BASE_PULLBACK = 1.4;
+const PORTRAIT_ASPECT = 1.35;
+const MAX_PULLBACK = 2.2;
+const MAX_PIXEL_RATIO = 1.5;
+
+// Hanging bulb pendulum
+const LAMP_PIVOT = new THREE.Vector3(0.45, 6.6, 0.25);
+const LAMP_LENGTH = 4.1;
+const LAMP_SWING_RAD = 0.045;
+const SPOT_BASE = 15;
+const BULB_EMISSIVE = 6;
+const DEAD_LINE_POWER = 0.4;
+
+function frameCamera(camera: THREE.PerspectiveCamera, w: number, h: number): number {
+  const aspect = w / h;
+  const shift = w >= SHIFT_MIN_WIDTH && aspect > 1.1 ? SCENE_SHIFT : 0;
+  const fullW = w * (1 + shift);
+  camera.aspect = fullW / h;
+  if (shift > 0) {
+    camera.setViewOffset(fullW, h, w * shift, 0, w, h);
+  } else {
+    camera.clearViewOffset();
+  }
+  camera.updateProjectionMatrix();
+  const portrait = aspect < PORTRAIT_ASPECT ? PORTRAIT_ASPECT / aspect : 1;
+  return Math.min(MAX_PULLBACK, BASE_PULLBACK * portrait);
+}
+
+function buildLamp(): {
+  lamp: THREE.Group;
+  bulb: THREE.Mesh;
+  bulbMat: THREE.MeshStandardMaterial;
+  halo: THREE.Sprite;
+} {
+  const lamp = new THREE.Group();
+  lamp.position.copy(LAMP_PIVOT);
+
+  const cordMat = new THREE.MeshStandardMaterial({ color: 0x0d0b0a, roughness: 0.9 });
+  const cord = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, LAMP_LENGTH - 0.2, 6), cordMat);
+  cord.position.y = -(LAMP_LENGTH - 0.2) / 2;
+  lamp.add(cord);
+
+  // Bare bakelite socket, no shade
+  const socket = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.045, 0.055, 0.16, 16),
+    new THREE.MeshStandardMaterial({ color: 0x14110f, roughness: 0.6, metalness: 0.2 })
+  );
+  socket.position.y = -(LAMP_LENGTH - 0.2) - 0.06;
+  lamp.add(socket);
+
+  const bulbMat = new THREE.MeshStandardMaterial({
+    color: 0xffe2a8,
+    emissive: 0xffb54d,
+    emissiveIntensity: BULB_EMISSIVE,
+  });
+  const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.09, 20, 16), bulbMat);
+  bulb.scale.set(1, 1.25, 1);
+  bulb.position.y = -LAMP_LENGTH - 0.06;
+  lamp.add(bulb);
+
+  // Halo the eye sees around a hot filament
+  const halo = new THREE.Sprite(
+    new THREE.SpriteMaterial({
+      map: createHaloTexture(),
+      color: 0xffc070,
+      transparent: true,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+      fog: false,
+    })
+  );
+  halo.scale.setScalar(1.1);
+  bulb.add(halo);
+
+  return { lamp, bulb, bulbMat, halo };
+}
+
+function createHaloTexture(): THREE.CanvasTexture {
+  const size = 128;
+  const canvas = document.createElement("canvas");
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext("2d")!;
+  const grad = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
+  grad.addColorStop(0, "rgba(255,255,255,0.9)");
+  grad.addColorStop(0.18, "rgba(255,255,255,0.35)");
+  grad.addColorStop(1, "rgba(255,255,255,0)");
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, size, size);
+  return new THREE.CanvasTexture(canvas);
+}
+
 function canCreateWebGLContext(): boolean {
   if (typeof document === "undefined" || typeof window === "undefined") return false;
   if (/jsdom/i.test(window.navigator.userAgent)) return false;
@@ -202,7 +299,7 @@ function paintDialCanvas(
     }
 
     ctx.fillStyle = isUsed ? "#7e7467" : "#181412";
-    ctx.font = "700 38px 'IBM Plex Mono', monospace";
+    ctx.font = "700 38px 'Courier Prime', monospace";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     ctx.fillText(String(holeNum), hx, hy + 2);
@@ -224,14 +321,14 @@ function paintDialCanvas(
 
   const labelNum = isDone ? String(attemptsUsed) : String(currentNum);
   ctx.fillStyle = "#171311";
-  ctx.font = "700 72px 'Bricolage Grotesque', sans-serif";
+  ctx.font = "700 76px 'Courier Prime', monospace";
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   ctx.fillText(labelNum, cx, cy - 2);
 
   ctx.fillStyle = "#5c4d3c";
-  ctx.font = "600 18px 'IBM Plex Mono', monospace";
-  ctx.fillText(`OF ${maxGuesses}`, cx, cy + 44);
+  ctx.font = "400 22px 'Courier Prime', monospace";
+  ctx.fillText(`of ${maxGuesses}`, cx, cy + 46);
 }
 
 function buildCoiledCordGeometry(
@@ -589,7 +686,7 @@ export function RotaryPhone3D({
       alpha: false,
       powerPreference: "high-performance",
     });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, MAX_PIXEL_RATIO));
     renderer.setSize(width, height);
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -602,26 +699,32 @@ export function RotaryPhone3D({
     host.appendChild(canvas);
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x0b0a0c);
-    scene.fog = new THREE.FogExp2(0x0b0a0c, 0.085);
+    scene.background = new THREE.Color(0x0a0807);
+    scene.fog = new THREE.FogExp2(0x0a0807, 0.075);
 
     const camera = new THREE.PerspectiveCamera(35, width / height, 0.1, 40);
-    camera.position.set(0.18, 2.75, 4.15);
+    let pullback = frameCamera(camera, width, height);
+    camera.position.set(0.18, 2.75, 4.15 * pullback);
     camera.lookAt(0, 0.68, 0.06);
 
     // Saw / Inscryption moody interrogation lighting
-    const hemi = new THREE.HemisphereLight(0x3a2e28, 0x09080a, 0.72);
+    const hemi = new THREE.HemisphereLight(0x3a2e28, 0x09080a, 0.42);
     scene.add(hemi);
 
-    const spot = new THREE.SpotLight(0xffcf88, 36, 18, 0.56, 0.72, 1.4);
-    spot.position.set(1.25, 5.2, 2.45);
+    // One bare bulb on a cord: the only real light in the room
+    const { lamp, bulb, bulbMat, halo } = buildLamp();
+    scene.add(lamp);
+    const bulbWorld = new THREE.Vector3();
+
+    const spot = new THREE.SpotLight(0xffcf88, SPOT_BASE, 18, 0.82, 0.78, 1.5);
+    spot.position.set(LAMP_PIVOT.x, LAMP_PIVOT.y - LAMP_LENGTH, LAMP_PIVOT.z);
     spot.target.position.set(0, 0.55, 0.1);
     spot.castShadow = true;
     spot.shadow.mapSize.set(1024, 1024);
     spot.shadow.bias = -0.0005;
     scene.add(spot, spot.target);
 
-    const rim = new THREE.DirectionalLight(0x4b747a, 1.45);
+    const rim = new THREE.DirectionalLight(0x4b747a, 0.9);
     rim.position.set(-3.4, 2.4, -2.8);
     scene.add(rim);
 
@@ -638,7 +741,7 @@ export function RotaryPhone3D({
       roughness: 0.84,
       metalness: 0.04,
     });
-    const table = new THREE.Mesh(new THREE.PlaneGeometry(18, 14), tableMat);
+    const table = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), tableMat);
     table.rotation.x = -Math.PI / 2;
     table.receiveShadow = true;
     scene.add(table);
@@ -683,6 +786,13 @@ export function RotaryPhone3D({
     const dialTex = new THREE.CanvasTexture(dialCanvas);
     dialTex.colorSpace = THREE.SRGBColorSpace;
     dialTextureRef.current = { canvas: dialCanvas, tex: dialTex };
+    // Canvas text paints with fallback faces until the webfonts land
+    let disposed = false;
+    void document.fonts?.ready.then(() => {
+      if (disposed) return;
+      paintDialCanvas(dialCanvas, phaseRef.current, attemptsRef.current, maxGuessesRef.current);
+      dialTex.needsUpdate = true;
+    });
 
     const dialFace = new THREE.Mesh(
       new THREE.CircleGeometry(0.545, 48),
@@ -766,8 +876,7 @@ export function RotaryPhone3D({
     const resizeObserver = new ResizeObserver(() => {
       const w = Math.max(240, host.clientWidth);
       const h = Math.max(220, host.clientHeight);
-      camera.aspect = w / h;
-      camera.updateProjectionMatrix();
+      pullback = frameCamera(camera, w, h);
       renderer.setSize(w, h);
     });
     resizeObserver.observe(host);
@@ -777,6 +886,9 @@ export function RotaryPhone3D({
     let prevTime = performance.now();
     let rafId = 0;
     const reduced = prefersReducedMotion();
+    // Occasional slow brownout of the bulb: two soft dips, never a strobe
+    let nextDipAt = 5 + Math.random() * 6;
+    let power = phaseRef.current === "lost" ? DEAD_LINE_POWER : 1;
 
     const animate = (now: number) => {
       rafId = window.requestAnimationFrame(animate);
@@ -796,6 +908,30 @@ export function RotaryPhone3D({
         THREE.MathUtils.lerp(cradleRot.z, liftedRot.z, liftBlend)
       );
 
+      // Pendulum sway of the bulb; the light and its shadows follow it
+      if (!reduced) {
+        lamp.rotation.z = Math.sin(tSec * 0.55) * LAMP_SWING_RAD;
+        lamp.rotation.x = Math.sin(tSec * 0.41 + 1.3) * LAMP_SWING_RAD * 0.6;
+      }
+      bulb.getWorldPosition(bulbWorld);
+      spot.position.set(bulbWorld.x, bulbWorld.y + 0.05, bulbWorld.z);
+
+      let flicker = 1;
+      if (!reduced && tSec > nextDipAt) {
+        const k = tSec - nextDipAt;
+        if (k < 0.6) {
+          flicker = 1 - 0.22 * Math.abs(Math.sin(k * 10.5));
+        } else {
+          nextDipAt = tSec + 8 + Math.random() * 10;
+        }
+      }
+      // When the line goes dead, so does most of the light
+      const targetPower = curPhase === "lost" ? DEAD_LINE_POWER : 1;
+      power += (targetPower - power) * (reduced ? 1 : Math.min(1, dt * 1.5));
+      flicker *= power;
+      bulbMat.emissiveIntensity = BULB_EMISSIVE * flicker;
+      halo.material.opacity = flicker;
+
       if (curPhase === "ringing" && !reduced) {
         // Match double-burst solenoid cadence visually
         const cycle = tSec % 3.6;
@@ -805,14 +941,14 @@ export function RotaryPhone3D({
           basePos.y += Math.abs(Math.sin(tSec * 64)) * 0.028;
           baseEuler.z += Math.sin(tSec * 72) * 0.042;
           phoneRoot.rotation.z = Math.sin(tSec * 52) * 0.012;
-          spot.intensity = 34 + Math.sin(tSec * 48) * 3.5;
+          spot.intensity = (SPOT_BASE + Math.sin(tSec * 48) * 2) * flicker;
         } else {
           phoneRoot.rotation.z *= 0.85;
-          spot.intensity = 35;
+          spot.intensity = SPOT_BASE * flicker;
         }
       } else {
         phoneRoot.rotation.z *= 0.85;
-        spot.intensity = curPhase === "call" ? 39 : 34;
+        spot.intensity = (curPhase === "call" ? SPOT_BASE * 1.12 : SPOT_BASE) * flicker;
       }
 
       handset.position.copy(basePos);
@@ -857,8 +993,8 @@ export function RotaryPhone3D({
       }
 
       // Subtle camera focus & mouse parallax
-      const targetCamZ = curPhase === "call" ? 4.65 : 4.38;
-      const targetCamY = curPhase === "call" ? 2.94 : 2.80;
+      const targetCamZ = (curPhase === "call" ? 4.65 : 4.38) * pullback;
+      const targetCamY = 0.78 + ((curPhase === "call" ? 2.94 : 2.8) - 0.78) * pullback;
       const desiredX = (curPhase === "call" ? -0.18 : 0.08) + (reduced ? 0 : hoverParallaxX);
       const desiredY = targetCamY + (reduced ? 0 : hoverParallaxY);
       camera.position.x += (desiredX - camera.position.x) * Math.min(1, dt * 4);
@@ -872,6 +1008,7 @@ export function RotaryPhone3D({
     rafId = window.requestAnimationFrame(animate);
 
     return () => {
+      disposed = true;
       window.cancelAnimationFrame(rafId);
       resizeObserver.disconnect();
       canvas.removeEventListener("pointermove", updatePointer);
@@ -888,6 +1025,7 @@ export function RotaryPhone3D({
           }
         }
       });
+      halo.material.map?.dispose();
       wood.map.dispose();
       wood.bump.dispose();
       bakeliteBump.dispose();
