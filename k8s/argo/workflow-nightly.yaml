@@ -1,0 +1,27 @@
+# Stretch (Milestone 7): run the WorkflowTemplate every night at 02:17 UTC.
+# The GitHub Actions nightly (k3d + k8s/driver.py) stays the production path; this is
+# the same DAG for clusters that run Argo. Never overlaps a previous night's run.
+apiVersion: argoproj.io/v1alpha1
+kind: CronWorkflow
+metadata:
+  name: crossed-wires-nightly
+  labels:
+    app.kubernetes.io/part-of: crossed-wires
+spec:
+  schedule: "17 2 * * *"
+  timezone: UTC
+  concurrencyPolicy: Forbid
+  startingDeadlineSeconds: 3600
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  workflowSpec:
+    workflowTemplateRef:
+      name: crossed-wires-nightly
+    arguments:
+      parameters:
+        - name: mode
+          value: real
+        - name: candidates
+          value: "18"
+        - name: trials
+          value: "1"

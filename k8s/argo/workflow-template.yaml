@@ -1,0 +1,279 @@
+# Stretch (Milestone 7): the nightly factory as an Argo Workflows DAG.
+#
+#   plan (per-date seed) -> sentence-gen -> 20 candidate chains in parallel
+#     (each chain: rounds 1..10 in order, every round tts -> degrade -> stt)
+#   -> solver fan-out -> select-publish
+#
+# Same images, args, resource requests/limits and shared work volume as the plain Jobs
+# that k8s/driver.py runs (factory/tests/test_k8s_argo.py keeps the two in step).
+# Prerequisites in the target namespace: the `factory-config` ConfigMap rendered by
+# `python k8s/driver.py --dry-run` and, for real mode, the `factory-secrets` Secret.
+# An empty `date` means today (UTC) for the seed; select-publish fills the next open slot.
+apiVersion: argoproj.io/v1alpha1
+kind: WorkflowTemplate
+metadata:
+  name: crossed-wires-nightly
+  labels:
+    app.kubernetes.io/part-of: crossed-wires
+spec:
+  entrypoint: nightly
+  parallelism: 4
+  activeDeadlineSeconds: 3000
+  arguments:
+    parameters:
+      - name: date
+        value: ""
+      - name: base-seed
+        value: "20261204"
+      - name: candidates
+        value: "20"
+      - name: mode
+        value: real
+      - name: trials
+        value: "1"
+      - name: reconstructor
+        value: auto
+      - name: publish-count
+        value: "1"
+      - name: image-prefix
+        value: ghcr.io/crossed-wires
+      - name: image-tag
+        value: latest
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 1000
+    runAsGroup: 1000
+    fsGroup: 1000
+  volumeClaimTemplates:
+    - metadata:
+        name: work
+      spec:
+        accessModes: [ReadWriteOnce]
+        storageClassName: local-path
+        resources:
+          requests:
+            storage: 4Gi
+  volumes:
+    - name: config
+      configMap:
+        name: factory-config
+
+  templates:
+    - name: nightly
+      dag:
+        tasks:
+          - name: plan
+            template: plan
+          - name: sentence-gen
+            template: sentence-gen
+            depends: plan
+            arguments:
+              parameters:
+                - name: seed
+                  value: "{{tasks.plan.outputs.result}}"
+          - name: chains
+            template: candidate-chain
+            depends: sentence-gen
+            withSequence:
+              count: "{{workflow.parameters.candidates}}"
+            arguments:
+              parameters:
+                - name: index
+                  value: "{{item}}"
+          - name: solver
+            template: solver
+            depends: chains
+            withSequence:
+              count: "{{workflow.parameters.candidates}}"
+            arguments:
+              parameters:
+                - name: index
+                  value: "{{item}}"
+          - name: select-publish
+            template: select-publish
+            depends: solver
+
+    # The run's seed derives from its UTC date: reproducible per day, never repeated
+    - name: plan
+      container:
+        image: "{{workflow.parameters.image-prefix}}/sentence-gen:{{workflow.parameters.image-tag}}"
+        command: [crossed-wires]
+        args:
+          - date-seed
+          - --date
+          - "{{workflow.parameters.date}}"
+          - --base-seed
+          - "{{workflow.parameters.base-seed}}"
+        resources:
+          requests: {cpu: 50m, memory: 64Mi}
+          limits: {cpu: 200m, memory: 128Mi}
+
+    - name: sentence-gen
+      inputs:
+        parameters:
+          - name: seed
+      container:
+        image: "{{workflow.parameters.image-prefix}}/sentence-gen:{{workflow.parameters.image-tag}}"
+        args:
+          - --work-dir
+          - /work
+          - --candidates
+          - "{{workflow.parameters.candidates}}"
+          - --seed
+          - "{{inputs.parameters.seed}}"
+          - --mode
+          - "{{workflow.parameters.mode}}"
+          - --garble-config
+          - /etc/crossed-wires/garble-default.yaml
+          - --acceptance-config
+          - /etc/crossed-wires/acceptance-default.yaml
+        envFrom:
+          - configMapRef: {name: factory-config}
+          - secretRef: {name: factory-secrets, optional: true}
+        resources:
+          requests: {cpu: 250m, memory: 256Mi}
+          limits: {cpu: 500m, memory: 512Mi}
+        volumeMounts: &mounts
+          - name: work
+            mountPath: /work
+          - name: config
+            mountPath: /etc/crossed-wires
+            readOnly: true
+
+    # One candidate's 10 rounds run in order: round N speaks round N-1's transcript
+    - name: candidate-chain
+      parallelism: 1
+      inputs:
+        parameters:
+          - name: index
+      steps:
+        - - name: round
+            template: round
+            withSequence:
+              start: "1"
+              end: "10"
+            arguments:
+              parameters:
+                - name: index
+                  value: "{{inputs.parameters.index}}"
+                - name: round
+                  value: "{{item}}"
+
+    - name: round
+      inputs:
+        parameters:
+          - name: index
+          - name: round
+      steps:
+        - - name: tts
+            template: tts
+            arguments: &round-args
+              parameters:
+                - name: index
+                  value: "{{inputs.parameters.index}}"
+                - name: round
+                  value: "{{inputs.parameters.round}}"
+        - - name: degrade
+            template: degrade
+            arguments: *round-args
+        - - name: stt
+            template: stt
+            arguments: *round-args
+
+    - name: tts
+      inputs:
+        parameters: [{name: index}, {name: round}]
+      container:
+        image: "{{workflow.parameters.image-prefix}}/tts:{{workflow.parameters.image-tag}}"
+        args: &round-stage-args
+          - --work-dir
+          - /work
+          - --round
+          - "{{inputs.parameters.round}}"
+          - --candidate-index
+          - "{{inputs.parameters.index}}"
+          - --mode
+          - "{{workflow.parameters.mode}}"
+          - --garble-config
+          - /etc/crossed-wires/garble-default.yaml
+        envFrom:
+          - configMapRef: {name: factory-config}
+        resources:
+          requests: {cpu: 500m, memory: 512Mi}
+          limits: {cpu: 850m, memory: 1200Mi}
+        volumeMounts: *mounts
+
+    - name: degrade
+      inputs:
+        parameters: [{name: index}, {name: round}]
+      container:
+        image: "{{workflow.parameters.image-prefix}}/degrade:{{workflow.parameters.image-tag}}"
+        args: *round-stage-args
+        envFrom:
+          - configMapRef: {name: factory-config}
+        resources:
+          requests: {cpu: 400m, memory: 384Mi}
+          limits: {cpu: 800m, memory: 1Gi}
+        volumeMounts: *mounts
+
+    - name: stt
+      inputs:
+        parameters: [{name: index}, {name: round}]
+      container:
+        image: "{{workflow.parameters.image-prefix}}/stt:{{workflow.parameters.image-tag}}"
+        args: *round-stage-args
+        envFrom:
+          - configMapRef: {name: factory-config}
+        resources:
+          requests: {cpu: 600m, memory: 1Gi}
+          limits: {cpu: 900m, memory: 2Gi}
+        volumeMounts: *mounts
+
+    - name: solver
+      inputs:
+        parameters: [{name: index}]
+      container:
+        image: "{{workflow.parameters.image-prefix}}/solver:{{workflow.parameters.image-tag}}"
+        args:
+          - --work-dir
+          - /work
+          - --candidate-index
+          - "{{inputs.parameters.index}}"
+          - --trials
+          - "{{workflow.parameters.trials}}"
+          - --reconstructor
+          - "{{workflow.parameters.reconstructor}}"
+          - --mode
+          - "{{workflow.parameters.mode}}"
+          - --garble-config
+          - /etc/crossed-wires/garble-default.yaml
+        envFrom:
+          - configMapRef: {name: factory-config}
+          - secretRef: {name: factory-secrets, optional: true}
+        resources:
+          requests: {cpu: 600m, memory: 1536Mi}
+          limits: {cpu: 900m, memory: 2560Mi}
+        volumeMounts: *mounts
+
+    - name: select-publish
+      container:
+        image: "{{workflow.parameters.image-prefix}}/select-publish:{{workflow.parameters.image-tag}}"
+        args:
+          - --work-dir
+          - /work
+          - --publish-dir
+          - /work/publish
+          - --mode
+          - "{{workflow.parameters.mode}}"
+          - --count
+          - "{{workflow.parameters.publish-count}}"
+          - --garble-config
+          - /etc/crossed-wires/garble-default.yaml
+          - --acceptance-config
+          - /etc/crossed-wires/acceptance-default.yaml
+        envFrom:
+          - configMapRef: {name: factory-config}
+        resources:
+          requests: {cpu: 250m, memory: 256Mi}
+          limits: {cpu: 500m, memory: 512Mi}
+        volumeMounts: *mounts
