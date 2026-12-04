@@ -1,0 +1,244 @@
+{
+  "id": "cw-2026-12-03",
+  "puzzleNumber": 1,
+  "date": "2026-12-03",
+  "category": "Kitchen",
+  "originalSentence": "The baker dropped fresh cinnamon rolls.",
+  "words": [
+    {
+      "index": 0,
+      "text": "The",
+      "normalized": "the",
+      "isArticle": true
+    },
+    {
+      "index": 1,
+      "text": "baker",
+      "normalized": "baker",
+      "isArticle": false
+    },
+    {
+      "index": 2,
+      "text": "dropped",
+      "normalized": "dropped",
+      "isArticle": false
+    },
+    {
+      "index": 3,
+      "text": "fresh",
+      "normalized": "fresh",
+      "isArticle": false
+    },
+    {
+      "index": 4,
+      "text": "cinnamon",
+      "normalized": "cinnamon",
+      "isArticle": false
+    },
+    {
+      "index": 5,
+      "text": "rolls.",
+      "normalized": "rolls",
+      "isArticle": false
+    }
+  ],
+  "playableRounds": [
+    10,
+    9,
+    8,
+    7,
+    6,
+    5
+  ],
+  "cleanAudioFile": "clean.opus",
+  "playableAudioTotalBytes": 32732,
+  "rounds": [
+    {
+      "round": 1,
+      "audioFile": "round-01.opus",
+      "audioBytes": 8401,
+      "transcript": "The baker dropped fresh cinnamon rolls.",
+      "ttsVoice": "sapi_david",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -28.0,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 14.0,
+        "speedFactor": 0.98,
+        "pitchSemitones": -0.4
+      }
+    },
+    {
+      "round": 2,
+      "audioFile": "round-02.opus",
+      "audioBytes": 7506,
+      "transcript": "The baker dropped fresh cinnamon rolls.",
+      "ttsVoice": "sapi_hazel",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -27.0,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 14.0,
+        "speedFactor": 1.03,
+        "pitchSemitones": 0.5
+      }
+    },
+    {
+      "round": 3,
+      "audioFile": "round-03.opus",
+      "audioBytes": 6285,
+      "transcript": "The baker dropped fresh cinnamon rolls.",
+      "ttsVoice": "sapi_zira",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -25.0,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 13.0,
+        "speedFactor": 0.96,
+        "pitchSemitones": -0.7
+      }
+    },
+    {
+      "round": 4,
+      "audioFile": "round-04.opus",
+      "audioBytes": 6869,
+      "transcript": "The baker dropped fresh cinema rolls.",
+      "ttsVoice": "sapi_david",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -24.0,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 12.0,
+        "speedFactor": 1.04,
+        "pitchSemitones": 0.3
+      }
+    },
+    {
+      "round": 5,
+      "audioFile": "round-05.opus",
+      "audioBytes": 6997,
+      "transcript": "The baker stopped fresh cinema roles.",
+      "ttsVoice": "sapi_hazel",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -23.0,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 12.0,
+        "speedFactor": 0.97,
+        "pitchSemitones": -0.8
+      }
+    },
+    {
+      "round": 6,
+      "audioFile": "round-06.opus",
+      "audioBytes": 5129,
+      "transcript": "The breaker stopped fresh cinema bowls.",
+      "ttsVoice": "sapi_zira",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -21.5,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 11.0,
+        "speedFactor": 1.02,
+        "pitchSemitones": 0.6
+      }
+    },
+    {
+      "round": 7,
+      "audioFile": "round-07.opus",
+      "audioBytes": 6335,
+      "transcript": "The breaker stopped press cinema bowls.",
+      "ttsVoice": "sapi_david",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -20.0,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 10.0,
+        "speedFactor": 0.95,
+        "pitchSemitones": 1.1
+      }
+    },
+    {
+      "round": 8,
+      "audioFile": "round-08.opus",
+      "audioBytes": 4360,
+      "transcript": "The breaker stopped press synonym bowls.",
+      "ttsVoice": "sapi_hazel",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -18.5,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 9.5,
+        "speedFactor": 1.05,
+        "pitchSemitones": -1.0
+      }
+    },
+    {
+      "round": 9,
+      "audioFile": "round-09.opus",
+      "audioBytes": 5811,
+      "transcript": "The breaker stopped red synonym bowls.",
+      "ttsVoice": "sapi_zira",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -17.0,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 9.0,
+        "speedFactor": 0.94,
+        "pitchSemitones": 1.2
+      }
+    },
+    {
+      "round": 10,
+      "audioFile": "round-10.opus",
+      "audioBytes": 4100,
+      "transcript": "Three breakers top red sediment goals.",
+      "ttsVoice": "sapi_david",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -15.5,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 8.5,
+        "speedFactor": 1.06,
+        "pitchSemitones": -1.2
+      }
+    }
+  ],
+  "reproducibility": {
+    "seed": 20261203,
+    "configHash": "bc47c0b3d3cdd8a0",
+    "configVersion": "1.0.0",
+    "ttsEngineVersion": "sapi-speech-fixture",
+    "sttEngineVersion": "faster-whisper-1.1.0",
+    "degradeEngineVersion": "ffmpeg-phone-v1",
+    "solverCurve": {
+      "5": 0.6,
+      "6": 0.2,
+      "7": 0.0,
+      "8": 0.0,
+      "9": 0.0,
+      "10": 0.0
+    },
+    "generatedAtUtc": "2026-12-03T00:00:00Z"
+  }
+}

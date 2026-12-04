@@ -1,0 +1,244 @@
+{
+  "id": "cw-2026-12-04",
+  "puzzleNumber": 2,
+  "date": "2026-12-04",
+  "category": "Animals",
+  "originalSentence": "My cat stole the neighbour's sandwich.",
+  "words": [
+    {
+      "index": 0,
+      "text": "My",
+      "normalized": "my",
+      "isArticle": false
+    },
+    {
+      "index": 1,
+      "text": "cat",
+      "normalized": "cat",
+      "isArticle": false
+    },
+    {
+      "index": 2,
+      "text": "stole",
+      "normalized": "stole",
+      "isArticle": false
+    },
+    {
+      "index": 3,
+      "text": "the",
+      "normalized": "the",
+      "isArticle": true
+    },
+    {
+      "index": 4,
+      "text": "neighbour's",
+      "normalized": "neighbours",
+      "isArticle": false
+    },
+    {
+      "index": 5,
+      "text": "sandwich.",
+      "normalized": "sandwich",
+      "isArticle": false
+    }
+  ],
+  "playableRounds": [
+    10,
+    9,
+    8,
+    7,
+    6,
+    5
+  ],
+  "cleanAudioFile": "clean.opus",
+  "playableAudioTotalBytes": 28811,
+  "rounds": [
+    {
+      "round": 1,
+      "audioFile": "round-01.opus",
+      "audioBytes": 4981,
+      "transcript": "My cat stole the neighbor's sandwich.",
+      "ttsVoice": "en_GB-alan-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -27.36,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 14.0,
+        "speedFactor": 0.9562,
+        "pitchSemitones": -0.554
+      }
+    },
+    {
+      "round": 2,
+      "audioFile": "round-02.opus",
+      "audioBytes": 4275,
+      "transcript": "My cat stole the neighbor's sandwich.",
+      "ttsVoice": "en_US-joe-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -27.73,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 14.0,
+        "speedFactor": 1.0641,
+        "pitchSemitones": -1.076
+      }
+    },
+    {
+      "round": 3,
+      "audioFile": "round-03.opus",
+      "audioBytes": 3578,
+      "transcript": "My cat stole the neighbor's sandwich.",
+      "ttsVoice": "en_US-lessac-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -24.76,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 13.0,
+        "speedFactor": 1.0251,
+        "pitchSemitones": -0.692
+      }
+    },
+    {
+      "round": 4,
+      "audioFile": "round-04.opus",
+      "audioBytes": 4225,
+      "transcript": "My cat stole the neighbor's sandwich.",
+      "ttsVoice": "en_US-hfc_male-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -23.47,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 12.0,
+        "speedFactor": 0.9729,
+        "pitchSemitones": 0.023
+      }
+    },
+    {
+      "round": 5,
+      "audioFile": "round-05.opus",
+      "audioBytes": 5595,
+      "transcript": "Like hat stole the neighbor sandwich.",
+      "ttsVoice": "en_US-amy-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -22.59,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 12.0,
+        "speedFactor": 1.0165,
+        "pitchSemitones": -0.803
+      }
+    },
+    {
+      "round": 6,
+      "audioFile": "round-06.opus",
+      "audioBytes": 4616,
+      "transcript": "like half-stores the neighbor sandwich.",
+      "ttsVoice": "en_US-danny-low",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -21.25,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 11.0,
+        "speedFactor": 0.9931,
+        "pitchSemitones": 0.13
+      }
+    },
+    {
+      "round": 7,
+      "audioFile": "round-07.opus",
+      "audioBytes": 4052,
+      "transcript": "like half stores the name for sandwich.",
+      "ttsVoice": "en_US-kathleen-low",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -19.9,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 10.0,
+        "speedFactor": 0.989,
+        "pitchSemitones": 1.315
+      }
+    },
+    {
+      "round": 8,
+      "audioFile": "round-08.opus",
+      "audioBytes": 6069,
+      "transcript": "White half stores the name for Sandwich.",
+      "ttsVoice": "en_US-bryce-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -18.56,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 9.5,
+        "speedFactor": 0.9323,
+        "pitchSemitones": 0.822
+      }
+    },
+    {
+      "round": 9,
+      "audioFile": "round-09.opus",
+      "audioBytes": 4691,
+      "transcript": "White hop towards the name for Sandwich.",
+      "ttsVoice": "en_US-hfc_female-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -17.59,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 9.0,
+        "speedFactor": 1.0686,
+        "pitchSemitones": -1.477
+      }
+    },
+    {
+      "round": 10,
+      "audioFile": "round-10.opus",
+      "audioBytes": 3788,
+      "transcript": "Why is hot towards the main of the ground moisture?",
+      "ttsVoice": "en_GB-cori-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -15.63,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 8.5,
+        "speedFactor": 1.0543,
+        "pitchSemitones": -0.972
+      }
+    }
+  ],
+  "reproducibility": {
+    "seed": 20261204,
+    "configHash": "bc47c0b3d3cdd8a0",
+    "configVersion": "1.0.0",
+    "ttsEngineVersion": "piper-1.2.0",
+    "sttEngineVersion": "faster-whisper-1.1.0",
+    "degradeEngineVersion": "ffmpeg-sox-phone-v1",
+    "solverCurve": {
+      "5": 0.6,
+      "6": 0.4,
+      "7": 0.2,
+      "8": 0.2,
+      "9": 0.2,
+      "10": 0.0
+    },
+    "generatedAtUtc": "2026-12-04T00:00:00Z"
+  }
+}
