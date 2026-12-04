@@ -26,9 +26,12 @@ class PuzzleQueueManager:
         target_curve: dict[int, float] | None = None,
         target_solve_rate: float = 0.70,
         buffer_days: int = 7,
+        puzzles_dir: Path | None = None,
     ) -> None:
+        # In the repo the queue lives in publish/ while the served puzzles live in
+        # web/public/puzzles; inside the cluster both sit under one publish dir.
         self.publish_dir = publish_dir
-        self.puzzles_dir = publish_dir / "puzzles"
+        self.puzzles_dir = puzzles_dir or publish_dir / "puzzles"
         self.queue_file = publish_dir / "queue.json"
         self.index_file = self.puzzles_dir / "index.json"
         self.default_curve = target_curve or {
@@ -154,8 +157,36 @@ class PuzzleQueueManager:
         self.save_queue(queue_data)
         return entry
 
-    def veto_puzzle(self, target_date_utc: str, reason: str = "manual veto") -> dict[str, Any]:
-        """Remove a queued puzzle for `target_date_utc` and pull later queued puzzles up 1 day."""
+    def roll_forward(self, today_utc: str) -> dict[str, Any]:
+        """Archive entries before `today_utc` and mark today's entry published."""
+        queue_data = self.load_queue()
+        keep: list[dict[str, Any]] = []
+        archived = {item["date"] for item in queue_data.get("archive", [])}
+        for item in sorted(queue_data.get("activeQueue", []), key=lambda i: i["date"]):
+            if item["date"] < today_utc:
+                if item["date"] not in archived:
+                    queue_data["archive"].append(
+                        {k: item[k] for k in ("date", "puzzleNumber", "puzzlePath")}
+                    )
+            else:
+                status = "published" if item["date"] == today_utc else item["status"]
+                keep.append({**item, "status": status})
+        queue_data["archive"].sort(key=lambda i: i["date"])
+        queue_data["activeQueue"] = keep
+        return queue_data
+
+    def veto_puzzle(
+        self,
+        target_date_utc: str,
+        reason: str = "manual veto",
+        today_utc: str | None = None,
+    ) -> dict[str, Any]:
+        """Remove a queued puzzle for `target_date_utc` and pull later queued puzzles up 1 day.
+
+        With `today_utc`, days already played (before today) are refused: they are history.
+        """
+        if today_utc is not None and target_date_utc < today_utc:
+            raise ValueError(f"{target_date_utc} was already played; only today or later")
         queue_data = self.load_queue()
         active: list[dict[str, Any]] = sorted(
             queue_data.get("activeQueue", []), key=lambda item: item["date"]

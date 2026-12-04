@@ -30,9 +30,16 @@ def select_winner(
     target_curve: dict[int, float],
 ) -> EvaluatedCandidate | None:
     """Select the passing candidate whose solver curve has minimal RMSE to target_curve."""
+    ranked = rank_passing(evaluations, target_curve)
+    return ranked[0] if ranked else None
+
+
+def rank_passing(
+    evaluations: list[EvaluatedCandidate],
+    target_curve: dict[int, float],
+) -> list[EvaluatedCandidate]:
+    """Passing candidates ordered by RMSE to target_curve (best first, ties by id)."""
     passing = [ev for ev in evaluations if ev.acceptance.passed]
-    if not passing:
-        return None
     scored = [
         EvaluatedCandidate(
             chain=ev.chain,
@@ -43,7 +50,7 @@ def select_winner(
         for ev in passing
     ]
     scored.sort(key=lambda ev: (ev.curve_distance, ev.chain.candidate_id))
-    return scored[0]
+    return scored
 
 
 def calibrate_target_curve(

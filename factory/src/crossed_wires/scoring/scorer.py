@@ -444,7 +444,7 @@ FUZZY_MIN_LENGTH = 4
 
 
 def _is_fuzzy(a: str, b: str) -> bool:
-    """At least 75% alike: edits needed are at most a quarter of the longer word (4 * edits <= length)."""
+    """At least 75% alike: edits are at most a quarter of the longer word (4 * edits <= len)."""
     if min(len(a), len(b)) < FUZZY_MIN_LENGTH:
         return False
     return 4 * edit_distance(a, b) <= max(len(a), len(b))
@@ -523,7 +523,16 @@ def score_guess(original: str, guess: str) -> ScoreResult:
             kind = words_match(o_slot.normalized, g_slot.normalized)
             if kind is not None:
                 candidates.append(
-                    (_MATCH_PRIORITY[kind], abs(oi - gi), o_slot.index, g_slot.index, 1, g_slot.text, kind, o_slot)
+                    (
+                        _MATCH_PRIORITY[kind],
+                        abs(oi - gi),
+                        o_slot.index,
+                        g_slot.index,
+                        1,
+                        g_slot.text,
+                        kind,
+                        o_slot,
+                    )
                 )
             # A word split in two ("sand wich"): the pair, read as one word, can match.
             # Ranked after every single-word match so it never steals a cleaner pairing.

@@ -1,21 +1,44 @@
-"""Kubernetes (k3s/kind) nightly factory driver script.
+"""Kubernetes (k3s/k3d/kind) nightly factory driver script.
 
 Chains the 6 containerized stages across an isolated per-run Namespace:
   sentence-gen -> 10 x (tts -> degrade -> stt Indexed Jobs) -> solver Indexed Job -> select-publish
 
-Supports `--dry-run` to render and validate all multi-document YAML manifests offline.
+A small `io` pod mounts the shared work volume so the driver can seed the run's publish
+dir (live queue + already-used sentences) before the stages run, and copy the results out
+afterwards. `--dry-run` renders every manifest offline; it never includes the Secret.
 """
 
 from __future__ import annotations
 
 import argparse
+import copy
+import hashlib
+import json
+import os
 import subprocess
+import sys
+import time
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
 import yaml
 
 K8S_DIR = Path(__file__).resolve().parent
+FACTORY_CONFIG_DIR = K8S_DIR.parent / "factory" / "config"
+BASE_SEED = 20261204
+IO_POD = "io"
+SECRET_NAME = "factory-secrets"
+SENTENCE_GEN_CALLS = 1
+MAX_SOLVER_TRIALS = 3
+
+
+class StageFailed(RuntimeError):
+    """A stage Job failed or timed out; `stage` names it for the alert."""
+
+    def __init__(self, stage: str, message: str) -> None:
+        super().__init__(message)
+        self.stage = stage
 
 
 def _load_manifest(filename: str) -> dict[str, Any]:
@@ -26,12 +49,28 @@ def _load_manifest(filename: str) -> dict[str, Any]:
 
 
 def _load_multi_manifests(filename: str) -> list[dict[str, Any]]:
-    docs = [
-        doc
-        for doc in yaml.safe_load_all((K8S_DIR / filename).read_text(encoding="utf-8"))
-        if isinstance(doc, dict)
-    ]
-    return docs
+    docs = yaml.safe_load_all((K8S_DIR / filename).read_text(encoding="utf-8"))
+    return [doc for doc in docs if isinstance(doc, dict)]
+
+
+def date_seed(base_seed: int, date_utc: str) -> int:
+    """Same as crossed_wires.determinism.date_seed (a test pins the two together)."""
+    payload = "|".join([str(base_seed), "nightly", date_utc])
+    return int.from_bytes(hashlib.sha256(payload.encode("utf-8")).digest()[:8], "big")
+
+
+def solver_plan(mode: str, candidates: int, gemini_budget: int) -> tuple[str, int]:
+    """Reconstructor mode and trials so a run never needs more LLM calls than its budget.
+
+    The free tier allows about 20 calls a day, so with ~20 candidates the solver drops to
+    one LLM trial each; when even that does not fit it scores raw transcripts only.
+    """
+    if mode != "real":
+        return "auto", MAX_SOLVER_TRIALS
+    per_candidate = (gemini_budget - SENTENCE_GEN_CALLS) // max(1, candidates)
+    if per_candidate < 1:
+        return "none", 1
+    return "auto", min(MAX_SOLVER_TRIALS, per_candidate)
 
 
 def _rewrite_job_image(
@@ -41,12 +80,51 @@ def _rewrite_job_image(
     image_tag: str,
     image_pull_policy: str | None = None,
 ) -> None:
-    containers = job["spec"]["template"]["spec"]["containers"]
-    for container in containers:
+    for container in job["spec"]["template"]["spec"]["containers"]:
         if container.get("name") == stage or stage in str(container.get("image", "")):
             container["image"] = f"{image_prefix}/{stage}:{image_tag}"
             if image_pull_policy:
                 container["imagePullPolicy"] = image_pull_policy
+
+
+def _append_args(job: dict[str, Any], extra: list[str]) -> None:
+    job["spec"]["template"]["spec"]["containers"][0].setdefault("args", []).extend(extra)
+
+
+def _io_pod(namespace: str, image: str, image_pull_policy: str | None) -> dict[str, Any]:
+    container: dict[str, Any] = {
+        "name": IO_POD,
+        "image": image,
+        "command": ["sleep", "infinity"],
+        "resources": {
+            "requests": {"cpu": "20m", "memory": "32Mi"},
+            "limits": {"cpu": "100m", "memory": "128Mi"},
+        },
+        "volumeMounts": [{"name": "work", "mountPath": "/work"}],
+    }
+    if image_pull_policy:
+        container["imagePullPolicy"] = image_pull_policy
+    return {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+            "name": IO_POD,
+            "namespace": namespace,
+            "labels": {"app.kubernetes.io/part-of": "crossed-wires"},
+        },
+        "spec": {
+            "restartPolicy": "Never",
+            "securityContext": {"runAsNonRoot": True, "runAsUser": 1000, "fsGroup": 1000},
+            "containers": [container],
+            "volumes": [
+                {"name": "work", "persistentVolumeClaim": {"claimName": "factory-work-pvc"}}
+            ],
+        },
+    }
+
+
+def _factory_config(name: str) -> str:
+    return (FACTORY_CONFIG_DIR / name).read_text(encoding="utf-8")
 
 
 def render_nightly_manifests(
@@ -55,13 +133,23 @@ def render_nightly_manifests(
     rounds: int = 10,
     parallelism: int = 4,
     mode: str = "real",
-    seed: int = 20261204,
+    seed: int = BASE_SEED,
     image_prefix: str = "ghcr.io/crossed-wires",
     image_tag: str = "latest",
     image_pull_policy: str | None = None,
+    storage_class: str = "local-path",
+    publish_date: str | None = None,
+    publish_count: int = 1,
+    yesterday_solve_rate: float | None = None,
+    yesterday_plays: int = 0,
+    gemini_budget: int = 19,
+    gemini_rpm: int = 5,
+    gemini_model: str = "",
+    exclude_used: bool = False,
 ) -> list[dict[str, Any]]:
     """Render all Kubernetes objects for a complete nightly run in execution order."""
     namespace = f"crossed-wires-{run_id}"
+    image_prefix = image_prefix.lower()  # GHCR rejects upper-case repository owners
     docs: list[dict[str, Any]] = []
 
     ns_doc = _load_manifest("namespace.yaml")
@@ -72,32 +160,50 @@ def render_nightly_manifests(
         quota_doc["metadata"]["namespace"] = namespace
         docs.append(quota_doc)
 
+    reconstructor, trials = solver_plan(mode, candidates, gemini_budget)
     cfg_doc = _load_manifest("configmap.yaml")
     cfg_doc["metadata"]["namespace"] = namespace
-    cfg_doc["data"]["CW_CANDIDATES"] = str(candidates)
-    cfg_doc["data"]["CW_ROUNDS"] = str(rounds)
-    cfg_doc["data"]["CW_MODE"] = mode
-    cfg_doc["data"]["CW_SEED"] = str(seed)
+    cfg_doc["data"].update(
+        {
+            "CW_CANDIDATES": str(candidates),
+            "CW_ROUNDS": str(rounds),
+            "CW_MODE": mode,
+            "CW_SEED": str(seed),
+            "CW_GEMINI_LEDGER": "/work/.gemini-ledger.json",
+            "CW_GEMINI_DAILY_BUDGET": str(gemini_budget),
+            "CW_GEMINI_RPM": str(gemini_rpm),
+            "CW_GEMINI_MODEL": gemini_model,
+            # The full configs every stage reads, straight from factory/config
+            "garble-default.yaml": _factory_config("garble-default.yaml"),
+            "acceptance-default.yaml": _factory_config("acceptance-default.yaml"),
+        }
+    )
     docs.append(cfg_doc)
 
     pvc_doc = _load_manifest("pvc.yaml")
     pvc_doc["metadata"]["namespace"] = namespace
+    pvc_doc["spec"]["storageClassName"] = storage_class
     docs.append(pvc_doc)
 
-    # Stage 1: sentence-gen
+    io_image = f"{image_prefix}/select-publish:{image_tag}"
+    docs.append(_io_pod(namespace, io_image, image_pull_policy))
+
     sg_job = _load_manifest("job-sentence-gen.yaml")
     sg_job["metadata"]["namespace"] = namespace
     _rewrite_job_image(sg_job, "sentence-gen", image_prefix, image_tag, image_pull_policy)
+    _append_args(sg_job, ["--acceptance-config", "/etc/crossed-wires/acceptance-default.yaml"])
+    if exclude_used:
+        _append_args(sg_job, ["--exclude-file", "/work/publish/used-sentences.txt"])
     docs.append(sg_job)
 
-    # Stages 2-4: 10 rounds of tts -> degrade -> stt Indexed Jobs
+    round_templates = (
+        ("tts", _load_manifest("job-tts.yaml")),
+        ("degrade", _load_manifest("job-degrade.yaml")),
+        ("stt", _load_manifest("job-stt.yaml")),
+    )
     for round_num in range(1, rounds + 1):
-        for stage, template_file in (
-            ("tts", "job-tts.yaml"),
-            ("degrade", "job-degrade.yaml"),
-            ("stt", "job-stt.yaml"),
-        ):
-            job = _load_manifest(template_file)
+        for stage, template in round_templates:
+            job = copy.deepcopy(template)
             job["metadata"]["name"] = f"stage-{stage}-round-{round_num}"
             job["metadata"]["namespace"] = namespace
             job["metadata"]["labels"]["crossed-wires/round"] = str(round_num)
@@ -110,60 +216,174 @@ def render_nightly_manifests(
             _rewrite_job_image(job, stage, image_prefix, image_tag, image_pull_policy)
             docs.append(job)
 
-    # Stage 5: solver Indexed Job
     solver_job = _load_manifest("job-solver.yaml")
     solver_job["metadata"]["namespace"] = namespace
     solver_job["spec"]["completions"] = candidates
     solver_job["spec"]["parallelism"] = min(parallelism, max(1, candidates))
+    solver_args = solver_job["spec"]["template"]["spec"]["containers"][0]["args"]
+    solver_args[solver_args.index("--trials") + 1] = str(trials)
+    _append_args(solver_job, ["--reconstructor", reconstructor])
     _rewrite_job_image(solver_job, "solver", image_prefix, image_tag, image_pull_policy)
     docs.append(solver_job)
 
-    # Stage 6: select-publish Job
     pub_job = _load_manifest("job-select-publish.yaml")
     pub_job["metadata"]["namespace"] = namespace
+    pub_args = [
+        "--mode",
+        mode,
+        "--acceptance-config",
+        "/etc/crossed-wires/acceptance-default.yaml",
+        "--count",
+        str(publish_count),
+    ]
+    if publish_date:
+        pub_args += ["--date", publish_date]
+    if yesterday_solve_rate is not None:
+        pub_args += [
+            "--yesterday-solve-rate",
+            str(yesterday_solve_rate),
+            "--yesterday-plays",
+            str(yesterday_plays),
+        ]
+    _append_args(pub_job, pub_args)
     _rewrite_job_image(pub_job, "select-publish", image_prefix, image_tag, image_pull_policy)
     docs.append(pub_job)
 
     return docs
 
 
+def _kubectl(args: list[str], stdin: str | None = None, check: bool = True) -> str:
+    result = subprocess.run(
+        ["kubectl", *args], input=stdin, text=True, capture_output=True, check=False
+    )
+    if check and result.returncode != 0:
+        # kubectl's stderr names objects, never secret values (those only travel on stdin)
+        raise RuntimeError(f"kubectl {args[0]} failed: {result.stderr.strip()[:400]}")
+    return result.stdout
+
+
 def _kubectl_apply(doc: dict[str, Any]) -> None:
-    payload = yaml.safe_dump(doc, sort_keys=False)
-    subprocess.run(
-        ["kubectl", "apply", "-f", "-"],
-        input=payload,
-        text=True,
-        check=True,
-    )
+    _kubectl(["apply", "-f", "-"], stdin=yaml.safe_dump(doc, sort_keys=False))
+    print(f"applied {doc['kind']}/{doc['metadata']['name']}", flush=True)
 
 
-def _kubectl_wait_job(namespace: str, job_name: str, timeout_seconds: int = 900) -> None:
-    subprocess.run(
-        [
-            "kubectl",
-            "wait",
-            "--namespace",
-            namespace,
-            f"job/{job_name}",
-            "--for=condition=complete",
-            f"--timeout={timeout_seconds}s",
-        ],
-        check=True,
+def _create_secret_from_env(namespace: str) -> bool:
+    """Create the Gemini Secret from the environment; the key only travels on stdin."""
+    key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if not key:
+        print("GEMINI_API_KEY not set: stages use their offline fallbacks", flush=True)
+        return False
+    secret = {
+        "apiVersion": "v1",
+        "kind": "Secret",
+        "metadata": {"name": SECRET_NAME, "namespace": namespace},
+        "type": "Opaque",
+        "stringData": {"GEMINI_API_KEY": key},
+    }
+    # `create`, not `apply`: no last-applied annotation copies the key into metadata
+    _kubectl(["create", "-f", "-"], stdin=json.dumps(secret))
+    print(f"created Secret/{SECRET_NAME}", flush=True)
+    return True
+
+
+def _stage_label(job: dict[str, Any]) -> str:
+    labels = job["metadata"].get("labels", {})
+    stage = labels.get("crossed-wires/stage", job["metadata"]["name"])
+    round_num = labels.get("crossed-wires/round")
+    return f"{stage}-round-{round_num}" if round_num else str(stage)
+
+
+def _job_condition(namespace: str, name: str) -> str | None:
+    raw = _kubectl(["get", "job", name, "--namespace", namespace, "-o", "json"])
+    for cond in json.loads(raw).get("status", {}).get("conditions", []) or []:
+        if cond.get("status") == "True" and cond.get("type") in ("Complete", "Failed"):
+            return str(cond["type"])
+    return None
+
+
+def _print_failed_logs(namespace: str, job_name: str) -> None:
+    logs = _kubectl(
+        ["logs", f"job/{job_name}", "--namespace", namespace, "--tail=40", "--all-containers"],
+        check=False,
     )
+    print(f"--- last log lines of {job_name} ---\n{logs}", flush=True)
+
+
+def _wait_job(namespace: str, job: dict[str, Any], timeout_seconds: int, poll: float) -> None:
+    """Wait for Complete, failing fast on Failed instead of sitting out the timeout."""
+    name = job["metadata"]["name"]
+    deadline = time.monotonic() + timeout_seconds
+    while time.monotonic() < deadline:
+        state = _job_condition(namespace, name)
+        if state == "Complete":
+            print(f"completed {name}", flush=True)
+            return
+        if state == "Failed":
+            _print_failed_logs(namespace, name)
+            raise StageFailed(_stage_label(job), f"job {name} failed")
+        time.sleep(poll)
+    _print_failed_logs(namespace, name)
+    raise StageFailed(_stage_label(job), f"job {name} timed out after {timeout_seconds}s")
+
+
+def _write_status(path: str | None, payload: dict[str, Any]) -> None:
+    if path:
+        Path(path).write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+
+
+def _export(namespace: str, export_dir: str, subpath: str) -> None:
+    sub = subpath.strip("/") or "."
+    src = "/work" if sub == "." else f"/work/{sub}"
+    dest = Path(export_dir) / ("work" if sub == "." else sub)
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    _kubectl(["cp", f"{namespace}/{IO_POD}:{src}", str(dest)])
+
+
+def _execute(args: argparse.Namespace, docs: list[dict[str, Any]], namespace: str) -> str:
+    """Apply everything in order; returns the stage reached (for failure reports)."""
+    for doc in docs:
+        if doc["kind"] == "Job":
+            break
+        _kubectl_apply(doc)
+    if args.mode == "real":
+        _create_secret_from_env(namespace)
+    _kubectl(
+        ["wait", "--namespace", namespace, f"pod/{IO_POD}", "--for=condition=Ready",
+         "--timeout=300s"]
+    )
+    if args.seed_dir:
+        _kubectl(["cp", args.seed_dir, f"{namespace}/{IO_POD}:/work/publish"])
+    for doc in docs:
+        if doc["kind"] == "Job":
+            _kubectl_apply(doc)
+            _wait_job(namespace, doc, args.job_timeout, args.poll_seconds)
+    if args.export_dir:
+        _export(namespace, args.export_dir, args.export_subpath)
+    return "done"
 
 
 def run_driver(args: argparse.Namespace) -> int:
     """Render and either emit (--dry-run) or execute the Kubernetes factory pipeline."""
+    seed = args.seed if args.seed is not None else date_seed(args.base_seed, args.date)
     docs = render_nightly_manifests(
         run_id=args.run_id,
         candidates=args.candidates,
         rounds=args.rounds,
         parallelism=args.parallelism,
         mode=args.mode,
-        seed=args.seed,
+        seed=seed,
         image_prefix=args.image_prefix,
         image_tag=args.image_tag,
         image_pull_policy=args.image_pull_policy,
+        storage_class=args.storage_class,
+        publish_date=args.date,
+        publish_count=args.publish_count,
+        yesterday_solve_rate=args.yesterday_solve_rate,
+        yesterday_plays=args.yesterday_plays,
+        gemini_budget=args.gemini_budget,
+        gemini_rpm=args.gemini_rpm,
+        gemini_model=args.gemini_model,
+        exclude_used=bool(args.seed_dir),
     )
 
     if args.dry_run:
@@ -175,22 +395,22 @@ def run_driver(args: argparse.Namespace) -> int:
         return 0
 
     namespace = f"crossed-wires-{args.run_id}"
+    print(json.dumps({"namespace": namespace, "date": args.date, "seed": seed}), flush=True)
     try:
-        for doc in docs:
-            _kubectl_apply(doc)
-            if doc.get("kind") == "Job":
-                _kubectl_wait_job(
-                    namespace=namespace,
-                    job_name=doc["metadata"]["name"],
-                    timeout_seconds=args.job_timeout,
-                )
+        _execute(args, docs, namespace)
+        _write_status(args.status_file, {"ok": True, "seed": seed, "date": args.date})
+        return 0
+    except (StageFailed, RuntimeError) as exc:
+        failed = exc.stage if isinstance(exc, StageFailed) else "setup"
+        print(f"::error::factory stage {failed} failed: {exc}", file=sys.stderr, flush=True)
+        _write_status(args.status_file, {"ok": False, "failedStage": failed, "message": str(exc)})
+        return 1
     finally:
         if args.cleanup:
-            subprocess.run(
-                ["kubectl", "delete", "namespace", namespace, "--ignore-not-found"],
+            _kubectl(
+                ["delete", "namespace", namespace, "--ignore-not-found", "--wait=false"],
                 check=False,
             )
-    return 0
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -200,11 +420,29 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--rounds", type=int, default=10)
     parser.add_argument("--parallelism", type=int, default=4)
     parser.add_argument("--mode", choices=["mock", "hybrid", "real"], default="real")
-    parser.add_argument("--seed", type=int, default=20261204)
+    parser.add_argument(
+        "--date",
+        default=datetime.now(UTC).date().isoformat(),
+        help="first UTC date this run may publish; also the date the seed derives from",
+    )
+    parser.add_argument("--base-seed", type=int, default=BASE_SEED)
+    parser.add_argument("--seed", type=int, default=None, help="override the per-date seed")
+    parser.add_argument("--publish-count", type=int, default=1)
+    parser.add_argument("--yesterday-solve-rate", type=float, default=None)
+    parser.add_argument("--yesterday-plays", type=int, default=0)
+    parser.add_argument("--gemini-budget", type=int, default=19)
+    parser.add_argument("--gemini-rpm", type=int, default=5)
+    parser.add_argument("--gemini-model", default="")
     parser.add_argument("--image-prefix", default="ghcr.io/crossed-wires")
     parser.add_argument("--image-tag", default="latest")
     parser.add_argument("--image-pull-policy", default=None)
+    parser.add_argument("--storage-class", default="local-path", help="kind uses 'standard'")
+    parser.add_argument("--seed-dir", default=None, help="queue.json + used-sentences.txt")
+    parser.add_argument("--export-dir", default=None)
+    parser.add_argument("--export-subpath", default="publish", help="'.' exports all of /work")
+    parser.add_argument("--status-file", default=None)
     parser.add_argument("--job-timeout", type=int, default=900)
+    parser.add_argument("--poll-seconds", type=float, default=3.0)
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--out-yaml", default=None)
     parser.add_argument("--cleanup", action="store_true")

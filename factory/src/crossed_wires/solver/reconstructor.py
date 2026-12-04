@@ -3,13 +3,11 @@
 from __future__ import annotations
 
 import json
-import os
 import re
-import urllib.error
-import urllib.request
 from typing import Protocol
 
 from crossed_wires.determinism import make_rng
+from crossed_wires.gemini import GeminiCallFailed, GeminiClient, GeminiUnavailable
 from crossed_wires.scoring.scorer import tokenize_words
 from crossed_wires.solver.transcribers import DualTranscript
 
@@ -65,17 +63,12 @@ class Reconstructor(Protocol):
 
 
 class GeminiReconstructor:
-    """Makes ONE Gemini API call per trial covering all 6 playable rounds."""
+    """Makes ONE Gemini call per trial covering all 6 playable rounds."""
 
-    def __init__(
-        self,
-        api_key: str | None = None,
-        model: str = "gemini-2.5-flash",
-        timeout_seconds: float = 30.0,
-    ) -> None:
-        self.api_key = api_key if api_key is not None else os.environ.get("GEMINI_API_KEY", "")
-        self.model = model
-        self.timeout_seconds = timeout_seconds
+    mode = "llm"
+
+    def __init__(self, client: GeminiClient | None = None) -> None:
+        self.client = client or GeminiClient()
 
     def reconstruct_all(
         self,
@@ -86,47 +79,15 @@ class GeminiReconstructor:
         trial_index: int,
         original_sentence: str | None = None,
     ) -> tuple[dict[int, str], dict[int, str]]:
-        del original_sentence  # Real solver never sees the original sentence!
-        if not self.api_key:
-            raise RuntimeError("GEMINI_API_KEY is not set")
-
+        del original_sentence  # The real solver never sees the original sentence
         prompt = build_solver_prompt(word_count, category, transcripts)
-        body = json.dumps(
-            {
-                "contents": [{"parts": [{"text": prompt}]}],
-                "generationConfig": {
-                    "temperature": 0.4,
-                    "seed": int((seed + trial_index) % (2**31 - 1)),
-                    "responseMimeType": "application/json",
-                },
-            }
-        ).encode("utf-8")
-
-        url = (
-            f"https://generativelanguage.googleapis.com/v1beta/models/"
-            f"{self.model}:generateContent?key={self.api_key}"
-        )
-        req = urllib.request.Request(
-            url,
-            data=body,
-            headers={"Content-Type": "application/json"},
-            method="POST",
-        )
-        try:
-            with urllib.request.urlopen(req, timeout=self.timeout_seconds) as resp:
-                data = json.loads(resp.read().decode("utf-8"))
-        except urllib.error.URLError as exc:
-            raise RuntimeError(f"Gemini solver call failed: {exc}") from exc
-
-        raw_text = (
-            data.get("candidates", [{}])[0]
-            .get("content", {})
-            .get("parts", [{}])[0]
-            .get("text", "{}")
-        )
-        parsed = json.loads(raw_text)
+        parsed = self.client.generate_json(prompt, temperature=0.4, seed=seed + trial_index)
+        if not isinstance(parsed, dict):
+            raise GeminiCallFailed("Gemini solver reply was not a JSON object")
         w_raw = parsed.get("whisper_small", {})
         v_raw = parsed.get("vosk", {})
+        if not isinstance(w_raw, dict) or not isinstance(v_raw, dict):
+            raise GeminiCallFailed("Gemini solver reply had the wrong shape")
         whisper_out = {
             r: str(w_raw.get(str(r), transcripts[r].whisper_small))
             for r in PLAYABLE_ROUNDS_ORDER
@@ -135,13 +96,89 @@ class GeminiReconstructor:
         return whisper_out, vosk_out
 
 
+class TranscriptOnlyReconstructor:
+    """Scores the raw STT transcripts with no reconstruction at all.
+
+    This is the degraded real-mode path when Gemini is missing or out of quota. It never
+    sees the original sentence, so it can only make a candidate look harder: a puzzle it
+    lets through is still honestly validated, and most candidates will fail acceptance,
+    which fails the run loudly instead of publishing an unvalidated puzzle.
+    """
+
+    mode = "transcript"
+
+    def reconstruct_all(
+        self,
+        word_count: int,
+        category: str,
+        transcripts: dict[int, DualTranscript],
+        seed: int,
+        trial_index: int,
+        original_sentence: str | None = None,
+    ) -> tuple[dict[int, str], dict[int, str]]:
+        del word_count, category, seed, trial_index, original_sentence
+        whisper_out = {r: transcripts[r].whisper_small for r in PLAYABLE_ROUNDS_ORDER}
+        vosk_out = {r: transcripts[r].vosk for r in PLAYABLE_ROUNDS_ORDER}
+        return whisper_out, vosk_out
+
+
+class FallbackReconstructor:
+    """LLM reconstruction while it is available, transcript-only once it is not.
+
+    Once Gemini reports it is unavailable (no key, budget or quota spent) the fallback
+    sticks for the rest of the process. `mode` reports what the trials actually used.
+    """
+
+    def __init__(self, primary: Reconstructor, fallback: Reconstructor | None = None) -> None:
+        self.primary = primary
+        self.fallback = fallback or TranscriptOnlyReconstructor()
+        self._primary_down = False
+        self._used: set[str] = set()
+        self.fallback_reason = ""
+
+    @property
+    def mode(self) -> str:
+        if not self._used:
+            return "unused"
+        return next(iter(self._used)) if len(self._used) == 1 else "mixed"
+
+    def reconstruct_all(
+        self,
+        word_count: int,
+        category: str,
+        transcripts: dict[int, DualTranscript],
+        seed: int,
+        trial_index: int,
+        original_sentence: str | None = None,
+    ) -> tuple[dict[int, str], dict[int, str]]:
+        if not self._primary_down:
+            try:
+                result = self.primary.reconstruct_all(
+                    word_count, category, transcripts, seed, trial_index, original_sentence
+                )
+                self._used.add("llm")
+                return result
+            except GeminiUnavailable as exc:
+                self._primary_down = True
+                self.fallback_reason = str(exc)
+            except GeminiCallFailed as exc:
+                self.fallback_reason = str(exc)
+        self._used.add("transcript")
+        return self.fallback.reconstruct_all(
+            word_count, category, transcripts, seed, trial_index, original_sentence
+        )
+
+
 class DeterministicMockReconstructor:
     """Offline heuristic solver simulating human+LLM recovery across rounds 10..5.
 
+    Test/CI only: it peeks at the original sentence, so real mode must never use it.
     Simulates realistic solver behavior: from a garbled transcript, recovers clearer
     rounds more reliably (especially once category unlocks at round <= 7) while leaving
     heavy round-10 garbling partially unsolved. Strictly deterministic per seed + trial.
     """
+
+    mode = "mock"
 
     def _repair_transcript(
         self,

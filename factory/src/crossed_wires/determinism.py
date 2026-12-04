@@ -15,6 +15,11 @@ def derive_seed(base_seed: int, *parts: str | int) -> int:
     return int.from_bytes(digest[:8], "big", signed=False)
 
 
+def date_seed(base_seed: int, date_utc: str) -> int:
+    """Per-day nightly seed: reproducible for one UTC date, never repeated across dates."""
+    return derive_seed(base_seed, "nightly", date_utc)
+
+
 def make_rng(base_seed: int, *parts: str | int) -> random.Random:
     """Return an isolated PRNG seeded deterministically from base_seed and parts."""
     return random.Random(derive_seed(base_seed, *parts))

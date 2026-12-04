@@ -1,0 +1,29 @@
+{
+  "updatedAtUtc": "2026-12-04T00:00:00Z",
+  "targetCurve": {
+    "10": 0.32,
+    "9": 0.44,
+    "8": 0.58,
+    "7": 0.72,
+    "6": 0.85,
+    "5": 0.94
+  },
+  "targetSolveRate": 0.7,
+  "bufferDays": 7,
+  "activeQueue": [
+    {
+      "date": "2026-12-04",
+      "puzzleNumber": 2,
+      "puzzlePath": "puzzles/2026-12-04/puzzle.json",
+      "status": "published"
+    }
+  ],
+  "archive": [
+    {
+      "date": "2026-12-03",
+      "puzzleNumber": 1,
+      "puzzlePath": "puzzles/2026-12-03/puzzle.json"
+    }
+  ],
+  "vetoed": []
+}

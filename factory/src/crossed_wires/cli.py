@@ -10,6 +10,7 @@ from pathlib import Path
 from typing import Any
 
 from crossed_wires.acceptance import evaluate_acceptance
+from crossed_wires.cli_publish import register_publish_commands
 from crossed_wires.config import (
     load_acceptance_config,
     load_blocklist,
@@ -31,8 +32,10 @@ from crossed_wires.pipeline.degrade import (
 )
 from crossed_wires.pipeline.sentence_gen import (
     DeterministicOfflineSentenceGenerator,
+    FallbackSentenceGenerator,
     GeminiLLMClient,
     generate_candidates,
+    load_used_sentences,
 )
 from crossed_wires.pipeline.stt import (
     DeterministicMockSTT,
@@ -50,13 +53,16 @@ from crossed_wires.selection import (
     calibrate_target_curve,
     curve_distance,
     normalize_target_curve,
+    rank_passing,
     select_winner,
 )
 from crossed_wires.solver.panel import evaluate_candidate
 from crossed_wires.solver.reconstructor import (
     PLAYABLE_ROUNDS_ORDER,
     DeterministicMockReconstructor,
+    FallbackReconstructor,
     GeminiReconstructor,
+    TranscriptOnlyReconstructor,
 )
 from crossed_wires.solver.transcribers import (
     DeterministicMockDualTranscriber,
@@ -76,13 +82,15 @@ def _resolve_candidate_index(explicit: int | None) -> int:
 
 def _make_engines(mode: str):
     if mode == "real":
+        # Gemini degrades to the offline sentence bank and to transcript-only solving;
+        # real mode never falls back to the mock solver, which peeks at the answer.
         return (
-            GeminiLLMClient(),
+            FallbackSentenceGenerator(GeminiLLMClient()),
             PiperTTSEngine(),
             FfmpegSoxDegrader(),
             FasterWhisperSTTEngine(),
             ProductionDualTranscriber(),
-            GeminiReconstructor(),
+            FallbackReconstructor(GeminiReconstructor()),
         )
     if mode == "hybrid":
         # Real ffmpeg audio + deterministic offline speech/LLM engines
@@ -197,6 +205,7 @@ def cmd_sentence_gen(args: argparse.Namespace) -> int:
     common_words = load_common_words()
     blocklist = load_blocklist()
     llm_client, *_ = _make_engines(args.mode)
+    exclude = load_used_sentences(Path(args.exclude_file) if args.exclude_file else None)
 
     candidates = generate_candidates(
         count=args.candidates,
@@ -206,6 +215,7 @@ def cmd_sentence_gen(args: argparse.Namespace) -> int:
         client=llm_client,
         min_words=int(acceptance_cfg.get("min_words", 5)),
         max_words=int(acceptance_cfg.get("max_words", 10)),
+        exclude=exclude,
     )
     payload = [c.to_dict() for c in candidates]
     (work_dir / "candidates.json").write_text(
@@ -217,7 +227,17 @@ def cmd_sentence_gen(args: argparse.Namespace) -> int:
         cdir.mkdir(parents=True, exist_ok=True)
         (cdir / "round-00.txt").write_text(cand.sentence, encoding="utf-8")
 
-    print(json.dumps({"generated": len(candidates), "workDir": str(work_dir)}))
+    print(
+        json.dumps(
+            {
+                "generated": len(candidates),
+                "workDir": str(work_dir),
+                "excluded": len(exclude),
+                "sentenceSource": getattr(llm_client, "source", "offline"),
+                "fallbackReason": getattr(llm_client, "fallback_reason", ""),
+            }
+        )
+    )
     return 0 if candidates else 1
 
 
@@ -366,6 +386,8 @@ def cmd_solver(args: argparse.Namespace) -> int:
     cand = candidates[idx]
     garble_cfg = load_garble_config(Path(args.garble_config) if args.garble_config else None)
     _, _, _, _, transcriber, reconstructor = _make_engines(args.mode)
+    if args.reconstructor == "none":
+        reconstructor = TranscriptOnlyReconstructor()
 
     chain = _build_chain_from_stage_files(cand, work_dir, garble_cfg)
     cdir = work_dir / cand["candidate_id"]
@@ -385,13 +407,23 @@ def cmd_solver(args: argparse.Namespace) -> int:
                 "whisper_scores": {str(k): v for k, v in curve.whisper_scores.items()},
                 "vosk_scores": {str(k): v for k, v in curve.vosk_scores.items()},
                 "trials": curve.trials,
+                "reconstructor": getattr(reconstructor, "mode", "unknown"),
             },
             indent=2,
         )
         + "\n",
         encoding="utf-8",
     )
-    print(json.dumps({"candidate": cand["candidate_id"], "curve": curve.scores_by_round}))
+    print(
+        json.dumps(
+            {
+                "candidate": cand["candidate_id"],
+                "curve": curve.scores_by_round,
+                "reconstructor": getattr(reconstructor, "mode", "unknown"),
+                "fallbackReason": getattr(reconstructor, "fallback_reason", ""),
+            }
+        )
+    )
     return 0
 
 
@@ -430,12 +462,15 @@ def cmd_select_publish(args: argparse.Namespace) -> int:
         queue_mgr.save_queue(queue_data)
 
     evaluations: list[EvaluatedCandidate] = []
+    solver_modes: dict[str, int] = {}
     for cand in candidates:
         cdir = work_dir / cand["candidate_id"]
         solver_file = cdir / "solver.json"
         if not solver_file.exists():
             continue
         sdata = json.loads(solver_file.read_text(encoding="utf-8"))
+        mode_name = str(sdata.get("reconstructor", "unknown"))
+        solver_modes[mode_name] = solver_modes.get(mode_name, 0) + 1
         curve = SolverCurve(
             candidate_id=cand["candidate_id"],
             scores_by_round={int(k): float(v) for k, v in sdata["scores_by_round"].items()},
@@ -460,11 +495,12 @@ def cmd_select_publish(args: argparse.Namespace) -> int:
             )
         )
 
-    winner = select_winner(evaluations, target_curve)
-    if winner is None:
+    ranked = rank_passing(evaluations, target_curve)[: max(1, args.count)]
+    if not ranked:
         summary = {
             "published": False,
             "evaluated": len(evaluations),
+            "solverModes": solver_modes,
             "reasons": [
                 {"candidate": ev.chain.candidate_id, "reasons": ev.acceptance.reasons}
                 for ev in evaluations
@@ -473,19 +509,27 @@ def cmd_select_publish(args: argparse.Namespace) -> int:
         print(json.dumps(summary, indent=2))
         return 1
 
-    entry = queue_mgr.enqueue_winner(
-        winner=winner,
-        source_audio_dir=work_dir / winner.chain.candidate_id,
-        start_date_utc=args.date,
-    )
+    entries = [
+        {
+            "candidate": winner.chain.candidate_id,
+            "curveDistance": winner.curve_distance,
+            "entry": queue_mgr.enqueue_winner(
+                winner=winner,
+                source_audio_dir=work_dir / winner.chain.candidate_id,
+                start_date_utc=args.date,
+            ),
+        }
+        for winner in ranked
+    ]
     print(
         json.dumps(
             {
                 "published": True,
-                "winner": winner.chain.candidate_id,
-                "curveDistance": winner.curve_distance,
-                "entry": entry,
-                "bufferStatus": queue_mgr.buffer_status(),
+                "requested": args.count,
+                "publishedCount": len(entries),
+                "winners": entries,
+                "solverModes": solver_modes,
+                "bufferStatus": queue_mgr.buffer_status(args.date),
             },
             indent=2,
         )
@@ -535,8 +579,15 @@ def cmd_chain(args: argparse.Namespace) -> int:
 
 
 def cmd_veto(args: argparse.Namespace) -> int:
-    queue_mgr = PuzzleQueueManager(publish_dir=Path(args.publish_dir))
-    result = queue_mgr.veto_puzzle(args.date, reason=args.reason)
+    queue_mgr = PuzzleQueueManager(
+        publish_dir=Path(args.publish_dir),
+        puzzles_dir=Path(args.puzzles_dir) if args.puzzles_dir else None,
+    )
+    try:
+        result = queue_mgr.veto_puzzle(args.date, reason=args.reason, today_utc=args.today)
+    except ValueError as exc:
+        print(json.dumps({"vetoed": False, "error": str(exc)}))
+        return 1
     print(json.dumps(result, indent=2))
     return 0
 
@@ -677,6 +728,7 @@ def build_parser() -> argparse.ArgumentParser:
     add_common_stage_args(p_gen)
     p_gen.add_argument("--candidates", type=int, default=20)
     p_gen.add_argument("--seed", type=int, default=20261204)
+    p_gen.add_argument("--exclude-file", default=None, help="already-published sentences")
 
     p_tts = sub.add_parser("tts")
     add_common_stage_args(p_tts)
@@ -697,6 +749,12 @@ def build_parser() -> argparse.ArgumentParser:
     add_common_stage_args(p_sol)
     p_sol.add_argument("--candidate-index", type=int, default=None)
     p_sol.add_argument("--trials", type=int, default=3)
+    p_sol.add_argument(
+        "--reconstructor",
+        choices=["auto", "none"],
+        default="auto",
+        help="none: score raw transcripts only (no LLM calls)",
+    )
 
     p_sel = sub.add_parser("select-publish")
     add_common_stage_args(p_sel)
@@ -704,6 +762,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_sel.add_argument("--date", default=None)
     p_sel.add_argument("--yesterday-solve-rate", type=float, default=None)
     p_sel.add_argument("--yesterday-plays", type=int, default=0)
+    p_sel.add_argument("--count", type=int, default=1, help="publish up to N best passing")
 
     p_chain = sub.add_parser("chain")
     add_common_stage_args(p_chain)
@@ -716,6 +775,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_veto.add_argument("--publish-dir", required=True)
     p_veto.add_argument("--date", required=True)
     p_veto.add_argument("--reason", default="manual veto")
+    p_veto.add_argument("--puzzles-dir", default=None, help="defaults to <publish-dir>/puzzles")
+    p_veto.add_argument("--today", default=None, help="refuse days before this UTC date")
 
     p_local = sub.add_parser("run-local")
     p_local.add_argument("--out", required=True)
@@ -727,6 +788,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_local.add_argument("--garble-config", default=None)
     p_local.add_argument("--acceptance-config", default=None)
 
+    register_publish_commands(sub)
     return parser
 
 
@@ -744,7 +806,8 @@ def main(argv: list[str] | None = None) -> int:
         "veto": cmd_veto,
         "run-local": cmd_run_local,
     }
-    return dispatch[args.command](args)
+    handler = dispatch.get(args.command) or args.handler
+    return handler(args)
 
 
 if __name__ == "__main__":

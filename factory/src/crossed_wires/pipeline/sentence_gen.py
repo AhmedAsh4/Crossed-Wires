@@ -2,13 +2,12 @@
 
 from __future__ import annotations
 
-import json
-import os
-import urllib.error
-import urllib.request
+import re
+from pathlib import Path
 from typing import Protocol
 
 from crossed_wires.determinism import derive_seed, make_rng
+from crossed_wires.gemini import GeminiCallFailed, GeminiClient, GeminiUnavailable
 from crossed_wires.models import CandidateSeed
 from crossed_wires.safety.filters import check_sentence_quality
 
@@ -80,69 +79,67 @@ class DeterministicOfflineSentenceGenerator:
 
 
 class GeminiLLMClient:
-    """Calls Gemini generateContent REST API using GEMINI_API_KEY."""
+    """Asks Gemini for candidate sentences through the shared, leak-safe client."""
 
-    def __init__(
-        self,
-        api_key: str | None = None,
-        model: str = "gemini-2.5-flash",
-        timeout_seconds: float = 30.0,
-    ) -> None:
-        self.api_key = api_key if api_key is not None else os.environ.get("GEMINI_API_KEY", "")
-        self.model = model
-        self.timeout_seconds = timeout_seconds
+    def __init__(self, client: GeminiClient | None = None) -> None:
+        self.client = client or GeminiClient()
 
     def generate_sentences(self, count: int, seed: int) -> list[tuple[str, str]]:
-        if not self.api_key:
-            raise RuntimeError("GEMINI_API_KEY is not set")
-
         prompt = (
             f"Generate {count} short everyday English sentences for a telephone audio game. "
             "Rules: 5 to 10 common words each, NO proper names, NO profanity, concrete visual "
             "scenes (animals, kitchen, commute, weather, garden, office, market, music, sports). "
             'Return strictly JSON array of objects: [{"sentence": "...", "category": "..."}].'
         )
-        body = json.dumps(
-            {
-                "contents": [{"parts": [{"text": prompt}]}],
-                "generationConfig": {
-                    "temperature": 0.8,
-                    "seed": int(seed % (2**31 - 1)),
-                    "responseMimeType": "application/json",
-                },
-            }
-        ).encode("utf-8")
-
-        url = (
-            f"https://generativelanguage.googleapis.com/v1beta/models/"
-            f"{self.model}:generateContent?key={self.api_key}"
-        )
-        req = urllib.request.Request(
-            url,
-            data=body,
-            headers={"Content-Type": "application/json"},
-            method="POST",
-        )
-        try:
-            with urllib.request.urlopen(req, timeout=self.timeout_seconds) as resp:
-                data = json.loads(resp.read().decode("utf-8"))
-        except urllib.error.URLError as exc:
-            raise RuntimeError(f"Gemini sentence generation failed: {exc}") from exc
-
-        text = (
-            data.get("candidates", [{}])[0]
-            .get("content", {})
-            .get("parts", [{}])[0]
-            .get("text", "[]")
-        )
-        items = json.loads(text)
+        items = self.client.generate_json(prompt, temperature=0.8, seed=seed)
+        if not isinstance(items, list):
+            raise GeminiCallFailed("Gemini sentence reply was not a JSON array")
         result: list[tuple[str, str]] = []
         for item in items:
+            if not isinstance(item, dict):
+                continue
             sentence = str(item.get("sentence", "")).strip()
             category = str(item.get("category", "General")).strip() or "General"
             if sentence:
                 result.append((sentence, category))
         return result
+
+
+class FallbackSentenceGenerator:
+    """Gemini first, then the offline bank, so a missing key or spent quota never stalls.
+
+    The offline sentences are appended after the LLM ones, so filtering and de-duplication
+    in `generate_candidates` top the list up when the LLM returns too few valid sentences.
+    """
+
+    def __init__(self, primary: LLMClient, fallback: LLMClient | None = None) -> None:
+        self.primary = primary
+        self.fallback = fallback or DeterministicOfflineSentenceGenerator()
+        self.source = "unknown"
+        self.fallback_reason = ""
+
+    def generate_sentences(self, count: int, seed: int) -> list[tuple[str, str]]:
+        try:
+            primary_pairs = self.primary.generate_sentences(count, seed)
+            self.source = "llm"
+        except (GeminiUnavailable, GeminiCallFailed) as exc:
+            primary_pairs = []
+            self.source = "offline"
+            self.fallback_reason = str(exc)
+        return primary_pairs + self.fallback.generate_sentences(count, seed)
+
+
+def normalize_sentence_key(sentence: str) -> str:
+    """Case- and punctuation-free key used to spot a sentence that was already published."""
+    return " ".join(re.findall(r"[a-z0-9']+", sentence.lower()))
+
+
+def load_used_sentences(path: Path | None) -> frozenset[str]:
+    """Read one already-published sentence per line (missing file means none)."""
+    if path is None or not path.exists():
+        return frozenset()
+    lines = path.read_text(encoding="utf-8").splitlines()
+    return frozenset(normalize_sentence_key(line) for line in lines if line.strip())
 
 
 def generate_candidates(
@@ -153,8 +150,13 @@ def generate_candidates(
     client: LLMClient | None = None,
     min_words: int = 5,
     max_words: int = 10,
+    exclude: frozenset[str] = frozenset(),
 ) -> list[CandidateSeed]:
-    """Generate and filter up to `count` valid candidate sentences."""
+    """Generate and filter up to `count` valid candidate sentences.
+
+    `exclude` holds `normalize_sentence_key` values of sentences already published, so a
+    day never repeats an earlier day's sentence.
+    """
     if count <= 0:
         return []
     generator = client or DeterministicOfflineSentenceGenerator()
@@ -164,8 +166,8 @@ def generate_candidates(
     accepted: list[CandidateSeed] = []
     seen_sentences: set[str] = set()
     for sentence, category in raw_pairs:
-        norm_key = sentence.strip().lower()
-        if norm_key in seen_sentences:
+        norm_key = normalize_sentence_key(sentence)
+        if norm_key in seen_sentences or norm_key in exclude:
             continue
         report = check_sentence_quality(
             sentence,
