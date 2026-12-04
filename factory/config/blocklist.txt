@@ -1,0 +1,37 @@
+# Whole-word normalized offensive/profanity blocklist.
+# Checked on exact normalized whole words after every STT step (no substring false positives).
+arse
+arsehole
+asshole
+bastard
+bitch
+bollocks
+bullshit
+cock
+crap
+cunt
+damn
+dick
+dickhead
+dyke
+fag
+faggot
+fuck
+fucked
+fucker
+fucking
+goddamn
+jackass
+motherfucker
+nigger
+nigga
+piss
+pissed
+prick
+pussy
+shit
+shitty
+slut
+twat
+wanker
+whore
