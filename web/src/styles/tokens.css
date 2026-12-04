@@ -1,0 +1,104 @@
+/* Hallmark · shape: app screen · genre: playful · theme: custom (by request) · posture: drenched · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R4 V5 · weakest: R, restrained by removing all non-essential labels and keeping chrome to four icon buttons */
+/* Hallmark · answered F4 · primary CTA is the mustard pill button while play, mic, and dial-submit are circular telephone hardware triggers */
+/* Hallmark · answered F7 · circular radii belong to the rotary dial plate, finger holes, handset caps, and audio waveform tracks */
+
+:root {
+  /* Deep teal desk blotter & surface ramp */
+  --color-desk: oklch(26% 0.048 184);
+  --color-desk-edge: oklch(22% 0.044 184);
+  --color-paper: oklch(33% 0.056 184);
+  --color-paper-2: oklch(38% 0.052 184);
+  --color-paper-3: oklch(44% 0.048 184);
+  --color-rule: oklch(56% 0.042 184 / 0.42);
+  --color-rule-strong: oklch(62% 0.045 184);
+
+  /* Warm cream directory paper & charcoal-teal ink */
+  --color-cream: oklch(95% 0.016 82);
+  --color-cream-2: oklch(90% 0.020 82);
+  --color-cream-3: oklch(84% 0.024 80);
+  --color-cream-rule: oklch(44% 0.024 182 / 0.22);
+
+  /* Ink roles (all verified >= 4.5:1 AA on their paired surfaces) */
+  --color-ink: oklch(95% 0.016 82);
+  --color-ink-muted: oklch(83% 0.025 180);
+  --color-ink-on-cream: oklch(22% 0.018 184);
+  --color-ink-on-cream-muted: oklch(44% 0.024 182);
+
+  /* Red bakelite phone hardware & AA-compliant interactive controls */
+  --color-bakelite: oklch(56% 0.185 26);
+  --color-bakelite-light: oklch(63% 0.175 26);
+  --color-bakelite-deep: oklch(46% 0.165 26);
+  --color-bakelite-dark: oklch(33% 0.125 26);
+  --color-bakelite-control: oklch(46% 0.175 26);
+  --color-bakelite-control-hover: oklch(41% 0.175 26);
+  --color-bakelite-control-active: oklch(37% 0.165 26);
+  --color-bakelite-ink: oklch(96% 0.014 82);
+
+  /* Mustard brass primary accent & focus rings */
+  --color-accent: oklch(80% 0.145 78);
+  --color-accent-hover: oklch(84% 0.140 78);
+  --color-accent-active: oklch(74% 0.145 78);
+  --color-accent-ink: oklch(22% 0.018 184);
+  --color-brass-rim: oklch(72% 0.120 76);
+  --color-focus: oklch(84% 0.160 80);
+  --color-focus-on-cream: oklch(22% 0.018 184);
+
+  /* Semantic score bands */
+  --color-score-win: oklch(80% 0.145 78);
+  --color-score-mid: oklch(95% 0.016 82);
+  --color-score-low: oklch(76% 0.032 180);
+  --color-danger: oklch(50% 0.180 26);
+
+  /* Shadows, specular highlights, and modal backdrop */
+  --color-shadow-deep: oklch(14% 0.030 184 / 0.42);
+  --color-shadow-soft: oklch(16% 0.030 184 / 0.24);
+  --color-highlight-top: oklch(98% 0.010 82 / 0.24);
+  --color-highlight-rim: oklch(98% 0.010 82 / 0.14);
+  --color-backdrop: oklch(14% 0.035 184 / 0.72);
+
+  /* Two font families, three weights (400, 600, 700) */
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+
+  /* 4px spacing scale */
+  --space-3xs: 2px;
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-20: 20px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+
+  /* Concentric radii */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  /* Type scale */
+  --text-xs: 13px;
+  --text-sm: 14px;
+  --text-base: 16px;
+  --text-md: 18px;
+  --text-lg: 22px;
+  --text-wordmark: clamp(1.125rem, 5vw, 1.375rem);
+  --text-result: 34px;
+  --text-hero: 38px;
+
+  /* Z-index layers */
+  --z-base: 1;
+  --z-raised: 10;
+  --z-modal: 400;
+
+  /* Motion tokens */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in: cubic-bezier(0.64, 0, 0.78, 0);
+  --ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+}
