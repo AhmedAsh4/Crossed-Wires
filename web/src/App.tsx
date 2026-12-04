@@ -7,7 +7,7 @@ import { GuessBar } from "./components/GuessBar";
 import { Header } from "./components/Header";
 import { HowToPlayDialog } from "./components/HowToPlayDialog";
 import { ResultView } from "./components/ResultView";
-import { RotaryPhone } from "./components/RotaryPhone";
+import { RotaryPhone3D } from "./components/RotaryPhone3D";
 import { StatsDialog } from "./components/StatsDialog";
 import { WordSlots } from "./components/WordSlots";
 import { useGameSession } from "./hooks/useGameSession";
@@ -80,7 +80,10 @@ export function App({ sttAdapter }: AppProps) {
         target?.isContentEditable;
       if (isInteractive) return;
 
-      if (event.code === "Space" && (state.phase === "call" || state.phase === "won" || state.phase === "lost")) {
+      if (
+        event.code === "Space" &&
+        (state.phase === "call" || state.phase === "won" || state.phase === "lost")
+      ) {
         event.preventDefault();
         togglePlay();
       } else if (event.key.toLowerCase() === "r" && state.phase === "call") {
@@ -96,8 +99,12 @@ export function App({ sttAdapter }: AppProps) {
   const statusText = useMemo(() => announcement, [announcement]);
 
   const isDone = state?.phase === "won" || state?.phase === "lost";
-  const lastWinAttempts =
-    state?.phase === "won" ? state.attemptsUsed : null;
+  const lastWinAttempts = state?.phase === "won" ? state.attemptsUsed : null;
+  const guessDisplay = state
+    ? isDone
+      ? state.attemptsUsed
+      : Math.min(state.attemptsUsed + 1, state.maxGuesses)
+    : 1;
 
   return (
     <div className="desk-stage">
@@ -140,90 +147,101 @@ export function App({ sttAdapter }: AppProps) {
           ) : session.loadError || !state || !bundle ? (
             <div className="state-panel">
               <p className="state-title">Line unavailable</p>
-              <button
-                type="button"
-                className="primary-btn"
-                onClick={session.retryLoad}
-              >
+              <button type="button" className="primary-btn" onClick={session.retryLoad}>
                 Try again
               </button>
             </div>
           ) : (
             <>
-              {state.phase === "idle" ? (
-                <h2 className="idle-headline">
-                  Someone&apos;s calling. The line is terrible.
-                </h2>
-              ) : null}
-
-              {state.phase === "call" ? (
-                <>
-                  <AudioDeck
-                    currentRound={state.currentRound}
-                    isPlaying={state.isPlaying}
-                    progress={session.audio.progress}
-                    onTogglePlay={session.togglePlay}
-                    onReplay={session.replayRound}
-                    onSeek={session.audio.seekToFraction}
-                  />
-                  <WordSlots state={state} puzzle={bundle.puzzle} />
-                </>
-              ) : null}
-
-              {!isDone ? (
-                <RotaryPhone
+              <section
+                className={`phone-viewport${isDone ? " is-done" : ""}`}
+                aria-label="Rotary telephone stage"
+              >
+                <RotaryPhone3D
                   phase={state.phase}
                   attemptsUsed={state.attemptsUsed}
                   maxGuesses={state.maxGuesses}
                   dialSpinCount={state.dialSpinCount}
+                  onStartCall={session.startCall}
+                  onPickUp={session.pickUp}
                 />
-              ) : null}
+                <div className="phone-vignette" aria-hidden="true" />
+                {state.phase === "call" ? (
+                  <div className="phone-readout-bar" aria-hidden="true">
+                    <span className="phone-readout-pill">
+                      Guess {guessDisplay}/{state.maxGuesses}
+                    </span>
+                    <span className="phone-readout-pill is-live">
+                      Round {state.currentRound}
+                    </span>
+                  </div>
+                ) : null}
+              </section>
 
-              {state.phase === "idle" ? (
-                <button
-                  type="button"
-                  className="primary-btn"
-                  onClick={session.startCall}
-                >
-                  {bundle.isArchive ? "Start archive call" : "Start today's call"}
-                </button>
-              ) : null}
+              <section className="console-column" aria-label="Call console">
+                {state.phase === "idle" ? (
+                  <>
+                    <h2 className="idle-headline">
+                      Someone&apos;s calling. The line is terrible.
+                    </h2>
+                    <button
+                      type="button"
+                      className="primary-btn"
+                      onClick={session.startCall}
+                    >
+                      {bundle.isArchive ? "Start archive call" : "Start today's call"}
+                    </button>
+                  </>
+                ) : null}
 
-              {state.phase === "ringing" ? (
-                <button
-                  type="button"
-                  className="primary-btn"
-                  onClick={session.pickUp}
-                >
-                  Pick up
-                </button>
-              ) : null}
+                {state.phase === "ringing" ? (
+                  <button
+                    type="button"
+                    className="primary-btn"
+                    onClick={session.pickUp}
+                  >
+                    Pick up
+                  </button>
+                ) : null}
 
-              {state.phase === "call" ? (
-                <GuessBar
-                  value={state.draftGuess}
-                  micSupported={session.micSupported}
-                  micState={session.micState}
-                  onChange={session.setDraftGuess}
-                  onSubmit={session.submitGuess}
-                  onToggleMic={() => {
-                    void session.toggleMicRecording();
-                  }}
-                />
-              ) : null}
+                {state.phase === "call" ? (
+                  <>
+                    <AudioDeck
+                      currentRound={state.currentRound}
+                      isPlaying={state.isPlaying}
+                      progress={session.audio.progress}
+                      onTogglePlay={session.togglePlay}
+                      onReplay={session.replayRound}
+                      onSeek={session.audio.seekToFraction}
+                    />
+                    <WordSlots state={state} puzzle={bundle.puzzle} />
+                    <GuessBar
+                      value={state.draftGuess}
+                      micSupported={session.micSupported}
+                      micState={session.micState}
+                      sttProgress={session.sttProgress}
+                      onChange={session.setDraftGuess}
+                      onSubmit={session.submitGuess}
+                      onToggleMic={() => {
+                        void session.toggleMicRecording();
+                      }}
+                    />
+                  </>
+                ) : null}
 
-              {isDone ? (
-                <ResultView
-                  state={state}
-                  puzzle={bundle.puzzle}
-                  onTogglePlay={session.togglePlay}
-                  onStartChainReplay={session.startChainReplay}
-                  onStopChainReplay={session.stopChainReplay}
-                  onAdvanceChainReplay={session.advanceChainReplay}
-                  onJumpToReplayStep={session.jumpToReplayStep}
-                  onAnnounce={setAnnouncement}
-                />
-              ) : null}
+                {isDone ? (
+                  <ResultView
+                    state={state}
+                    puzzle={bundle.puzzle}
+                    onTogglePlay={session.togglePlay}
+                    onStartChainReplay={session.startChainReplay}
+                    onStopChainReplay={session.stopChainReplay}
+                    onAdvanceChainReplay={session.advanceChainReplay}
+                    onJumpToReplayStep={session.jumpToReplayStep}
+                    onAnnounce={setAnnouncement}
+                  />
+                ) : null}
+              </section>
             </>
           )}
         </main>

@@ -12,11 +12,17 @@ export default defineConfig({
   optimizeDeps: {
     exclude: ["@huggingface/transformers"],
   },
+  worker: {
+    format: "es",
+  },
   build: {
     target: "es2022",
     rollupOptions: {
       output: {
         manualChunks(id) {
+          if (id.includes("node_modules/three")) {
+            return "phone-3d";
+          }
           if (id.includes("@huggingface/transformers") || id.includes("onnxruntime")) {
             return "whisper-stt";
           }

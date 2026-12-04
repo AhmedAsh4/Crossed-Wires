@@ -1,0 +1,942 @@
+import { useEffect, useRef, useState } from "react";
+import * as THREE from "three";
+import type { GamePhase } from "@crossed-wires/game-core";
+
+export interface RotaryPhone3DProps {
+  phase: GamePhase;
+  attemptsUsed: number;
+  maxGuesses: number;
+  dialSpinCount: number;
+  onStartCall?: () => void;
+  onPickUp?: () => void;
+}
+
+const DIAL_ANGLES_DEG = [-65, -25, 15, 55, 95, 135];
+
+function canCreateWebGLContext(): boolean {
+  if (typeof document === "undefined" || typeof window === "undefined") return false;
+  if (/jsdom/i.test(window.navigator.userAgent)) return false;
+  try {
+    const canvas = document.createElement("canvas");
+    return Boolean(canvas.getContext("webgl2") || canvas.getContext("webgl"));
+  } catch {
+    return false;
+  }
+}
+
+function prefersReducedMotion(): boolean {
+  if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
+    return false;
+  }
+  return Boolean(window.matchMedia("(prefers-reduced-motion: reduce)")?.matches);
+}
+
+function createWoodTextures(): { map: THREE.CanvasTexture; bump: THREE.CanvasTexture } {
+  const w = 512;
+  const h = 512;
+  const colorCanvas = document.createElement("canvas");
+  colorCanvas.width = w;
+  colorCanvas.height = h;
+  const cCtx = colorCanvas.getContext("2d")!;
+
+  const bumpCanvas = document.createElement("canvas");
+  bumpCanvas.width = w;
+  bumpCanvas.height = h;
+  const bCtx = bumpCanvas.getContext("2d")!;
+
+  cCtx.fillStyle = "#191512";
+  cCtx.fillRect(0, 0, w, h);
+  bCtx.fillStyle = "#808080";
+  bCtx.fillRect(0, 0, w, h);
+
+  // Subtle plank seams & aged wood grain
+  let seed = 1337;
+  const rand = () => {
+    seed = (seed * 16807) % 2147483647;
+    return (seed - 1) / 2147483646;
+  };
+
+  for (let i = 0; i < 420; i += 1) {
+    const y = rand() * h;
+    const thickness = 1 + rand() * 3.5;
+    const shade = Math.floor(18 + rand() * 18);
+    cCtx.fillStyle = `rgba(${shade + 8}, ${shade + 2}, ${shade - 2}, 0.45)`;
+    cCtx.fillRect(0, y, w, thickness);
+
+    const bShade = Math.floor(110 + rand() * 45);
+    bCtx.fillStyle = `rgba(${bShade}, ${bShade}, ${bShade}, 0.5)`;
+    bCtx.fillRect(0, y, w, thickness);
+  }
+
+  // Plank grooves
+  for (const py of [128, 256, 384]) {
+    cCtx.fillStyle = "rgba(7, 6, 6, 0.78)";
+    cCtx.fillRect(0, py - 2, w, 4);
+    bCtx.fillStyle = "rgba(25, 25, 25, 0.9)";
+    bCtx.fillRect(0, py - 2, w, 4);
+  }
+
+  // Subtle desk scuffs
+  for (let i = 0; i < 90; i += 1) {
+    const x = rand() * w;
+    const y = rand() * h;
+    const len = 10 + rand() * 55;
+    const ang = (rand() - 0.5) * 0.6;
+    cCtx.save();
+    cCtx.translate(x, y);
+    cCtx.rotate(ang);
+    cCtx.fillStyle = "rgba(42, 34, 28, 0.25)";
+    cCtx.fillRect(0, 0, len, 1.2);
+    cCtx.restore();
+  }
+
+  const map = new THREE.CanvasTexture(colorCanvas);
+  map.wrapS = THREE.RepeatWrapping;
+  map.wrapT = THREE.RepeatWrapping;
+  map.repeat.set(2.5, 2.5);
+  map.colorSpace = THREE.SRGBColorSpace;
+
+  const bump = new THREE.CanvasTexture(bumpCanvas);
+  bump.wrapS = THREE.RepeatWrapping;
+  bump.wrapT = THREE.RepeatWrapping;
+  bump.repeat.set(2.5, 2.5);
+
+  return { map, bump };
+}
+
+function createBakeliteBumpTexture(): THREE.CanvasTexture {
+  const size = 256;
+  const canvas = document.createElement("canvas");
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext("2d")!;
+  ctx.fillStyle = "#808080";
+  ctx.fillRect(0, 0, size, size);
+
+  let seed = 4099;
+  const rand = () => {
+    seed = (seed * 16807) % 2147483647;
+    return (seed - 1) / 2147483646;
+  };
+
+  for (let i = 0; i < 2400; i += 1) {
+    const x = rand() * size;
+    const y = rand() * size;
+    const v = Math.floor(116 + rand() * 24);
+    ctx.fillStyle = `rgb(${v},${v},${v})`;
+    ctx.fillRect(x, y, 1.5, 1.5);
+  }
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(2, 2);
+  return tex;
+}
+
+function paintDialCanvas(
+  canvas: HTMLCanvasElement,
+  phase: GamePhase,
+  attemptsUsed: number,
+  maxGuesses: number
+): void {
+  const size = canvas.width;
+  const cx = size / 2;
+  const cy = size / 2;
+  const ctx = canvas.getContext("2d")!;
+
+  const isDone = phase === "won" || phase === "lost";
+  const currentNum = Math.min(attemptsUsed + 1, maxGuesses);
+
+  // Aged parchment paper base
+  const grad = ctx.createRadialGradient(cx, cy, 40, cx, cy, size * 0.52);
+  grad.addColorStop(0, "#ede2c9");
+  grad.addColorStop(0.75, "#ddd0b2");
+  grad.addColorStop(1, "#baa986");
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, size, size);
+
+  // Subtle paper grain & vignette ring
+  ctx.strokeStyle = "rgba(38, 28, 20, 0.28)";
+  ctx.lineWidth = 4;
+  ctx.beginPath();
+  ctx.arc(cx, cy, size * 0.455, 0, Math.PI * 2);
+  ctx.stroke();
+
+  ctx.strokeStyle = "rgba(38, 28, 20, 0.18)";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.arc(cx, cy, size * 0.24, 0, Math.PI * 2);
+  ctx.stroke();
+
+  // 6 finger hole target wells on the face plate
+  const ringRadius = size * 0.345;
+  DIAL_ANGLES_DEG.forEach((deg, idx) => {
+    const holeNum = idx + 1;
+    const rad = (deg * Math.PI) / 180;
+    const hx = cx + ringRadius * Math.cos(rad);
+    const hy = cy + ringRadius * Math.sin(rad);
+    const isUsed = holeNum <= attemptsUsed;
+    const isCurrent = holeNum === currentNum && !isDone;
+
+    ctx.beginPath();
+    ctx.arc(hx, hy, 42, 0, Math.PI * 2);
+    if (isUsed) {
+      ctx.fillStyle = "#1c1816";
+      ctx.fill();
+      ctx.strokeStyle = "#4a3f34";
+      ctx.lineWidth = 3;
+      ctx.stroke();
+    } else if (isCurrent) {
+      ctx.fillStyle = "#e8a838";
+      ctx.fill();
+      ctx.strokeStyle = "#1c1816";
+      ctx.lineWidth = 5;
+      ctx.stroke();
+    } else {
+      ctx.fillStyle = "#cfc2a4";
+      ctx.fill();
+      ctx.strokeStyle = "rgba(30, 24, 18, 0.45)";
+      ctx.lineWidth = 3;
+      ctx.stroke();
+    }
+
+    ctx.fillStyle = isUsed ? "#7e7467" : "#181412";
+    ctx.font = "700 38px 'IBM Plex Mono', monospace";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(String(holeNum), hx, hy + 2);
+  });
+
+  // Vintage center number card
+  ctx.beginPath();
+  ctx.arc(cx, cy, 92, 0, Math.PI * 2);
+  ctx.fillStyle = "#191513";
+  ctx.fill();
+  ctx.strokeStyle = "#b58b47";
+  ctx.lineWidth = 6;
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.arc(cx, cy, 78, 0, Math.PI * 2);
+  ctx.fillStyle = "#eee4ce";
+  ctx.fill();
+
+  const labelNum = isDone ? String(attemptsUsed) : String(currentNum);
+  ctx.fillStyle = "#171311";
+  ctx.font = "700 72px 'Bricolage Grotesque', sans-serif";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText(labelNum, cx, cy - 2);
+
+  ctx.fillStyle = "#5c4d3c";
+  ctx.font = "600 18px 'IBM Plex Mono', monospace";
+  ctx.fillText(`OF ${maxGuesses}`, cx, cy + 44);
+}
+
+function buildCoiledCordGeometry(
+  start: THREE.Vector3,
+  end: THREE.Vector3,
+  turns = 16
+): THREE.TubeGeometry {
+  const pts: THREE.Vector3[] = [];
+  const totalSamples = turns * 10;
+  const dir = new THREE.Vector3().subVectors(end, start);
+  const len = Math.max(0.4, dir.length());
+  const sag = Math.max(0.18, 0.52 - len * 0.08);
+  const coilRadius = Math.max(0.036, 0.068 - len * 0.008);
+
+  const up = new THREE.Vector3(0, 1, 0);
+  const tangent = dir.clone().normalize();
+  const sideA = new THREE.Vector3().crossVectors(tangent, up);
+  if (sideA.lengthSq() < 1e-4) sideA.set(1, 0, 0);
+  sideA.normalize();
+  const sideB = new THREE.Vector3().crossVectors(tangent, sideA).normalize();
+
+  for (let i = 0; i <= totalSamples; i += 1) {
+    const t = i / totalSamples;
+    const base = new THREE.Vector3().lerpVectors(start, end, t);
+    // Natural gravity catenary sag onto tabletop
+    base.y = Math.max(0.08, base.y - Math.sin(t * Math.PI) * sag);
+
+    const taper = Math.sin(Math.min(1, t * 7) * (Math.PI / 2)) *
+      Math.sin(Math.min(1, (1 - t) * 7) * (Math.PI / 2));
+    const angle = t * turns * Math.PI * 2;
+    const r = coilRadius * taper;
+    base.addScaledVector(sideA, Math.cos(angle) * r);
+    base.addScaledVector(sideB, Math.sin(angle) * r);
+    pts.push(base);
+  }
+
+  const curve = new THREE.CatmullRomCurve3(pts);
+  return new THREE.TubeGeometry(curve, totalSamples, 0.024, 7, false);
+}
+
+function buildHandsetGroup(bakeliteMat: THREE.Material, darkMat: THREE.Material, brassMat: THREE.Material): THREE.Group {
+  const handset = new THREE.Group();
+
+  // Contoured arch bar spanning earpiece (-1.02) to mouthpiece (+1.02)
+  const handleCurve = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(-1.02, -0.02, 0),
+    new THREE.Vector3(-0.55, 0.22, 0.02),
+    new THREE.Vector3(0, 0.28, 0.03),
+    new THREE.Vector3(0.55, 0.22, 0.02),
+    new THREE.Vector3(1.02, -0.02, 0),
+  ]);
+  const barGeo = new THREE.TubeGeometry(handleCurve, 36, 0.115, 16, false);
+  const barMesh = new THREE.Mesh(barGeo, bakeliteMat);
+  barMesh.scale.set(1, 0.85, 1.15);
+  barMesh.castShadow = true;
+  barMesh.receiveShadow = true;
+  handset.add(barMesh);
+
+  // Bell cup profile via LatheGeometry (authentic flared G1 handset)
+  const makeCup = (xPos: number, tiltZ: number) => {
+    const cupGroup = new THREE.Group();
+    const pts = [
+      new THREE.Vector2(0.01, 0.20),
+      new THREE.Vector2(0.14, 0.20),
+      new THREE.Vector2(0.22, 0.14),
+      new THREE.Vector2(0.32, 0.02),
+      new THREE.Vector2(0.34, -0.06),
+      new THREE.Vector2(0.30, -0.10),
+      new THREE.Vector2(0.24, -0.08),
+      new THREE.Vector2(0.01, -0.08),
+    ];
+    const cupGeo = new THREE.LatheGeometry(pts, 32);
+    const cupMesh = new THREE.Mesh(cupGeo, bakeliteMat);
+    cupMesh.castShadow = true;
+    cupMesh.receiveShadow = true;
+    cupGroup.add(cupMesh);
+
+    const grillMesh = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.22, 0.22, 0.03, 24),
+      darkMat
+    );
+    grillMesh.position.y = -0.085;
+    cupGroup.add(grillMesh);
+
+    const ringAccent = new THREE.Mesh(
+      new THREE.TorusGeometry(0.23, 0.012, 8, 28),
+      brassMat
+    );
+    ringAccent.rotation.x = Math.PI / 2;
+    ringAccent.position.y = -0.092;
+    cupGroup.add(ringAccent);
+
+    cupGroup.position.set(xPos, -0.04, 0.02);
+    cupGroup.rotation.z = tiltZ;
+    return cupGroup;
+  };
+
+  handset.add(makeCup(-1.02, -0.26));
+  handset.add(makeCup(1.02, 0.26));
+
+  return handset;
+}
+
+function buildPhoneBodyGroup(
+  bakeliteMat: THREE.Material,
+  darkMat: THREE.Material,
+  brassMat: THREE.Material
+): {
+  body: THREE.Group;
+  plungers: [THREE.Mesh, THREE.Mesh];
+  dialGroup: THREE.Group;
+  fingerWheel: THREE.Mesh;
+} {
+  const body = new THREE.Group();
+
+  // Heavy lower base plate + 4 rubber feet
+  const baseShape = new THREE.Shape();
+  const bw = 0.96;
+  const bd = 1.12;
+  const br = 0.20;
+  baseShape.moveTo(-bw + br, -bd);
+  baseShape.lineTo(bw - br, -bd);
+  baseShape.quadraticCurveTo(bw, -bd, bw, -bd + br);
+  baseShape.lineTo(bw, bd - br);
+  baseShape.quadraticCurveTo(bw, bd, bw - br, bd);
+  baseShape.lineTo(-bw + br, bd);
+  baseShape.quadraticCurveTo(-bw, bd, -bw, bd - br);
+  baseShape.lineTo(-bw, -bd + br);
+  baseShape.quadraticCurveTo(-bw, -bd, -bw + br, -bd);
+
+  const baseGeo = new THREE.ExtrudeGeometry(baseShape, {
+    depth: 0.22,
+    bevelEnabled: true,
+    bevelThickness: 0.04,
+    bevelSize: 0.05,
+    bevelSegments: 4,
+  });
+  baseGeo.rotateX(Math.PI / 2);
+  const baseMesh = new THREE.Mesh(baseGeo, bakeliteMat);
+  baseMesh.position.y = 0.29;
+  baseMesh.castShadow = true;
+  baseMesh.receiveShadow = true;
+  body.add(baseMesh);
+
+  for (const [fx, fz] of [
+    [-0.78, -0.92],
+    [0.78, -0.92],
+    [-0.78, 0.92],
+    [0.78, 0.92],
+  ] as Array<[number, number]>) {
+    const foot = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.13, 0.05, 16), darkMat);
+    foot.position.set(fx, 0.025, fz);
+    foot.castShadow = true;
+    body.add(foot);
+  }
+
+  // Sculpted sloped main shell (side profile extruded along X)
+  const sideProfile = new THREE.Shape();
+  sideProfile.moveTo(-1.05, 0.24);
+  sideProfile.lineTo(1.05, 0.24);
+  sideProfile.lineTo(0.98, 0.40);
+  sideProfile.lineTo(0.02, 0.82);
+  sideProfile.lineTo(-0.26, 0.98);
+  sideProfile.lineTo(-0.78, 0.98);
+  sideProfile.lineTo(-0.98, 0.68);
+  sideProfile.closePath();
+
+  const shellGeo = new THREE.ExtrudeGeometry(sideProfile, {
+    depth: 1.54,
+    bevelEnabled: true,
+    bevelThickness: 0.14,
+    bevelSize: 0.08,
+    bevelSegments: 6,
+  });
+  shellGeo.center();
+  shellGeo.rotateY(-Math.PI / 2);
+  const shellMesh = new THREE.Mesh(shellGeo, bakeliteMat);
+  shellMesh.position.set(0, 0.63, -0.02);
+  shellMesh.castShadow = true;
+  shellMesh.receiveShadow = true;
+  body.add(shellMesh);
+
+  // Twin cradle horns (left & right front/back supports)
+  const hornGeo = new THREE.CylinderGeometry(0.055, 0.085, 0.30, 14);
+  for (const hx of [-0.58, 0.58]) {
+    for (const hz of [-0.60, -0.32]) {
+      const horn = new THREE.Mesh(hornGeo, bakeliteMat);
+      horn.position.set(hx, 1.22, hz);
+      horn.rotation.z = hx < 0 ? 0.10 : -0.10;
+      horn.castShadow = true;
+      body.add(horn);
+    }
+  }
+
+  // Twin brass switchhook plungers
+  const plungerGeo = new THREE.CylinderGeometry(0.052, 0.052, 0.26, 14);
+  const plungerLeft = new THREE.Mesh(plungerGeo, brassMat);
+  const plungerRight = new THREE.Mesh(plungerGeo, brassMat);
+  plungerLeft.position.set(-0.34, 0.99, -0.45);
+  plungerRight.position.set(0.34, 0.99, -0.45);
+  plungerLeft.castShadow = true;
+  plungerRight.castShadow = true;
+  body.add(plungerLeft, plungerRight);
+
+  // Brass cord grommet on left skirt
+  const grommet = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.065, 0.08, 16), brassMat);
+  grommet.rotation.z = Math.PI / 2;
+  grommet.position.set(-1.02, 0.24, 0.08);
+  body.add(grommet);
+
+  // Sloped Dial Assembly Group (proudly seated on the front slope)
+  const dialGroup = new THREE.Group();
+  dialGroup.position.set(0, 0.78, 0.49);
+  dialGroup.rotation.x = -Math.PI / 2 + 0.42;
+  body.add(dialGroup);
+
+  // Recessed bakelite dial collar housing lifting the bezel cleanly out of the slope
+  const collar = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.60, 0.64, 0.14, 48),
+    bakeliteMat
+  );
+  collar.rotation.x = Math.PI / 2;
+  collar.position.z = -0.05;
+  collar.castShadow = true;
+  collar.receiveShadow = true;
+  dialGroup.add(collar);
+
+  // Brushed brass outer dial bezel
+  const bezel = new THREE.Mesh(new THREE.TorusGeometry(0.57, 0.038, 16, 48), brassMat);
+  bezel.position.z = 0.025;
+  bezel.castShadow = true;
+  dialGroup.add(bezel);
+
+  // Finger wheel (extruded disc with 6 circular finger holes)
+  const wheelShape = new THREE.Shape();
+  wheelShape.absarc(0, 0, 0.535, 0, Math.PI * 2, false);
+  for (const deg of DIAL_ANGLES_DEG) {
+    const rad = (deg * Math.PI) / 180;
+    const hx = 0.345 * Math.cos(rad);
+    const hy = -0.345 * Math.sin(rad); // canvas Y down -> local +Y up
+    const hole = new THREE.Path();
+    hole.absarc(hx, hy, 0.084, 0, Math.PI * 2, true);
+    wheelShape.holes.push(hole);
+  }
+  // Center cutout for vintage brass number hub
+  const centerHole = new THREE.Path();
+  centerHole.absarc(0, 0, 0.19, 0, Math.PI * 2, true);
+  wheelShape.holes.push(centerHole);
+
+  const wheelGeo = new THREE.ExtrudeGeometry(wheelShape, {
+    depth: 0.044,
+    bevelEnabled: true,
+    bevelThickness: 0.01,
+    bevelSize: 0.01,
+    bevelSegments: 3,
+  });
+  const wheelMat = new THREE.MeshPhysicalMaterial({
+    color: 0xe8ddc2,
+    transparent: true,
+    opacity: 0.48,
+    roughness: 0.14,
+    metalness: 0.08,
+    clearcoat: 0.92,
+  });
+  const fingerWheel = new THREE.Mesh(wheelGeo, wheelMat);
+  fingerWheel.position.z = 0.032;
+  fingerWheel.castShadow = true;
+  dialGroup.add(fingerWheel);
+
+  // Center brushed brass retaining ring around the guess number card
+  const centerRing = new THREE.Mesh(new THREE.TorusGeometry(0.19, 0.016, 12, 36), brassMat);
+  centerRing.position.z = 0.042;
+  dialGroup.add(centerRing);
+
+  // Brass finger stop mounted at ~4 o'clock
+  const stopCurve = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(0.48, -0.33, 0.025),
+    new THREE.Vector3(0.47, -0.31, 0.115),
+    new THREE.Vector3(0.32, -0.21, 0.105),
+  ]);
+  const stopMesh = new THREE.Mesh(
+    new THREE.TubeGeometry(stopCurve, 12, 0.019, 8, false),
+    brassMat
+  );
+  stopMesh.castShadow = true;
+  dialGroup.add(stopMesh);
+
+  return {
+    body,
+    plungers: [plungerLeft, plungerRight],
+    dialGroup,
+    fingerWheel,
+  };
+}
+
+export function RotaryPhone3D({
+  phase,
+  attemptsUsed,
+  maxGuesses,
+  dialSpinCount,
+  onStartCall,
+  onPickUp,
+}: RotaryPhone3DProps) {
+  const hostRef = useRef<HTMLDivElement | null>(null);
+  const [webglReady] = useState<boolean>(() => canCreateWebGLContext());
+
+  const phaseRef = useRef(phase);
+  const attemptsRef = useRef(attemptsUsed);
+  const maxGuessesRef = useRef(maxGuesses);
+  const dialSpinCountRef = useRef(dialSpinCount);
+  const onStartCallRef = useRef(onStartCall);
+  const onPickUpRef = useRef(onPickUp);
+
+  phaseRef.current = phase;
+  attemptsRef.current = attemptsUsed;
+  maxGuessesRef.current = maxGuesses;
+  dialSpinCountRef.current = dialSpinCount;
+  onStartCallRef.current = onStartCall;
+  onPickUpRef.current = onPickUp;
+
+  const dialTextureRef = useRef<{
+    canvas: HTMLCanvasElement;
+    tex: THREE.CanvasTexture;
+  } | null>(null);
+  const spinTriggeredRef = useRef<number>(dialSpinCount);
+  const spinAnimRef = useRef<{ active: boolean; elapsed: number }>({
+    active: false,
+    elapsed: 0,
+  });
+
+  useEffect(() => {
+    if (dialSpinCount > spinTriggeredRef.current) {
+      spinTriggeredRef.current = dialSpinCount;
+      spinAnimRef.current = { active: true, elapsed: 0 };
+    }
+  }, [dialSpinCount]);
+
+  useEffect(() => {
+    const dt = dialTextureRef.current;
+    if (!dt) return;
+    paintDialCanvas(dt.canvas, phase, attemptsUsed, maxGuesses);
+    dt.tex.needsUpdate = true;
+  }, [phase, attemptsUsed, maxGuesses]);
+
+  useEffect(() => {
+    if (!webglReady) return;
+    const host = hostRef.current;
+    if (!host) return;
+
+    const width = Math.max(240, host.clientWidth || 560);
+    const height = Math.max(220, host.clientHeight || 480);
+
+    const renderer = new THREE.WebGLRenderer({
+      antialias: true,
+      alpha: false,
+      powerPreference: "high-performance",
+    });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(width, height);
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.15;
+
+    const canvas = renderer.domElement;
+    canvas.className = "phone-canvas";
+    canvas.setAttribute("aria-hidden", "true");
+    host.appendChild(canvas);
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x0b0a0c);
+    scene.fog = new THREE.FogExp2(0x0b0a0c, 0.085);
+
+    const camera = new THREE.PerspectiveCamera(35, width / height, 0.1, 40);
+    camera.position.set(0.18, 2.75, 4.15);
+    camera.lookAt(0, 0.68, 0.06);
+
+    // Saw / Inscryption moody interrogation lighting
+    const hemi = new THREE.HemisphereLight(0x3a2e28, 0x09080a, 0.72);
+    scene.add(hemi);
+
+    const spot = new THREE.SpotLight(0xffcf88, 36, 18, 0.56, 0.72, 1.4);
+    spot.position.set(1.25, 5.2, 2.45);
+    spot.target.position.set(0, 0.55, 0.1);
+    spot.castShadow = true;
+    spot.shadow.mapSize.set(1024, 1024);
+    spot.shadow.bias = -0.0005;
+    scene.add(spot, spot.target);
+
+    const rim = new THREE.DirectionalLight(0x4b747a, 1.45);
+    rim.position.set(-3.4, 2.4, -2.8);
+    scene.add(rim);
+
+    const dialGlow = new THREE.PointLight(0xf0ad42, 0.45, 2.2);
+    dialGlow.position.set(0, 1.22, 0.78);
+    scene.add(dialGlow);
+
+    // Weathered tabletop
+    const wood = createWoodTextures();
+    const tableMat = new THREE.MeshStandardMaterial({
+      map: wood.map,
+      bumpMap: wood.bump,
+      bumpScale: 0.028,
+      roughness: 0.84,
+      metalness: 0.04,
+    });
+    const table = new THREE.Mesh(new THREE.PlaneGeometry(18, 14), tableMat);
+    table.rotation.x = -Math.PI / 2;
+    table.receiveShadow = true;
+    scene.add(table);
+
+    // Phone Materials
+    const bakeliteBump = createBakeliteBumpTexture();
+    const bakeliteMat = new THREE.MeshPhysicalMaterial({
+      color: 0x721614,
+      roughness: 0.24,
+      metalness: 0.05,
+      clearcoat: 0.78,
+      clearcoatRoughness: 0.16,
+      bumpMap: bakeliteBump,
+      bumpScale: 0.004,
+    });
+    const darkMat = new THREE.MeshStandardMaterial({
+      color: 0x161312,
+      roughness: 0.72,
+      metalness: 0.1,
+    });
+    const brassMat = new THREE.MeshStandardMaterial({
+      color: 0xc29848,
+      roughness: 0.34,
+      metalness: 0.82,
+    });
+
+    const phoneRoot = new THREE.Group();
+    scene.add(phoneRoot);
+
+    const { body, plungers, dialGroup, fingerWheel } = buildPhoneBodyGroup(
+      bakeliteMat,
+      darkMat,
+      brassMat
+    );
+    phoneRoot.add(body);
+
+    // Aged live-updated dial face texture
+    const dialCanvas = document.createElement("canvas");
+    dialCanvas.width = 512;
+    dialCanvas.height = 512;
+    paintDialCanvas(dialCanvas, phaseRef.current, attemptsRef.current, maxGuessesRef.current);
+    const dialTex = new THREE.CanvasTexture(dialCanvas);
+    dialTex.colorSpace = THREE.SRGBColorSpace;
+    dialTextureRef.current = { canvas: dialCanvas, tex: dialTex };
+
+    const dialFace = new THREE.Mesh(
+      new THREE.CircleGeometry(0.545, 48),
+      new THREE.MeshStandardMaterial({
+        map: dialTex,
+        roughness: 0.56,
+        metalness: 0.04,
+      })
+    );
+    dialFace.position.z = 0.022;
+    dialFace.receiveShadow = true;
+    dialGroup.add(dialFace);
+
+    // Handset
+    const handset = buildHandsetGroup(bakeliteMat, darkMat, brassMat);
+    const cradlePos = new THREE.Vector3(0, 1.38, -0.44);
+    const cradleRot = new THREE.Euler(0.18, 0, 0);
+    const liftedPos = new THREE.Vector3(-1.42, 1.62, 0.42);
+    const liftedRot = new THREE.Euler(0.32, 0.52, -0.54);
+    handset.position.copy(cradlePos);
+    handset.rotation.copy(cradleRot);
+    phoneRoot.add(handset);
+
+    // Helical coiled cord attached from base grommet to handset earpiece
+    const cordStart = new THREE.Vector3(-1.05, 0.24, 0.08);
+    const cordMat = new THREE.MeshPhysicalMaterial({
+      color: 0x5c110f,
+      roughness: 0.32,
+      clearcoat: 0.5,
+    });
+    const cordEnd = new THREE.Vector3(-1.02, 1.24, -0.42);
+    let cordMesh = new THREE.Mesh(buildCoiledCordGeometry(cordStart, cordEnd), cordMat);
+    cordMesh.castShadow = true;
+    phoneRoot.add(cordMesh);
+    const lastCordEnd = cordEnd.clone();
+
+    // Pointer hover & click raycasting
+    const raycaster = new THREE.Raycaster();
+    const pointerNdc = new THREE.Vector2(0, 0);
+    let hoverParallaxX = 0;
+    let hoverParallaxY = 0;
+
+    const updatePointer = (ev: PointerEvent) => {
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return;
+      const nx = ((ev.clientX - rect.left) / rect.width) * 2 - 1;
+      const ny = -(((ev.clientY - rect.top) / rect.height) * 2 - 1);
+      pointerNdc.set(nx, ny);
+      hoverParallaxX = nx * 0.11;
+      hoverParallaxY = ny * 0.07;
+
+      const curPhase = phaseRef.current;
+      if (curPhase === "idle" || curPhase === "ringing") {
+        raycaster.setFromCamera(pointerNdc, camera);
+        const hits = raycaster.intersectObjects([handset, body], true);
+        canvas.style.cursor = hits.length > 0 ? "pointer" : "default";
+      } else {
+        canvas.style.cursor = "default";
+      }
+    };
+
+    const handleCanvasClick = (ev: MouseEvent) => {
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return;
+      const nx = ((ev.clientX - rect.left) / rect.width) * 2 - 1;
+      const ny = -(((ev.clientY - rect.top) / rect.height) * 2 - 1);
+      raycaster.setFromCamera(new THREE.Vector2(nx, ny), camera);
+      const hits = raycaster.intersectObjects([handset, body], true);
+      if (hits.length === 0) return;
+
+      if (phaseRef.current === "idle") {
+        onStartCallRef.current?.();
+      } else if (phaseRef.current === "ringing") {
+        onPickUpRef.current?.();
+      }
+    };
+
+    canvas.addEventListener("pointermove", updatePointer);
+    canvas.addEventListener("click", handleCanvasClick);
+
+    const resizeObserver = new ResizeObserver(() => {
+      const w = Math.max(240, host.clientWidth);
+      const h = Math.max(220, host.clientHeight);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    });
+    resizeObserver.observe(host);
+
+    // Animation state
+    let liftBlend = phaseRef.current === "call" ? 1 : 0;
+    let prevTime = performance.now();
+    let rafId = 0;
+    const reduced = prefersReducedMotion();
+
+    const animate = (now: number) => {
+      rafId = window.requestAnimationFrame(animate);
+      const dt = Math.min(0.05, (now - prevTime) / 1000);
+      prevTime = now;
+      const tSec = now / 1000;
+
+      const curPhase = phaseRef.current;
+      const targetLift = curPhase === "call" ? 1 : 0;
+      liftBlend += (targetLift - liftBlend) * (reduced ? 1 : Math.min(1, dt * 8.5));
+
+      // Handset position & cradle chatter on ringing
+      const basePos = new THREE.Vector3().lerpVectors(cradlePos, liftedPos, liftBlend);
+      const baseEuler = new THREE.Euler(
+        THREE.MathUtils.lerp(cradleRot.x, liftedRot.x, liftBlend),
+        THREE.MathUtils.lerp(cradleRot.y, liftedRot.y, liftBlend),
+        THREE.MathUtils.lerp(cradleRot.z, liftedRot.z, liftBlend)
+      );
+
+      if (curPhase === "ringing" && !reduced) {
+        // Match double-burst solenoid cadence visually
+        const cycle = tSec % 3.6;
+        const burst =
+          (cycle >= 0.02 && cycle <= 0.48) || (cycle >= 0.72 && cycle <= 1.24);
+        if (burst) {
+          basePos.y += Math.abs(Math.sin(tSec * 64)) * 0.028;
+          baseEuler.z += Math.sin(tSec * 72) * 0.042;
+          phoneRoot.rotation.z = Math.sin(tSec * 52) * 0.012;
+          spot.intensity = 34 + Math.sin(tSec * 48) * 3.5;
+        } else {
+          phoneRoot.rotation.z *= 0.85;
+          spot.intensity = 35;
+        }
+      } else {
+        phoneRoot.rotation.z *= 0.85;
+        spot.intensity = curPhase === "call" ? 39 : 34;
+      }
+
+      handset.position.copy(basePos);
+      handset.rotation.copy(baseEuler);
+
+      // Rising twin switchhook plungers when handset lifts
+      const plungerY = THREE.MathUtils.lerp(1.01, 1.22, liftBlend);
+      plungers[0].position.y = plungerY;
+      plungers[1].position.y = plungerY;
+
+      // Mechanical finger wheel wind-and-return on wrong guesses
+      if (spinAnimRef.current.active) {
+        if (reduced) {
+          spinAnimRef.current.active = false;
+          fingerWheel.rotation.z = 0;
+        } else {
+          spinAnimRef.current.elapsed += dt;
+          const dur = 0.62;
+          const p = Math.min(1, spinAnimRef.current.elapsed / dur);
+          if (p < 0.35) {
+            const wind = p / 0.35;
+            fingerWheel.rotation.z = -1.65 * Math.sin((wind * Math.PI) / 2);
+          } else {
+            const ret = (p - 0.35) / 0.65;
+            fingerWheel.rotation.z = -1.65 * (1 - ret);
+          }
+          if (p >= 1) {
+            spinAnimRef.current.active = false;
+            fingerWheel.rotation.z = 0;
+          }
+        }
+      }
+
+      // Dynamic coiled cord follow when handset moves
+      const localEarOffset = new THREE.Vector3(-1.02, -0.14, 0.02).applyEuler(handset.rotation);
+      const currentCordEnd = handset.position.clone().add(localEarOffset);
+      if (currentCordEnd.distanceToSquared(lastCordEnd) > 0.0004) {
+        lastCordEnd.copy(currentCordEnd);
+        const nextGeo = buildCoiledCordGeometry(cordStart, currentCordEnd);
+        cordMesh.geometry.dispose();
+        cordMesh.geometry = nextGeo;
+      }
+
+      // Subtle camera focus & mouse parallax
+      const targetCamZ = curPhase === "call" ? 4.65 : 4.38;
+      const targetCamY = curPhase === "call" ? 2.94 : 2.80;
+      const desiredX = (curPhase === "call" ? -0.18 : 0.08) + (reduced ? 0 : hoverParallaxX);
+      const desiredY = targetCamY + (reduced ? 0 : hoverParallaxY);
+      camera.position.x += (desiredX - camera.position.x) * Math.min(1, dt * 4);
+      camera.position.y += (desiredY - camera.position.y) * Math.min(1, dt * 4);
+      camera.position.z += (targetCamZ - camera.position.z) * Math.min(1, dt * 4);
+      camera.lookAt(curPhase === "call" ? -0.22 : -0.05, 0.78, 0.12);
+
+      renderer.render(scene, camera);
+    };
+
+    rafId = window.requestAnimationFrame(animate);
+
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      resizeObserver.disconnect();
+      canvas.removeEventListener("pointermove", updatePointer);
+      canvas.removeEventListener("click", handleCanvasClick);
+      dialTextureRef.current = null;
+      scene.traverse((obj) => {
+        const mesh = obj as THREE.Mesh;
+        if (mesh.geometry) mesh.geometry.dispose();
+        if (mesh.material) {
+          if (Array.isArray(mesh.material)) {
+            mesh.material.forEach((m) => m.dispose());
+          } else {
+            mesh.material.dispose();
+          }
+        }
+      });
+      wood.map.dispose();
+      wood.bump.dispose();
+      bakeliteBump.dispose();
+      dialTex.dispose();
+      renderer.dispose();
+      if (canvas.parentElement === host) {
+        host.removeChild(canvas);
+      }
+    };
+  }, [webglReady]);
+
+  const isDone = phase === "won" || phase === "lost";
+  const guessNum = Math.min(attemptsUsed + 1, maxGuesses);
+  const dialLabel = isDone
+    ? `${attemptsUsed} of ${maxGuesses} guesses used`
+    : `Guess ${guessNum} of ${maxGuesses}`;
+
+  return (
+    <div className="phone-3d-frame">
+      <div
+        ref={hostRef}
+        className={`phone-3d-host${phase === "ringing" ? " is-ringing" : ""}`}
+      >
+        {!webglReady ? (
+          <div className="phone-fallback">
+            {phase === "idle" && onStartCall ? (
+              <button
+                type="button"
+                className="phone-fallback-btn"
+                onClick={onStartCall}
+                aria-label="Start call from telephone"
+              >
+                Start call
+              </button>
+            ) : phase === "ringing" && onPickUp ? (
+              <button
+                type="button"
+                className="phone-fallback-btn"
+                onClick={onPickUp}
+                aria-label="Pick up handset"
+              >
+                Pick up handset
+              </button>
+            ) : null}
+          </div>
+        ) : null}
+      </div>
+
+      <div className="sr-only" role="img" aria-label={dialLabel} />
+    </div>
+  );
+}

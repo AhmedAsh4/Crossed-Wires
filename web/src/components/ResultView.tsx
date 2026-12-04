@@ -53,6 +53,11 @@ export function ResultView({
       ? `Line cleared in ${state.attemptsUsed} ${state.attemptsUsed === 1 ? "guess" : "guesses"}`
       : "The line went dead";
 
+  const totalContentWords = Math.max(
+    1,
+    puzzle.words.filter((word) => !word.isArticle).length
+  );
+
   const handleShare = async () => {
     const shareText = formatShareResult(state, puzzle);
     try {
@@ -102,25 +107,51 @@ export function ResultView({
         <p className="reveal-sentence">{puzzle.originalSentence}</p>
       </div>
 
-      <div className="score-bars" aria-label="Guess scores">
-        {state.history.map((record) => {
-          const isWin = record.pct >= state.winThresholdPct;
-          return (
-            <div key={record.attempt} className="score-row">
-              <span className="score-round tabular">
-                R{String(record.round).padStart(2, "0")}
-              </span>
-              <span className="score-track" aria-hidden="true">
-                <span
-                  className={`score-fill${isWin ? " is-win" : ""}`}
-                  style={{ "--fill": String(record.pct / 100) } as React.CSSProperties}
-                />
-              </span>
-              <span className="score-pct tabular">{record.pct}%</span>
-            </div>
-          );
-        })}
-      </div>
+      <section className="call-log" aria-label="Guess scores">
+        <div className="call-log-head">
+          <span>Attempt</span>
+          <span>Word match ({state.winThresholdPct}% wins)</span>
+          <span className="call-log-head-score">Score</span>
+        </div>
+
+        <div className="call-log-rows">
+          {state.history.map((record) => {
+            const isWin = record.pct >= state.winThresholdPct;
+            const matchedCount = record.matchedIndices.length;
+
+            return (
+              <div key={record.attempt} className="call-log-row">
+                <div className="call-log-attempt">
+                  <span className="attempt-try tabular">Try {record.attempt}</span>
+                  <span className="attempt-round tabular">Round {record.round}</span>
+                </div>
+
+                <div className="call-log-middle">
+                  <p className="attempt-guess-text">
+                    {"\u201C"}
+                    {record.guessText}
+                    {"\u201D"}
+                  </p>
+                  <span className="score-track" aria-hidden="true">
+                    <span
+                      className={`score-fill${isWin ? " is-win" : ""}`}
+                      style={{ "--fill": String(record.pct / 100) } as React.CSSProperties}
+                    />
+                    <span className="score-threshold-mark" />
+                  </span>
+                </div>
+
+                <div className="call-log-score">
+                  <span className="score-pct">{record.pct}%</span>
+                  <span className="score-words">
+                    {matchedCount}/{totalContentWords} words
+                  </span>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
 
       {chainOpen ? (
         <ChainReplayPanel
