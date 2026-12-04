@@ -31,6 +31,15 @@ export interface VisibleWordSlot {
 
 const FULL_CHAIN_REPLAY: ReplayStep[] = ["clean", 1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
+/**
+ * Which puzzle a saved game belongs to. A veto moves the next puzzle onto the vetoed
+ * day with the same date-based id, so the id alone would resume (and reveal) the
+ * wrong game; the per-candidate seed tells the two apart.
+ */
+export function puzzleKey(puzzle: PuzzleDocument): string {
+  return `${puzzle.id}@${puzzle.reproducibility.seed}`;
+}
+
 export function createInitialState(
   puzzle: PuzzleDocument,
   options: GameConfigOptions = {}
@@ -43,7 +52,7 @@ export function createInitialState(
       : [];
 
   return {
-    puzzleId: puzzle.id,
+    puzzleId: puzzleKey(puzzle),
     puzzleDate: puzzle.date,
     puzzleNumber: puzzle.puzzleNumber,
     phase: "idle",

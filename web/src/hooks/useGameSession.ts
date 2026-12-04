@@ -6,6 +6,7 @@ import {
   gameReducer,
   loadDayProgress,
   loadStats,
+  puzzleKey,
   recordCompletedGame,
   saveDayProgress,
   type AnonymousStatsPayload,
@@ -52,7 +53,7 @@ function hydrateState(
 ): GameState {
   // The tuning preview always starts clean and never touches saved progress
   const saved = isPreview ? null : loadDayProgress(window.localStorage, puzzle.date);
-  if (saved && saved.puzzleId === puzzle.id) {
+  if (saved && saved.puzzleId === puzzleKey(puzzle)) {
     const safePhase = saved.phase === "ringing" ? "idle" : saved.phase;
     const hardMode =
       safePhase === "idle" && saved.attemptsUsed === 0

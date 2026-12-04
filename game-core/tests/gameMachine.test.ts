@@ -5,6 +5,7 @@ import {
   gameReducer,
   getCurrentReplayStep,
   getVisibleSlots,
+  puzzleKey,
   tokenizeWords,
   type PuzzleDocument,
 } from "../src/index.js";
@@ -209,5 +210,18 @@ describe("gameReducer state machine", () => {
     expect(slots[3]?.isArticle).toBe(true);
     expect(slots[3]?.revealed).toBe(true);
     expect(slots[1]?.revealed).toBe(false);
+  });
+});
+
+describe("puzzleKey", () => {
+  it("tells a vetoed puzzle from the one moved onto its date and id", () => {
+    const vetoed = makePuzzle();
+    const moved: PuzzleDocument = {
+      ...makePuzzle("The baker dropped fresh cinnamon rolls."),
+      reproducibility: { ...vetoed.reproducibility, seed: 987654321 },
+    };
+    expect(moved.id).toBe(vetoed.id);
+    expect(puzzleKey(moved)).not.toBe(puzzleKey(vetoed));
+    expect(createInitialState(vetoed).puzzleId).toBe(puzzleKey(vetoed));
   });
 });
