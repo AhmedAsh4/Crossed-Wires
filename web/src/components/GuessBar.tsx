@@ -1,26 +1,20 @@
-import { useEffect, useRef, useState } from "react";
-import { ArrowRight, Loader2, Mic, Square } from "lucide-react";
+import { useRef, useState } from "react";
+import { ArrowRight } from "lucide-react";
 import { normalizeToken, type VisibleWordSlot } from "@crossed-wires/game-core";
-import type { MicState } from "../hooks/useGameSession";
 
 interface GuessBarProps {
   slots: VisibleWordSlot[];
   category: string | null;
   value: string;
-  isVoiceDraft: boolean;
-  micSupported: boolean;
-  micState: MicState;
-  sttProgress: number | null;
   onChange: (value: string) => void;
   onSubmit: () => void;
-  onToggleMic: () => void;
 }
 
 type Blanks = Record<number, string>;
 
 /**
  * Spreads words over the blanks from `fromIndex` on, in sentence order. A word that matches a
- * revealed word is consumed by it, so a whole sentence (typed, pasted or spoken) lands in place.
+ * revealed word is consumed by it, so a whole sentence (typed or pasted) lands in place.
  * Words left over join the last blank filled. Returns the blanks and the last slot index filled.
  */
 function fillBlanks(
@@ -61,24 +55,12 @@ export function GuessBar({
   slots,
   category,
   value,
-  isVoiceDraft,
-  micSupported,
-  micState,
-  sttProgress,
   onChange,
   onSubmit,
-  onToggleMic,
 }: GuessBarProps) {
   const [blanks, setBlanks] = useState<Blanks>(() => fillBlanks({}, slots, 0, value).blanks);
   const inputRefs = useRef(new Map<number, HTMLInputElement>());
   const blankIndices = slots.filter((slot) => !slot.revealed).map((slot) => slot.index);
-
-  // A spoken guess arrives as one transcript: lay it over the blanks
-  useEffect(() => {
-    if (isVoiceDraft && value) setBlanks(fillBlanks({}, slots, 0, value).blanks);
-    // Only a new transcript should redistribute; slots are stable within an attempt
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isVoiceDraft, value]);
 
   const focusBlank = (slotIndex: number | undefined) => {
     if (slotIndex !== undefined) inputRefs.current.get(slotIndex)?.focus();
@@ -133,20 +115,6 @@ export function GuessBar({
 
   const hasGuess = Object.values(blanks).some((word) => word.trim());
 
-  const micLabel =
-    micState === "recording"
-      ? "Stop recording"
-      : micState === "transcribing"
-        ? "Transcribing speech"
-        : !micSupported
-          ? "Microphone unavailable"
-          : sttProgress !== null && sttProgress < 100
-            ? `Say your guess (voice ready ${sttProgress}%)`
-            : "Say your guess";
-
-  const isRecording = micState === "recording";
-  const isTranscribing = micState === "transcribing";
-
   return (
     <form className="guess-form" onSubmit={handleFormSubmit} aria-label="Your guess">
       <div className="slots-row" role="group" aria-label="Word slots">
@@ -191,23 +159,6 @@ export function GuessBar({
           </span>
         ) : null}
       </div>
-
-      <button
-        type="button"
-        className={`mic-btn${isRecording ? " is-recording" : ""}`}
-        onClick={onToggleMic}
-        disabled={!micSupported || isTranscribing}
-        aria-label={micLabel}
-        aria-pressed={isRecording}
-      >
-        {isTranscribing ? (
-          <Loader2 size={20} strokeWidth={2} className="spin-icon" aria-hidden="true" />
-        ) : isRecording ? (
-          <Square size={18} strokeWidth={2} fill="currentColor" aria-hidden="true" />
-        ) : (
-          <Mic size={20} strokeWidth={1.75} aria-hidden="true" />
-        )}
-      </button>
 
       <button type="submit" className="submit-btn" disabled={!hasGuess} aria-label="Dial it in">
         <ArrowRight size={20} strokeWidth={2} aria-hidden="true" />

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   buildAnonymousResult,
   createInitialState,
@@ -9,7 +9,6 @@ import {
   recordCompletedGame,
   saveDayProgress,
   type AnonymousStatsPayload,
-  type BrowserSttAdapter,
   type GameState,
   type PlayerStats,
   type PuzzleDocument,
@@ -18,11 +17,7 @@ import {
 import { loadPreferences, savePreferences } from "../data/preferences";
 import { loadPuzzleByDate, type LoadedPuzzleBundle } from "../data/puzzleLoader";
 import { SfxPlayer } from "../audio/sfxPlayer";
-import { createWhisperSttAdapter } from "../audio/sttService";
 import { useRoundAudio, type RoundAudioController } from "../audio/useRoundAudio";
-import { isSpeechCaptureSupported, startMicCapture, type ActiveRecording } from "../audio/micCapture";
-
-export type MicState = "idle" | "recording" | "transcribing" | "error";
 
 export interface GameSession {
   loading: boolean;
@@ -32,11 +27,6 @@ export interface GameSession {
   stats: PlayerStats;
   lastTelemetry: AnonymousStatsPayload | null;
   audio: RoundAudioController;
-  micSupported: boolean;
-  micState: MicState;
-  micError: string | null;
-  sttStatus: string;
-  sttProgress: number | null;
   startCall: () => void;
   pickUp: () => void;
   togglePlay: () => void;
@@ -47,7 +37,6 @@ export interface GameSession {
   submitGuess: () => void;
   // The earlier attempt the current draft repeats, set when its submit was refused
   repeatAttempt: number | null;
-  toggleMicRecording: () => Promise<void>;
   selectPuzzleDate: (dateStr: string | null) => Promise<void>;
   retryLoad: () => void;
 }
@@ -104,17 +93,13 @@ function updateUrlDate(dateStr: string | null, isArchive: boolean): void {
   window.history.replaceState({}, "", url.toString());
 }
 
-export function useGameSession(customSttAdapter?: BrowserSttAdapter): GameSession {
+export function useGameSession(): GameSession {
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [bundle, setBundle] = useState<LoadedPuzzleBundle | null>(null);
   const [state, setState] = useState<GameState | null>(null);
   const [stats, setStats] = useState<PlayerStats>(() => loadStats(window.localStorage));
   const [lastTelemetry, setLastTelemetry] = useState<AnonymousStatsPayload | null>(null);
-  const [micState, setMicState] = useState<MicState>("idle");
-  const [micError, setMicError] = useState<string | null>(null);
-  const [sttStatus, setSttStatus] = useState<string>("idle");
-  const [sttProgress, setSttProgress] = useState<number | null>(null);
   const [reloadNonce, setReloadNonce] = useState(0);
   const [repeatAttempt, setRepeatAttempt] = useState<number | null>(null);
 
@@ -123,59 +108,15 @@ export function useGameSession(customSttAdapter?: BrowserSttAdapter): GameSessio
     sfxRef.current = new SfxPlayer();
   }
 
-  const sttRef = useRef<BrowserSttAdapter | null>(null);
-  if (!sttRef.current) {
-    sttRef.current =
-      customSttAdapter ??
-      createWhisperSttAdapter((pct) => {
-        setSttProgress(pct);
-      });
-  }
   useEffect(() => {
-    if (customSttAdapter) {
-      sttRef.current = customSttAdapter;
-    }
-  }, [customSttAdapter]);
-
-  const preloadTimerRef = useRef<number | null>(null);
-  const activeRecordingRef = useRef<ActiveRecording | null>(null);
-
-  useEffect(() => {
-    if (!customSttAdapter && isSpeechCaptureSupported()) {
-      preloadTimerRef.current = window.setTimeout(() => {
-        const adapter = sttRef.current;
-        if (adapter && adapter.getStatus() === "idle") {
-          setSttStatus("loading");
-          void adapter
-            .preload()
-            .then(() => {
-              setSttStatus(adapter.getStatus());
-              setSttProgress(null);
-            })
-            .catch(() => {
-              setSttStatus(adapter.getStatus());
-              setSttProgress(null);
-            });
-        }
-      }, 900);
-    }
-
     return () => {
-      if (preloadTimerRef.current !== null) {
-        window.clearTimeout(preloadTimerRef.current);
-      }
-      activeRecordingRef.current?.cancel();
       sfxRef.current?.dispose();
     };
-  }, [customSttAdapter]);
+  }, []);
 
   const loadTargetDate = useCallback(async (requestedDate: string | null) => {
     setLoading(true);
     setLoadError(null);
-    activeRecordingRef.current?.cancel();
-    activeRecordingRef.current = null;
-    setMicState("idle");
-    setMicError(null);
     sfxRef.current?.stopRing();
 
     try {
@@ -252,24 +193,6 @@ export function useGameSession(customSttAdapter?: BrowserSttAdapter): GameSessio
       sfx.startRing();
     }
     dispatchAction({ type: "START_CALL" });
-    if (preloadTimerRef.current !== null) {
-      window.clearTimeout(preloadTimerRef.current);
-      preloadTimerRef.current = null;
-    }
-    const adapter = sttRef.current;
-    if (adapter && adapter.getStatus() === "idle") {
-      setSttStatus("loading");
-      void adapter
-        .preload()
-        .then(() => {
-          setSttStatus(adapter.getStatus());
-          setSttProgress(null);
-        })
-        .catch(() => {
-          setSttStatus(adapter.getStatus());
-          setSttProgress(null);
-        });
-    }
   }, [dispatchAction]);
 
   const pickUp = useCallback(() => {
@@ -380,59 +303,6 @@ export function useGameSession(customSttAdapter?: BrowserSttAdapter): GameSessio
     commitState(next, currentBundle.puzzle);
   }, [commitState]);
 
-  const toggleMicRecording = useCallback(async () => {
-    const adapter = sttRef.current;
-    const current = stateRef.current;
-    if (!adapter || !current || current.phase !== "call") return;
-
-    if (activeRecordingRef.current) {
-      const recording = activeRecordingRef.current;
-      activeRecordingRef.current = null;
-      setMicState("transcribing");
-      setMicError(null);
-      try {
-        const audioSamples = await recording.stop();
-        const transcript = await adapter.transcribe(audioSamples);
-        setSttStatus(adapter.getStatus());
-        if (transcript) {
-          dispatchAction({ type: "APPLY_SPEECH_TRANSCRIPT", transcript });
-        }
-        setMicState("idle");
-      } catch (err) {
-        setMicError(err instanceof Error ? err.message : "Speech recognition failed");
-        setMicState("error");
-      }
-      return;
-    }
-
-    if (customSttAdapter && !isSpeechCaptureSupported()) {
-      setMicState("transcribing");
-      setMicError(null);
-      try {
-        const transcript = await adapter.transcribe(new Float32Array([0]));
-        setSttStatus(adapter.getStatus());
-        if (transcript) {
-          dispatchAction({ type: "APPLY_SPEECH_TRANSCRIPT", transcript });
-        }
-        setMicState("idle");
-      } catch (err) {
-        setMicError(err instanceof Error ? err.message : "Speech recognition failed");
-        setMicState("error");
-      }
-      return;
-    }
-
-    setMicError(null);
-    try {
-      const recording = await startMicCapture();
-      activeRecordingRef.current = recording;
-      setMicState("recording");
-    } catch (err) {
-      setMicError(err instanceof Error ? err.message : "Microphone permission denied");
-      setMicState("error");
-    }
-  }, [customSttAdapter, dispatchAction]);
-
   const selectPuzzleDate = useCallback(
     async (dateStr: string | null) => {
       await loadTargetDate(dateStr);
@@ -444,11 +314,6 @@ export function useGameSession(customSttAdapter?: BrowserSttAdapter): GameSessio
     setReloadNonce((n) => n + 1);
   }, []);
 
-  const micSupported = useMemo(
-    () => Boolean(customSttAdapter) || isSpeechCaptureSupported(),
-    [customSttAdapter]
-  );
-
   return {
     loading,
     loadError,
@@ -457,11 +322,6 @@ export function useGameSession(customSttAdapter?: BrowserSttAdapter): GameSessio
     stats,
     lastTelemetry,
     audio,
-    micSupported,
-    micState,
-    micError,
-    sttStatus,
-    sttProgress,
     startCall,
     pickUp,
     togglePlay,
@@ -471,7 +331,6 @@ export function useGameSession(customSttAdapter?: BrowserSttAdapter): GameSessio
     setDraftGuess,
     submitGuess,
     repeatAttempt,
-    toggleMicRecording,
     selectPuzzleDate,
     retryLoad,
   };

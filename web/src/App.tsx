@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeft } from "lucide-react";
-import { getVisibleSlots, type BrowserSttAdapter } from "@crossed-wires/game-core";
+import { getVisibleSlots } from "@crossed-wires/game-core";
 import { AudioDeck } from "./components/AudioDeck";
 import { ArchiveDialog } from "./components/ArchiveDialog";
 import { CallLedger } from "./components/CallLedger";
@@ -11,10 +11,6 @@ import { ResultView } from "./components/ResultView";
 import { RotaryPhone3D } from "./components/RotaryPhone3D";
 import { StatsDialog } from "./components/StatsDialog";
 import { useGameSession } from "./hooks/useGameSession";
-
-export interface AppProps {
-  sttAdapter?: BrowserSttAdapter;
-}
 
 const JOLT_KEYFRAMES: Keyframe[] = [
   { transform: "translateX(0)" },
@@ -29,8 +25,8 @@ function prefersReducedMotion(): boolean {
   return Boolean(window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches);
 }
 
-export function App({ sttAdapter }: AppProps) {
-  const session = useGameSession(sttAdapter);
+export function App() {
+  const session = useGameSession();
   const [helpOpen, setHelpOpen] = useState(false);
   const [statsOpen, setStatsOpen] = useState(false);
   const [archiveOpen, setArchiveOpen] = useState(false);
@@ -68,16 +64,6 @@ export function App({ sttAdapter }: AppProps) {
     state?.categoryUnlocked,
     bundle,
   ]);
-
-  useEffect(() => {
-    if (session.micError) {
-      setAnnouncement(session.micError);
-    } else if (session.micState === "recording") {
-      setAnnouncement("Recording your guess.");
-    } else if (session.micState === "transcribing") {
-      setAnnouncement("Transcribing your guess.");
-    }
-  }, [session.micState, session.micError]);
 
   useEffect(() => {
     if (session.repeatAttempt !== null) {
@@ -230,15 +216,8 @@ export function App({ sttAdapter }: AppProps) {
                       slots={getVisibleSlots(state, bundle.puzzle)}
                       category={state.categoryUnlocked ? bundle.puzzle.category : null}
                       value={state.draftGuess}
-                      isVoiceDraft={state.draftSource === "voice"}
-                      micSupported={session.micSupported}
-                      micState={session.micState}
-                      sttProgress={session.sttProgress}
                       onChange={session.setDraftGuess}
                       onSubmit={session.submitGuess}
-                      onToggleMic={() => {
-                        void session.toggleMicRecording();
-                      }}
                     />
                   </>
                 ) : null}

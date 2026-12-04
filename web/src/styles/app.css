@@ -630,10 +630,10 @@ button:disabled {
 
 /* ───────── Guess line ───────── */
 
-/* The sentence on its own lines, full width; mic and send stand on a two-line band under it */
+/* The sentence on its own lines, full width; send stands on a two-line band under it */
 .guess-form {
   display: grid;
-  grid-template-columns: 44px minmax(0, 1fr) 48px;
+  grid-template-columns: minmax(0, 1fr) 48px;
   grid-template-rows: auto calc(var(--line) * 2);
   align-items: center;
   column-gap: var(--space-3);
@@ -644,7 +644,7 @@ button:disabled {
 }
 
 .guess-form .submit-btn {
-  grid-column: 3;
+  grid-column: 2;
 }
 
 /* A blank waiting for a word: the writing line, a touch heavier than the page's rules */
@@ -682,34 +682,6 @@ button:disabled {
   color: var(--color-ink-muted);
 }
 
-.mic-btn {
-  position: relative;
-  display: inline-grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border: 1px solid var(--color-ink);
-  border-radius: var(--radius-round);
-  background: transparent;
-  color: var(--color-ink);
-  transition: background-color var(--dur-micro) var(--ease);
-}
-
-.mic-btn:hover:not(:disabled) {
-  background: var(--color-paper-2);
-}
-
-.mic-btn:disabled {
-  opacity: 0.45;
-}
-
-.mic-btn.is-recording {
-  border-color: var(--color-stamp);
-  background: var(--color-stamp);
-  color: var(--color-stamp-ink);
-}
-
 .submit-btn {
   display: inline-grid;
   place-items: center;
@@ -735,16 +707,6 @@ button:disabled {
 
 .submit-btn:disabled {
   opacity: 0.35;
-}
-
-.spin-icon {
-  animation: spin-rotate 0.9s linear infinite;
-}
-
-@keyframes spin-rotate {
-  to {
-    transform: rotate(360deg);
-  }
 }
 
 /* ───────── Result ───────── */
@@ -1124,8 +1086,7 @@ button:disabled {
   .word-slot.is-revealed,
   .ledger-row,
   .ledger-row.is-repeat .ledger-text,
-  .waveform-track.is-playing .wave-bar,
-  .spin-icon {
+  .waveform-track.is-playing .wave-bar {
     animation: none;
   }
 

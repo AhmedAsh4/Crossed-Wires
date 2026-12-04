@@ -4,7 +4,6 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { cleanup, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import {
-  MockSttAdapter,
   createInitialState,
   formatShareResult,
   gameReducer,
@@ -12,7 +11,6 @@ import {
   type PuzzleIndex,
 } from "@crossed-wires/game-core";
 import App from "../App";
-import { trimSilence } from "../audio/micCapture";
 
 const PUBLIC_PUZZLES_DIR = path.resolve(__dirname, "../../public/puzzles");
 const INDEX_JSON = JSON.parse(
@@ -50,25 +48,6 @@ function installFixtureFetch() {
     return new Response("", { status: 404 });
   });
 }
-
-describe("trimSilence helper", () => {
-  it("strips leading and trailing silence while preserving speech margin", () => {
-    const sr = 16000;
-    const samples = new Float32Array(sr * 3);
-    // Insert speech burst between 1.0s and 1.5s
-    for (let i = sr; i < Math.floor(sr * 1.5); i += 1) {
-      samples[i] = 0.25;
-    }
-    const trimmed = trimSilence(samples, sr);
-    expect(trimmed.length).toBeLessThan(sr * 1.2);
-    expect(trimmed.length).toBeGreaterThan(sr * 0.5);
-  });
-
-  it("caps pure silence to 0.5 seconds", () => {
-    const samples = new Float32Array(16000 * 2);
-    expect(trimSilence(samples, 16000).length).toBe(8000);
-  });
-});
 
 // Matches a whole guess written on the ledger, whose words sit in separate spans
 function guessLine(text: string) {
@@ -198,20 +177,21 @@ describe("Crossed Wires UI", () => {
     expect(screen.getByText("My cat stole the neighbour's sandwich.")).toBeInTheDocument();
   });
 
-  it("populates editable transcript from browser STT before submitting", async () => {
+  it("takes guesses by typing only, with no voice input", async () => {
     const user = userEvent.setup();
-    const mockStt = new MockSttAdapter(["my cat stole the neighbor"]);
-    render(<App sttAdapter={mockStt} />);
+    render(<App />);
 
     await user.click(await screen.findByRole("button", { name: "Start today's call" }));
     await user.click(screen.getByRole("button", { name: "Pick up" }));
 
-    await user.click(screen.getByRole("button", { name: /Say your guess/ }));
-    // The transcript is laid over the blanks, one word each
+    expect(
+      screen.queryByRole("button", { name: /say your guess|microphone|recording/i })
+    ).not.toBeInTheDocument();
+    // A pasted sentence is laid over the blanks, one word each
+    await user.click(firstBlank());
+    await user.paste("my cat stole the neighbour's sandwich");
     expect(screen.getByRole("textbox", { name: "Word 1" })).toHaveValue("my");
-    expect(screen.getByRole("textbox", { name: "Word 5" })).toHaveValue("neighbor");
-
-    await user.type(screen.getByRole("textbox", { name: "Word 6" }), "sandwich");
+    expect(screen.getByRole("textbox", { name: "Word 6" })).toHaveValue("sandwich");
     await user.click(screen.getByRole("button", { name: "Dial it in" }));
 
     expect(await screen.findByRole("heading", { name: "Line cleared in 1 guess" })).toBeInTheDocument();
