@@ -5,7 +5,7 @@ on static files: the stats Worker, the factory and Gemini can all be down and pl
 still get a puzzle with no errors.
 
 ```
-nightly-factory.yml (02:17 UTC, k3d on a GitHub runner)
+nightly-factory.yml (08:17 UTC, after the Gemini quota resets; k3d on a GitHub runner)
   plan → calibrate → 6 stage images (GHCR) → verify + sync → commit to master
                                                                 │
 Cloudflare Pages builds master ──► static site + puzzles/ ◄─────┘

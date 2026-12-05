@@ -467,6 +467,7 @@ def cmd_select_publish(args: argparse.Namespace) -> int:
 
     evaluations: list[EvaluatedCandidate] = []
     solver_modes: dict[str, int] = {}
+    fallback_reasons: dict[str, int] = {}  # why Gemini was skipped: fixed messages, no secrets
     for cand in candidates:
         cdir = work_dir / cand["candidate_id"]
         solver_file = cdir / "solver.json"
@@ -475,6 +476,9 @@ def cmd_select_publish(args: argparse.Namespace) -> int:
         sdata = json.loads(solver_file.read_text(encoding="utf-8"))
         mode_name = str(sdata.get("reconstructor", "unknown"))
         solver_modes[mode_name] = solver_modes.get(mode_name, 0) + 1
+        reason = str(sdata.get("fallbackReason") or "")[:120]
+        if reason:
+            fallback_reasons[reason] = fallback_reasons.get(reason, 0) + 1
         curve = SolverCurve(
             candidate_id=cand["candidate_id"],
             scores_by_round={int(k): float(v) for k, v in sdata["scores_by_round"].items()},
@@ -503,7 +507,7 @@ def cmd_select_publish(args: argparse.Namespace) -> int:
     if not ranked:
         # One line per candidate, so the whole report fits in the tail a failed Job keeps
         print(json.dumps({"published": False, "evaluated": len(evaluations),
-                          "solverModes": solver_modes}))
+                          "solverModes": solver_modes, "fallbackReasons": fallback_reasons}))
         for ev in evaluations:
             print(json.dumps({
                 "candidate": ev.chain.candidate_id,
