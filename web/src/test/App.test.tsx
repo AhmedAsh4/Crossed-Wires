@@ -13,9 +13,14 @@ import {
 import App from "../App";
 
 const PUBLIC_PUZZLES_DIR = path.resolve(__dirname, "../../public/puzzles");
-const INDEX_JSON = JSON.parse(
+const LIVE_INDEX = JSON.parse(
   fs.readFileSync(path.join(PUBLIC_PUZZLES_DIR, "index.json"), "utf8")
 ) as PuzzleIndex;
+// The tests are written against the two launch days; the nightly keeps adding real ones
+const INDEX_JSON: PuzzleIndex = {
+  ...LIVE_INDEX,
+  puzzles: LIVE_INDEX.puzzles.filter((entry) => entry.date <= "2026-12-04"),
+};
 const PUZZLE_2026_12_04 = JSON.parse(
   fs.readFileSync(path.join(PUBLIC_PUZZLES_DIR, "2026-12-04/puzzle.json"), "utf8")
 ) as PuzzleDocument;

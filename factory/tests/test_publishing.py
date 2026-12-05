@@ -33,13 +33,30 @@ sys.path.insert(0, str(REPO_ROOT / "k8s"))
 import driver  # noqa: E402
 
 
+# The tests are written against the two launch days; the nightly keeps adding real ones
+FIXTURE_LAST_DATE = "2026-12-04"
+
+
 def _repo_copy(tmp_path: Path) -> tuple[Path, Path]:
-    """A throwaway copy of the repo's publish/ and web/public/puzzles/."""
+    """A throwaway copy of the repo's publish/ and web/public/puzzles/, cut to the launch days."""
     queue_dir = tmp_path / "repo" / "publish"
     puzzles_dir = tmp_path / "repo" / "puzzles"
     queue_dir.mkdir(parents=True)
-    shutil.copyfile(REPO_QUEUE, queue_dir / "queue.json")
-    shutil.copytree(REPO_PUZZLES, puzzles_dir)
+    puzzles_dir.mkdir(parents=True)
+
+    def early(entries: list[dict]) -> list[dict]:
+        return [e for e in entries if e["date"] <= FIXTURE_LAST_DATE]
+
+    queue = json.loads(REPO_QUEUE.read_text(encoding="utf-8"))
+    queue["activeQueue"] = early(queue["activeQueue"])
+    queue["archive"] = early(queue["archive"])
+    (queue_dir / "queue.json").write_text(json.dumps(queue, indent=2), encoding="utf-8")
+
+    index = json.loads((REPO_PUZZLES / "index.json").read_text(encoding="utf-8"))
+    index["puzzles"] = early(index["puzzles"])
+    (puzzles_dir / "index.json").write_text(json.dumps(index, indent=2), encoding="utf-8")
+    for entry in index["puzzles"]:
+        shutil.copytree(REPO_PUZZLES / entry["date"], puzzles_dir / entry["date"])
     return queue_dir, puzzles_dir
 
 
