@@ -16,5 +16,5 @@ WRITE_BUDGET_PER_DAY = "80000"
 binding = "DB"
 database_name = "crossed-wires-stats"
 # Paste the id printed by `npx wrangler d1 create crossed-wires-stats` (see docs/PUBLISHING.md)
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "d1f1e78a-4f11-4699-922b-0f5a56ed92c2"
 migrations_dir = "migrations"
