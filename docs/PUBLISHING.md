@@ -212,9 +212,9 @@ is no cost spike to watch for.
 
 ## Privacy page
 
-`web/public/privacy.html` is linked from How to play. Before launch, replace
-`CONTACT_EMAIL_PLACEHOLDER` (twice) with a real contact address. Keep the page in step
-with `shared/schemas/stats.schema.json` and the localStorage keys if either changes.
+`web/public/privacy.html` is linked from How to play and lists the contact address.
+Keep the page in step with `shared/schemas/stats.schema.json` and the localStorage keys
+if either changes.
 
 ## Blind tuning (2–4 weeks before launch)
 
