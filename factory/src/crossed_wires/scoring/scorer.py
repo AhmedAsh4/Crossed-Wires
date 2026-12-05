@@ -417,9 +417,9 @@ def words_match(orig_norm: str, guess_norm: str) -> MatchKind | None:
         codes1 = {c for c in (p1, s1) if c}
         codes2 = {c for c in (p2, s2) if c}
         overlap = codes1 & codes2
-        if any(len(code) >= 2 for code in overlap):
+        if any(_code_matches(code, orig_norm, guess_norm) for code in overlap):
             return "phonetic"
-        if overlap and p1 == p2 and s1 == s2:
+        if overlap and p1 == p2 and s1 == s2 and _spelled_close(orig_norm, guess_norm):
             return "phonetic"
 
         # Also check lemma metaphones (e.g. neighbours vs neighbor)
@@ -429,7 +429,7 @@ def words_match(orig_norm: str, guess_norm: str) -> MatchKind | None:
             lcodes1 = {c for c in (lp1, ls1) if c}
             lcodes2 = {c for c in (lp2, ls2) if c}
             l_overlap = lcodes1 & lcodes2
-            if any(len(code) >= 2 for code in l_overlap):
+            if any(_code_matches(code, orig_lemma, guess_lemma) for code in l_overlap):
                 return "phonetic"
 
     # Near spellings of longer words: the raw words or their lemmas are at least 75% alike
@@ -437,6 +437,19 @@ def words_match(orig_norm: str, guess_norm: str) -> MatchKind | None:
         return "fuzzy"
 
     return None
+
+
+def _code_matches(code: str, a: str, b: str) -> bool:
+    """A shared sound code of 3+ letters is enough. A 2-letter code (RT, AL) is shared by many
+    different words (right/red, will/yellow), so the spelling must also be close (knight/night)."""
+    if len(code) >= 3:
+        return True
+    return len(code) == 2 and _spelled_close(a, b)
+
+
+def _spelled_close(a: str, b: str) -> bool:
+    """Edits needed are at most half the longer word (2 * edits <= len)."""
+    return 2 * edit_distance(a, b) <= max(len(a), len(b))
 
 
 # Three-letter words are left out: one letter apart there is usually a different word (cat, car)

@@ -784,6 +784,25 @@
           5
         ]
       }
+    },
+    {
+      "name": "similar_sound_not_forgiven_right_red_will_yellow",
+      "original": "Two yellow ducks followed my red umbrella.",
+      "guess": "two will ducks followed my right umbrella",
+      "expected": {
+        "score": 0.714286,
+        "pct": 71,
+        "matchedCount": 5,
+        "totalCount": 7,
+        "orderScore": 1.0,
+        "matchedIndices": [
+          0,
+          2,
+          3,
+          4,
+          6
+        ]
+      }
     }
   ]
 }

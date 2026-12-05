@@ -420,8 +420,10 @@ export function wordsMatch(origNorm: string, guessNorm: string): MatchKind | nul
     const codes1 = [p1, s1].filter(Boolean);
     const codes2 = new Set([p2, s2].filter(Boolean));
     const overlap = codes1.filter((c) => codes2.has(c));
-    if (overlap.some((c) => c.length >= 2)) return "phonetic";
-    if (overlap.length > 0 && p1 === p2 && s1 === s2) return "phonetic";
+    if (overlap.some((c) => codeMatches(c, origNorm, guessNorm))) return "phonetic";
+    if (overlap.length > 0 && p1 === p2 && s1 === s2 && spelledClose(origNorm, guessNorm)) {
+      return "phonetic";
+    }
 
     if (origLemma !== origNorm || guessLemma !== guessNorm) {
       const [lp1, ls1] = doubleMetaphone(origLemma);
@@ -429,7 +431,7 @@ export function wordsMatch(origNorm: string, guessNorm: string): MatchKind | nul
       const lcodes1 = [lp1, ls1].filter(Boolean);
       const lcodes2 = new Set([lp2, ls2].filter(Boolean));
       const lOverlap = lcodes1.filter((c) => lcodes2.has(c));
-      if (lOverlap.some((c) => c.length >= 2)) return "phonetic";
+      if (lOverlap.some((c) => codeMatches(c, origLemma, guessLemma))) return "phonetic";
     }
   }
 
@@ -437,6 +439,20 @@ export function wordsMatch(origNorm: string, guessNorm: string): MatchKind | nul
   if (isFuzzy(origNorm, guessNorm) || isFuzzy(origLemma, guessLemma)) return "fuzzy";
 
   return null;
+}
+
+/**
+ * A shared sound code of 3+ letters is enough. A 2-letter code (RT, AL) is shared by many
+ * different words (right/red, will/yellow), so the spelling must also be close (knight/night).
+ */
+function codeMatches(code: string, a: string, b: string): boolean {
+  if (code.length >= 3) return true;
+  return code.length === 2 && spelledClose(a, b);
+}
+
+/** Edits needed are at most half the longer word (2 * edits <= length). */
+function spelledClose(a: string, b: string): boolean {
+  return 2 * editDistance(a, b) <= Math.max(a.length, b.length);
 }
 
 // Three-letter words are left out: one letter apart there is usually a different word (cat, car)
