@@ -81,7 +81,9 @@ def _resolve_candidate_index(explicit: int | None) -> int:
 
 
 def _make_engines(mode: str):
-    if mode == "real":
+    # hybrid is real minus Gemini: the workflow sends it no key, so the same engines fall back
+    # to the offline sentence bank and transcript-only solving, and real audio costs nothing
+    if mode in ("real", "hybrid"):
         # Gemini degrades to the offline sentence bank and to transcript-only solving;
         # real mode never falls back to the mock solver, which peeks at the answer.
         return (
@@ -91,16 +93,6 @@ def _make_engines(mode: str):
             FasterWhisperSTTEngine(),
             ProductionDualTranscriber(),
             FallbackReconstructor(GeminiReconstructor()),
-        )
-    if mode == "hybrid":
-        # Real ffmpeg audio + deterministic offline speech/LLM engines
-        return (
-            DeterministicOfflineSentenceGenerator(),
-            DeterministicWavTTS(),
-            FfmpegSoxDegrader(),
-            DeterministicMockSTT(),
-            DeterministicMockDualTranscriber(),
-            DeterministicMockReconstructor(),
         )
     # mode == "mock"
     return (

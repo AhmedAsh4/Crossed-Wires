@@ -65,6 +65,8 @@ def solver_plan(mode: str, candidates: int, gemini_budget: int) -> tuple[str, in
     The free tier allows about 20 calls a day, so with ~20 candidates the solver drops to
     one LLM trial each; when even that does not fit it scores raw transcripts only.
     """
+    if mode == "hybrid":
+        return "none", 1  # no Gemini: transcript-only scoring is deterministic, one trial
     if mode != "real":
         return "auto", MAX_SOLVER_TRIALS
     per_candidate = (gemini_budget - SENTENCE_GEN_CALLS) // max(1, candidates)

@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "Engine mode (scheduled runs are always real)"
+        description: "Engine mode: real; hybrid = real audio without Gemini (dry run only); mock"
         type: choice
         options: [real, hybrid, mock]
         default: real
@@ -69,6 +69,10 @@ jobs:
       - name: Validate inputs
         run: |
           case "$MODE" in real|hybrid|mock) ;; *) echo "::error::bad mode"; exit 1 ;; esac
+          # Only real mode may publish: hybrid repeats the offline sentence bank, mock peeks at answers
+          if [ "$MODE" != real ] && [ "$DRY_RUN" != true ]; then
+            echo "::error::$MODE runs must be dry runs"; exit 1
+          fi
           if ! [[ "$CANDIDATES" =~ ^[0-9]+$ ]] || (( CANDIDATES < 1 || CANDIDATES > 20 )); then
             echo "::error::candidates must be 1-20"; exit 1
           fi

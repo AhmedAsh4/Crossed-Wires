@@ -248,3 +248,8 @@ def test_waits_for_default_service_account_before_creating_pods(monkeypatch) -> 
     monkeypatch.setattr(driver.time, "sleep", lambda _s: None)
     driver._wait_default_service_account("ns")
     assert next(replies, None) is None  # polled until the account existed
+
+
+def test_hybrid_mode_scores_transcripts_only_without_gemini() -> None:
+    assert driver.solver_plan("hybrid", 18, 20) == ("none", 1)
+    assert driver.solver_plan("real", 18, 20) == ("auto", 1)
