@@ -1,5 +1,6 @@
 name: Nightly factory
 
+# Builds, validates and commits the next days of puzzles. Runbook: docs/PUBLISHING.md.
 on:
   schedule:
     - cron: "17 2 * * *"

@@ -2,6 +2,7 @@ name: Site check
 
 # The nightly alerts when the factory fails. This catches the other half: the live site
 # not serving today's puzzle (a failed Pages build, a bad deploy, a missing day).
+# Needs the SITE_URL repository variable; without it the check is a no-op.
 on:
   schedule:
     - cron: "47 5 * * *"

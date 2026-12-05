@@ -1,5 +1,6 @@
 name: Veto puzzle
 
+# Pulls one queued day and moves the later days up. Runbook: docs/PUBLISHING.md, Veto.
 on:
   workflow_dispatch:
     inputs:
