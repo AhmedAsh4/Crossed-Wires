@@ -1,5 +1,8 @@
 import { ModalDialog } from "./ModalDialog";
 
+// A plain link, not Ko-fi's widget: the widget loads a third-party script the CSP forbids
+const SUPPORT_URL = "https://ko-fi.com/ahmedashraaff";
+
 interface HowToPlayDialogProps {
   open: boolean;
   hardMode: boolean;
@@ -67,6 +70,9 @@ export function HowToPlayDialog({
 
       <p className="dialog-foot">
         <a href="/privacy.html">Privacy</a>
+        <a href={SUPPORT_URL} target="_blank" rel="noopener noreferrer">
+          Support on Ko-fi
+        </a>
       </p>
     </ModalDialog>
   );

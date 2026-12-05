@@ -899,6 +899,9 @@ button:disabled {
 
 /* The one way out to the privacy page: quiet, at the foot of How to play */
 .dialog-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
   margin: var(--space-6) 0 0;
   font-size: var(--text-sm);
 }
