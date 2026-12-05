@@ -303,7 +303,7 @@ def _job_condition(namespace: str, name: str) -> str | None:
 
 def _print_failed_logs(namespace: str, job_name: str) -> None:
     logs = _kubectl(
-        ["logs", f"job/{job_name}", "--namespace", namespace, "--tail=40", "--all-containers"],
+        ["logs", f"job/{job_name}", "--namespace", namespace, "--tail=120", "--all-containers"],
         check=False,
     )
     print(f"--- last log lines of {job_name} ---\n{logs}", flush=True)

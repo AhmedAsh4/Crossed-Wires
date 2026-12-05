@@ -497,16 +497,19 @@ def cmd_select_publish(args: argparse.Namespace) -> int:
 
     ranked = rank_passing(evaluations, target_curve)[: max(1, args.count)]
     if not ranked:
-        summary = {
-            "published": False,
-            "evaluated": len(evaluations),
-            "solverModes": solver_modes,
-            "reasons": [
-                {"candidate": ev.chain.candidate_id, "reasons": ev.acceptance.reasons}
-                for ev in evaluations
-            ],
-        }
-        print(json.dumps(summary, indent=2))
+        # One line per candidate, so the whole report fits in the tail a failed Job keeps
+        print(json.dumps({"published": False, "evaluated": len(evaluations),
+                          "solverModes": solver_modes}))
+        for ev in evaluations:
+            print(json.dumps({
+                "candidate": ev.chain.candidate_id,
+                "words": len(ev.chain.original_sentence.split()),
+                "curve": {r: round(ev.curve.scores_by_round.get(r, 0.0), 2)
+                          for r in PLAYABLE_ROUNDS_ORDER},
+                "failed": [k for k, ok in ev.acceptance.checks.items() if not ok],
+                "unchanged": [int(s.split()[1]) for s in ev.acceptance.reasons
+                              if s.endswith("unchanged from input")],
+            }))
         return 1
 
     entries = [
