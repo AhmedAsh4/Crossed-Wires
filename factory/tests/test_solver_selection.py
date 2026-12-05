@@ -33,7 +33,7 @@ def _make_chain(
     sentence: str = "My cat stole the neighbour's sandwich.",
     playable_bytes: int = 24000,
     safety_passed: bool = True,
-    repeat_round: bool = False,
+    repeat_round: int | None = None,
 ) -> CandidateChain:
     deg = DegradationSettings(-20.0, 300, 3400, 8000, 12.0, 1.0, 0.0)
     transcripts = [
@@ -48,8 +48,8 @@ def _make_chain(
         "My hat rolled the label sandwich.",
         "By hat rolled the label sand which.",
     ]
-    if repeat_round:
-        transcripts[3] = transcripts[2]
+    if repeat_round is not None:
+        transcripts[repeat_round - 1] = transcripts[repeat_round - 2]
     rounds = [
         RoundResult(
             round_num=i + 1,
@@ -144,10 +144,12 @@ def test_acceptance_rules_enforce_every_constraint() -> None:
     rep_sudden = evaluate_acceptance(chain, sudden, rules, common, block)
     assert not rep_sudden.passed and not rep_sudden.checks["gradual"]
 
-    # 4. Always changing
-    unchanged_chain = _make_chain(repeat_round=True)
+    # 4. Always changing: a still round the player hears (6) fails; one before playable audio passes
+    unchanged_chain = _make_chain(repeat_round=6)
     rep_unchanged = evaluate_acceptance(unchanged_chain, good_curve, rules, common, block)
     assert not rep_unchanged.passed and not rep_unchanged.checks["always_changing"]
+    unheard_chain = _make_chain(repeat_round=3)
+    assert evaluate_acceptance(unheard_chain, good_curve, rules, common, block).passed
 
     # 5. Audio budget exceeded (> 300 KB)
     bloated_chain = _make_chain(playable_bytes=350000)

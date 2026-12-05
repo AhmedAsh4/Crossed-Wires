@@ -31,6 +31,7 @@ def evaluate_acceptance(
     max_words = int(rules.get("max_words", 10))
     max_bytes = int(rules.get("max_playable_audio_bytes", 307200))
     require_change = bool(rules.get("require_round_change", True))
+    change_rounds = {int(r) for r in rules.get("round_change_rounds", range(1, 11))}
 
     reasons: list[str] = []
 
@@ -59,12 +60,14 @@ def evaluate_acceptance(
                 f"jump from round {prev_r} to {next_r} is {delta:.2f} > {max_round_jump:.2f}"
             )
 
-    # 4. Always changing: Every round 1..10 changes at least one word vs its input text
+    # 4. Always changing: each listed round changes at least one word vs its input text.
+    # Rounds 5..9 are the ones a player hears change: round N's transcript is what round N+1's
+    # audio says, and playable audio runs 5..10, so a still round 1..4 is never heard.
     always_changing = True
     if require_change:
         prev_text = chain.original_sentence
         for item in sorted(chain.rounds, key=lambda r: r.round_num):
-            if _tokens_equal(prev_text, item.transcript):
+            if item.round_num in change_rounds and _tokens_equal(prev_text, item.transcript):
                 always_changing = False
                 reasons.append(f"round {item.round_num} transcript unchanged from input")
             prev_text = item.transcript
