@@ -349,12 +349,25 @@ def _export(namespace: str, export_dir: str, subpath: str) -> None:
     _kubectl(["cp", f"{namespace}/{IO_POD}:{src}", str(dest)])
 
 
+def _wait_default_service_account(namespace: str, timeout_seconds: float = 60.0) -> None:
+    """A new Namespace gets its `default` ServiceAccount a moment later; Pods wait for it."""
+    deadline = time.monotonic() + timeout_seconds
+    while time.monotonic() < deadline:
+        args = ["get", "serviceaccount", "default", "--namespace", namespace, "-o", "name"]
+        if _kubectl(args, check=False).strip():
+            return
+        time.sleep(1.0)
+    raise RuntimeError(f"serviceaccount/default not created in {namespace}")
+
+
 def _execute(args: argparse.Namespace, docs: list[dict[str, Any]], namespace: str) -> str:
     """Apply everything in order; returns the stage reached (for failure reports)."""
     for doc in docs:
         if doc["kind"] == "Job":
             break
         _kubectl_apply(doc)
+        if doc["kind"] == "Namespace":
+            _wait_default_service_account(namespace)
     if args.mode == "real":
         _create_secret_from_env(namespace)
     _kubectl(

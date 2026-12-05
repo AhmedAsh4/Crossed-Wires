@@ -231,6 +231,8 @@ def test_setup_failure_prints_pod_and_event_diagnostics(monkeypatch, capsys) -> 
         calls.append(args)
         if args[0] == "wait":
             raise RuntimeError("kubectl wait failed: timed out")
+        if args[:2] == ["get", "serviceaccount"]:
+            return "serviceaccount/default"
         return "io   0/1   ImagePullBackOff" if args[:2] == ["get", "pods,pvc"] else ""
 
     monkeypatch.setattr(driver, "_kubectl", fake_kubectl)
@@ -238,3 +240,11 @@ def test_setup_failure_prints_pod_and_event_diagnostics(monkeypatch, capsys) -> 
     assert code == 1
     assert ["get", "events", "--namespace", "crossed-wires-t", "--sort-by=.lastTimestamp"] in calls
     assert "ImagePullBackOff" in capsys.readouterr().out
+
+
+def test_waits_for_default_service_account_before_creating_pods(monkeypatch) -> None:
+    replies = iter(["", "", "serviceaccount/default"])
+    monkeypatch.setattr(driver, "_kubectl", lambda args, stdin=None, check=True: next(replies))
+    monkeypatch.setattr(driver.time, "sleep", lambda _s: None)
+    driver._wait_default_service_account("ns")
+    assert next(replies, None) is None  # polled until the account existed
