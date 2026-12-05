@@ -304,11 +304,23 @@ def _job_condition(namespace: str, name: str) -> str | None:
 
 
 def _print_failed_logs(namespace: str, job_name: str) -> None:
+    """Every pod of the Job, not just one: an Indexed Job's failure is often in another index."""
+    selector = f"job-name={job_name}"
+    columns = (
+        "custom-columns=POD:.metadata.name,PHASE:.status.phase,"
+        "REASON:.status.containerStatuses[0].state.terminated.reason,"
+        "EXIT:.status.containerStatuses[0].state.terminated.exitCode"
+    )
+    pods = _kubectl(
+        ["get", "pods", "--namespace", namespace, "-l", selector, "-o", columns], check=False
+    )
     logs = _kubectl(
-        ["logs", f"job/{job_name}", "--namespace", namespace, "--tail=120", "--all-containers"],
+        ["logs", "--namespace", namespace, "-l", selector, "--prefix", "--all-containers",
+         "--tail=120", "--max-log-requests=32"],
         check=False,
     )
-    print(f"--- last log lines of {job_name} ---\n{logs}", flush=True)
+    print(f"--- pods of {job_name} ---\n{pods}", flush=True)
+    print(f"--- last log lines of {job_name} ---\n{logs[-12000:]}", flush=True)
 
 
 def _print_setup_diagnostics(namespace: str) -> None:
