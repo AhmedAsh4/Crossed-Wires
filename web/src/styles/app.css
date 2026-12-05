@@ -737,12 +737,13 @@ button:disabled {
   gap: var(--space-3);
 }
 
-.result-actions > button {
+.result-actions > * {
   flex: 1 1 auto;
   min-height: 48px;
   padding: 0 var(--space-3);
   font-size: var(--text-base);
   white-space: nowrap;
+  text-decoration: none;
 }
 
 /* ───────── Dialogs: manila folders ───────── */

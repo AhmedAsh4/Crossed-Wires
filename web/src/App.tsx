@@ -258,6 +258,7 @@ export function App() {
         <ArchiveDialog
           open={archiveOpen}
           dailyEntry={bundle.dailyEntry}
+          dailyIsToday={!bundle.isFallback}
           archiveEntries={bundle.archiveEntries}
           activeDate={bundle.activeEntry.date}
           onSelectDate={(dateStr) => {

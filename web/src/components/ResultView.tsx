@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
-import { Check, ClipboardCopy, Pause, Play, Share2 } from "lucide-react";
+import { Check, ClipboardCopy, Coffee, Pause, Play, Share2 } from "lucide-react";
 import {
   formatShareResult,
   type GameState,
   type PuzzleDocument,
 } from "@crossed-wires/game-core";
+import { SUPPORT_URL } from "../links";
 import { CallLedger } from "./CallLedger";
 
 const SECOND_MS = 1000;
@@ -149,7 +150,12 @@ export function ResultView({
             <ClipboardCopy size={16} strokeWidth={1.75} aria-hidden="true" />
             <span>{lineCopied ? "Tuning line copied" : "Copy tuning line"}</span>
           </button>
-        ) : null}
+        ) : (
+          <a className="quiet-btn" href={SUPPORT_URL} target="_blank" rel="noopener noreferrer">
+            <Coffee size={16} strokeWidth={1.75} aria-hidden="true" />
+            <span>Support on Ko-fi</span>
+          </a>
+        )}
       </div>
     </>
   );

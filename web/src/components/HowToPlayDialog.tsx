@@ -1,7 +1,5 @@
+import { SUPPORT_URL } from "../links";
 import { ModalDialog } from "./ModalDialog";
-
-// A plain link, not Ko-fi's widget: the widget loads a third-party script the CSP forbids
-const SUPPORT_URL = "https://ko-fi.com/ahmedashraaff";
 
 interface HowToPlayDialogProps {
   open: boolean;

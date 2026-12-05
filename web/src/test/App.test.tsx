@@ -161,6 +161,10 @@ describe("Crossed Wires UI", () => {
     expect(writeTextSpy).toHaveBeenCalledWith(expectedShare);
     expect(expectedShare).not.toMatch(/sandwich|neighbour|cat|Animals/i);
     expect(screen.getByRole("button", { name: "Copied" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Support on Ko-fi" })).toHaveAttribute(
+      "href",
+      "https://ko-fi.com/ahmedashraaff"
+    );
     // Long typed flow; a cold first run spends most of 5s on imports
   }, 15_000);
 
@@ -280,6 +284,7 @@ describe("Crossed Wires UI", () => {
     render(<App />);
 
     await user.click(await screen.findByRole("button", { name: "Past calls" }));
+    expect(screen.getByRole("button", { name: /#2.*2026-12-04/ })).toHaveTextContent("(Today)");
     const archiveRow = screen.getByRole("button", { name: /#1.*2026-12-03/ });
     await user.click(archiveRow);
 
@@ -318,6 +323,9 @@ describe("Crossed Wires UI", () => {
     // No new UI: no way back to a "today" that does not exist
     expect(screen.queryByRole("button", { name: "Back to today" })).not.toBeInTheDocument();
     expect(window.location.search).toBe("");
+    // Yesterday's call is not labelled as today's in Past calls
+    await userEvent.setup().click(screen.getByRole("button", { name: "Past calls" }));
+    expect(screen.getByRole("button", { name: /#2.*2026-12-04/ })).not.toHaveTextContent("Today");
   });
 
   it("previews an upcoming call for blind tuning without saving or counting it", async () => {

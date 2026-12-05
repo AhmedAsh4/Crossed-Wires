@@ -8,6 +8,8 @@
   --stamp: oklch(42% 0.150 27);
   --rule: oklch(48% 0.050 245 / 0.30);
   --line: 28px;
+  /* Rules sit just under the type's baseline instead of at the bottom of each line box */
+  --rule-lift: 6px;
 }
 
 * {
@@ -31,6 +33,7 @@ main {
   background:
     repeating-linear-gradient(to bottom, transparent 0, transparent calc(var(--line) - 1px), var(--rule) calc(var(--line) - 1px), var(--rule) var(--line)),
     var(--paper);
+  background-position: 0 calc(var(--rule-lift) * -1);
   box-shadow: 0 24px 60px oklch(10% 0.02 50 / 0.55);
 }
 
@@ -39,12 +42,14 @@ h2 {
   margin: 0 0 var(--line);
   font-family: "IM Fell English", "Iowan Old Style", Georgia, serif;
   font-weight: 400;
-  line-height: 1.15;
+  /* Every block is a whole number of lines tall, so nothing below drifts off the rules */
+  line-height: var(--line);
   text-wrap: balance;
 }
 
 h1 {
   font-size: 40px;
+  line-height: calc(var(--line) * 2);
 }
 
 h2 {
