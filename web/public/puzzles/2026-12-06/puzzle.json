@@ -1,0 +1,256 @@
+{
+  "id": "cw-2026-12-06",
+  "puzzleNumber": 4,
+  "date": "2026-12-06",
+  "category": "Commute",
+  "originalSentence": "Four yellow buses stopped near the foggy bridge.",
+  "words": [
+    {
+      "index": 0,
+      "text": "Four",
+      "normalized": "four",
+      "isArticle": false
+    },
+    {
+      "index": 1,
+      "text": "yellow",
+      "normalized": "yellow",
+      "isArticle": false
+    },
+    {
+      "index": 2,
+      "text": "buses",
+      "normalized": "buses",
+      "isArticle": false
+    },
+    {
+      "index": 3,
+      "text": "stopped",
+      "normalized": "stopped",
+      "isArticle": false
+    },
+    {
+      "index": 4,
+      "text": "near",
+      "normalized": "near",
+      "isArticle": false
+    },
+    {
+      "index": 5,
+      "text": "the",
+      "normalized": "the",
+      "isArticle": true
+    },
+    {
+      "index": 6,
+      "text": "foggy",
+      "normalized": "foggy",
+      "isArticle": false
+    },
+    {
+      "index": 7,
+      "text": "bridge.",
+      "normalized": "bridge",
+      "isArticle": false
+    }
+  ],
+  "playableRounds": [
+    10,
+    9,
+    8,
+    7,
+    6,
+    5
+  ],
+  "cleanAudioFile": "clean.opus",
+  "playableAudioTotalBytes": 32946,
+  "rounds": [
+    {
+      "round": 1,
+      "audioFile": "round-01.opus",
+      "audioBytes": 7125,
+      "transcript": "Ford yellow buses stopped near the foggy bridge.",
+      "ttsVoice": "en_US-bryce-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -34.63,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 0.9373,
+        "pitchSemitones": -0.141
+      }
+    },
+    {
+      "round": 2,
+      "audioFile": "round-02.opus",
+      "audioBytes": 6459,
+      "transcript": "Ford yellow buses stopped near the foggy bridge.",
+      "ttsVoice": "en_US-amy-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -34.16,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 1.0224,
+        "pitchSemitones": 0.209
+      }
+    },
+    {
+      "round": 3,
+      "audioFile": "round-03.opus",
+      "audioBytes": 4902,
+      "transcript": "4 yellow buses stopped near the foggy bridge.",
+      "ttsVoice": "en_GB-cori-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -34.63,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 1.0276,
+        "pitchSemitones": -0.773
+      }
+    },
+    {
+      "round": 4,
+      "audioFile": "round-04.opus",
+      "audioBytes": 6156,
+      "transcript": "4 yellow buses stop near the foggy bridge.",
+      "ttsVoice": "en_GB-alan-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -34.45,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 0.9381,
+        "pitchSemitones": -0.409
+      }
+    },
+    {
+      "round": 5,
+      "audioFile": "round-05.opus",
+      "audioBytes": 4350,
+      "transcript": "4 yellow buses stop near the Favie Bridge.",
+      "ttsVoice": "en_US-lessac-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -26.22,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 13.0,
+        "speedFactor": 1.0644,
+        "pitchSemitones": -0.157
+      }
+    },
+    {
+      "round": 6,
+      "audioFile": "round-06.opus",
+      "audioBytes": 5502,
+      "transcript": "For yellow buses top near the Favie Bridge.",
+      "ttsVoice": "en_US-hfc_female-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -23.66,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 12.0,
+        "speedFactor": 0.9363,
+        "pitchSemitones": 0.165
+      }
+    },
+    {
+      "round": 7,
+      "audioFile": "round-07.opus",
+      "audioBytes": 5736,
+      "transcript": "The yellow buses top near the safety bridge.",
+      "ttsVoice": "en_US-kristin-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -21.32,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 10.5,
+        "speedFactor": 0.9476,
+        "pitchSemitones": 1.358
+      }
+    },
+    {
+      "round": 8,
+      "audioFile": "round-08.opus",
+      "audioBytes": 5325,
+      "transcript": "The yellow button is talking near the safety bridge.",
+      "ttsVoice": "en_US-kathleen-low",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -18.7,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 9.5,
+        "speedFactor": 0.9373,
+        "pitchSemitones": -1.363
+      }
+    },
+    {
+      "round": 9,
+      "audioFile": "round-09.opus",
+      "audioBytes": 6367,
+      "transcript": "The yellow box means they're talking near the safety branch.",
+      "ttsVoice": "en_GB-alba-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -17.06,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 9.0,
+        "speedFactor": 0.9394,
+        "pitchSemitones": -1.119
+      }
+    },
+    {
+      "round": 10,
+      "audioFile": "round-10.opus",
+      "audioBytes": 5666,
+      "transcript": "The yellow box means they're talking to you the safety branch.",
+      "ttsVoice": "en_US-hfc_male-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -15.12,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 8.5,
+        "speedFactor": 1.0433,
+        "pitchSemitones": -1.193
+      }
+    }
+  ],
+  "reproducibility": {
+    "seed": 14542696926323641285,
+    "configHash": "19ebe4c429429f9d",
+    "configVersion": "1.0.0",
+    "ttsEngineVersion": "piper-or-wav",
+    "sttEngineVersion": "faster-whisper-or-mock",
+    "degradeEngineVersion": "ffmpeg-sox",
+    "solverCurve": {
+      "10": 0.2857,
+      "9": 0.2858,
+      "8": 0.5,
+      "7": 0.4285,
+      "6": 0.8571,
+      "5": 0.9285
+    },
+    "generatedAtUtc": "2026-12-05T15:00:57Z"
+  }
+}

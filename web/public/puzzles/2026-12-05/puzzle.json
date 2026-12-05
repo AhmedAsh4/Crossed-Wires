@@ -1,0 +1,250 @@
+{
+  "id": "cw-2026-12-05",
+  "puzzleNumber": 3,
+  "date": "2026-12-05",
+  "category": "Animals",
+  "originalSentence": "Two yellow ducks followed my red umbrella.",
+  "words": [
+    {
+      "index": 0,
+      "text": "Two",
+      "normalized": "two",
+      "isArticle": false
+    },
+    {
+      "index": 1,
+      "text": "yellow",
+      "normalized": "yellow",
+      "isArticle": false
+    },
+    {
+      "index": 2,
+      "text": "ducks",
+      "normalized": "ducks",
+      "isArticle": false
+    },
+    {
+      "index": 3,
+      "text": "followed",
+      "normalized": "followed",
+      "isArticle": false
+    },
+    {
+      "index": 4,
+      "text": "my",
+      "normalized": "my",
+      "isArticle": false
+    },
+    {
+      "index": 5,
+      "text": "red",
+      "normalized": "red",
+      "isArticle": false
+    },
+    {
+      "index": 6,
+      "text": "umbrella.",
+      "normalized": "umbrella",
+      "isArticle": false
+    }
+  ],
+  "playableRounds": [
+    10,
+    9,
+    8,
+    7,
+    6,
+    5
+  ],
+  "cleanAudioFile": "clean.opus",
+  "playableAudioTotalBytes": 28995,
+  "rounds": [
+    {
+      "round": 1,
+      "audioFile": "round-01.opus",
+      "audioBytes": 4161,
+      "transcript": "Two yellow ducks followed my red umbrella.",
+      "ttsVoice": "en_US-kathleen-low",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -33.54,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 1.0013,
+        "pitchSemitones": 1.128
+      }
+    },
+    {
+      "round": 2,
+      "audioFile": "round-02.opus",
+      "audioBytes": 4826,
+      "transcript": "Two yellow ducks followed my red umbrella.",
+      "ttsVoice": "en_US-hfc_male-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -34.21,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 0.9639,
+        "pitchSemitones": 0.113
+      }
+    },
+    {
+      "round": 3,
+      "audioFile": "round-03.opus",
+      "audioBytes": 3928,
+      "transcript": "Two yellow ducks followed my red umbrella.",
+      "ttsVoice": "en_GB-cori-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -33.62,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 1.0454,
+        "pitchSemitones": -1.337
+      }
+    },
+    {
+      "round": 4,
+      "audioFile": "round-04.opus",
+      "audioBytes": 5814,
+      "transcript": "Two yellow ducks followed my red umbrella.",
+      "ttsVoice": "en_GB-alan-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -34.18,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 0.9875,
+        "pitchSemitones": 0.805
+      }
+    },
+    {
+      "round": 5,
+      "audioFile": "round-05.opus",
+      "audioBytes": 4818,
+      "transcript": "To yellow ducks follow my red umbrella.",
+      "ttsVoice": "en_US-danny-low",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -25.51,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 13.0,
+        "speedFactor": 0.9804,
+        "pitchSemitones": -0.96
+      }
+    },
+    {
+      "round": 6,
+      "audioFile": "round-06.opus",
+      "audioBytes": 3773,
+      "transcript": "to Yellow Duck's Follow My Red and Brillo.",
+      "ttsVoice": "en_US-lessac-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -23.5,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 12.0,
+        "speedFactor": 0.9685,
+        "pitchSemitones": 0.252
+      }
+    },
+    {
+      "round": 7,
+      "audioFile": "round-07.opus",
+      "audioBytes": 4914,
+      "transcript": "Two yellow ducks follow my red and brillo.",
+      "ttsVoice": "en_US-hfc_female-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -20.46,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 10.5,
+        "speedFactor": 1.0285,
+        "pitchSemitones": 0.721
+      }
+    },
+    {
+      "round": 8,
+      "audioFile": "round-08.opus",
+      "audioBytes": 4660,
+      "transcript": "Tune a look up, follow my right and below.",
+      "ttsVoice": "en_GB-alba-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -18.87,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 9.5,
+        "speedFactor": 1.038,
+        "pitchSemitones": -1.426
+      }
+    },
+    {
+      "round": 9,
+      "audioFile": "round-09.opus",
+      "audioBytes": 4914,
+      "transcript": "sure and look off follow my right people.",
+      "ttsVoice": "en_US-kristin-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -16.34,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 9.0,
+        "speedFactor": 1.0191,
+        "pitchSemitones": -1.152
+      }
+    },
+    {
+      "round": 10,
+      "audioFile": "round-10.opus",
+      "audioBytes": 5916,
+      "transcript": "Sure and look after all of my right people.",
+      "ttsVoice": "en_US-amy-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -15.59,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 8.5,
+        "speedFactor": 0.9658,
+        "pitchSemitones": 1.116
+      }
+    }
+  ],
+  "reproducibility": {
+    "seed": 1206077517010014147,
+    "configHash": "19ebe4c429429f9d",
+    "configVersion": "1.0.0",
+    "ttsEngineVersion": "piper-or-wav",
+    "sttEngineVersion": "faster-whisper-or-mock",
+    "degradeEngineVersion": "ffmpeg-sox",
+    "solverCurve": {
+      "10": 0.3571,
+      "9": 0.4286,
+      "8": 0.5,
+      "7": 0.6428,
+      "6": 0.9285,
+      "5": 0.9285
+    },
+    "generatedAtUtc": "2026-12-05T15:00:57Z"
+  }
+}
