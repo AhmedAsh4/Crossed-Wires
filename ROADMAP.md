@@ -1,6 +1,6 @@
 # Crossed Wires — Project Roadmap
 
-This roadmap organizes the 7 milestones from [Broken Telephone Daily Spec.md](Broken%20Telephone%20Daily%20Spec.md) across 3 execution phases.
+This roadmap organizes the 7 milestones from the original design spec across 3 execution phases.
 
 ---
 

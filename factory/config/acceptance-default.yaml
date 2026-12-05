@@ -1,6 +1,6 @@
 version: "1.0.0"
 
-# Acceptance thresholds from Broken Telephone Daily Spec
+# Acceptance thresholds from the original design spec
 round10_min: 0.20
 round10_max: 0.50
 round6_min: 0.80
