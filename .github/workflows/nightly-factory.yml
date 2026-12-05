@@ -14,9 +14,9 @@ on:
         options: [real, hybrid, mock]
         default: real
       candidates:
-        description: "Candidate sentences (1-20; 18 leaves one Gemini call for solving)"
+        description: "Most tries per run (1-20): audio for all is made up front, scoring stops at the first pass"
         type: string
-        default: "18"
+        default: "10"
       date:
         description: "Treat this UTC day as today (YYYY-MM-DD); empty = now"
         type: string
@@ -41,7 +41,7 @@ concurrency:
 jobs:
   factory:
     runs-on: ubuntu-latest
-    timeout-minutes: 54
+    timeout-minutes: 90
     permissions:
       contents: write
     outputs:
@@ -50,7 +50,7 @@ jobs:
       day: ${{ steps.report.outputs.day }}
     env:
       MODE: ${{ inputs.mode || 'real' }}
-      CANDIDATES: ${{ inputs.candidates || '18' }}
+      CANDIDATES: ${{ inputs.candidates || '10' }}
       DATE_INPUT: ${{ inputs.date }}
       DRY_RUN: ${{ inputs.dry_run && 'true' || 'false' }}
       BACKFILL: ${{ inputs.backfill_days || '0' }}
@@ -139,7 +139,8 @@ jobs:
             --k3s-arg "--disable=traefik@server:0"
 
       - name: Run the factory
-        timeout-minutes: 45
+        # Audio for every candidate (~20 min), then one solver + check per try until one passes
+        timeout-minutes: 80
         env:
           # Only this step sees the key; the driver hands it to the per-run Secret on stdin
           GEMINI_API_KEY: ${{ inputs.mode != 'hybrid' && inputs.mode != 'mock' && secrets.GEMINI_API_KEY || '' }}

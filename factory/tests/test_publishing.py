@@ -253,3 +253,27 @@ def test_waits_for_default_service_account_before_creating_pods(monkeypatch) -> 
 def test_hybrid_mode_scores_transcripts_only_without_gemini() -> None:
     assert driver.solver_plan("hybrid", 18, 20) == ("none", 1)
     assert driver.solver_plan("real", 18, 20) == ("auto", 1)
+
+
+def test_check_only_counts_passing_and_writes_nothing_to_the_queue(tmp_path) -> None:
+    queue_dir, _ = _repo_copy(tmp_path)
+    work = tmp_path / "work"
+    shutil.copytree(queue_dir, work / "publish")
+    before = (work / "publish" / "queue.json").read_bytes()
+    gen = ["sentence-gen", "--work-dir", str(work), "--mode", "mock", "--candidates", "1",
+           "--seed", "7"]
+    assert main(gen) == 0
+    for rnd in range(1, 11):
+        for stage in ("tts", "degrade", "stt"):
+            assert main([stage, "--work-dir", str(work), "--mode", "mock", "--round", str(rnd),
+                         "--candidate-index", "0"]) == 0
+    assert main(["solver", "--work-dir", str(work), "--mode", "mock",
+                 "--candidate-index", "0"]) == 0
+    check = ["select-publish", "--work-dir", str(work), "--mode", "mock", "--publish-dir",
+             str(work / "publish"), "--date", "2026-12-05", "--check-only",
+             "--yesterday-solve-rate", "0.2", "--yesterday-plays", "500"]
+    assert main(check) == 0
+    result = json.loads((work / "select-result.json").read_text(encoding="utf-8"))
+    assert result["scored"] == 1 and result["passing"] in (0, 1)
+    assert (work / "publish" / "queue.json").read_bytes() == before  # no calibration, no enqueue
+    assert not (work / "publish" / "puzzles").exists()

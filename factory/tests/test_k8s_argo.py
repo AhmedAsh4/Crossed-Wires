@@ -119,7 +119,14 @@ def test_driver_dry_run_shape() -> None:
     pvc = next(d for d in docs if d["kind"] == "PersistentVolumeClaim")
     assert pvc["spec"]["storageClassName"] == "standard"
     jobs = [d for d in docs if d["kind"] == "Job"]
-    assert len(jobs) == 1 + 3 * 10 + 1 + 1
+    # sentence-gen, 10 rounds x 3 stages, then a solver + read-only check per candidate, publish
+    assert len(jobs) == 1 + 3 * 10 + 2 * 18 + 1
+    assert jobs[-1]["metadata"]["name"] == "stage-select-publish"
+    final_args = jobs[-1]["spec"]["template"]["spec"]["containers"][0]["args"]
+    assert "--check-only" not in final_args and "--fallback-max" in final_args
+    checks = [j for j in jobs if j["metadata"]["name"].startswith("stage-check-")]
+    check_args = [j["spec"]["template"]["spec"]["containers"][0]["args"] for j in checks]
+    assert len(checks) == 18 and all("--check-only" in a for a in check_args)
     for job in jobs:
         image = job["spec"]["template"]["spec"]["containers"][0]["image"]
         assert image == image.lower()

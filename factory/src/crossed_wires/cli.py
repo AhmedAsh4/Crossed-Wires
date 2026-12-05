@@ -53,6 +53,7 @@ from crossed_wires.selection import (
     calibrate_target_curve,
     curve_distance,
     normalize_target_curve,
+    rank_fallback,
     rank_passing,
     select_winner,
 )
@@ -431,6 +432,18 @@ def cmd_solver(args: argparse.Namespace) -> int:
     return 0
 
 
+def _candidate_line(ev: EvaluatedCandidate) -> dict[str, Any]:
+    """One candidate's curve and failed checks, compact enough for a Job's log tail."""
+    return {
+        "candidate": ev.chain.candidate_id,
+        "words": len(ev.chain.original_sentence.split()),
+        "curve": {r: round(ev.curve.scores_by_round.get(r, 0.0), 2) for r in PLAYABLE_ROUNDS_ORDER},
+        "failed": [k for k, ok in ev.acceptance.checks.items() if not ok],
+        "unchanged": [int(s.split()[1]) for s in ev.acceptance.reasons
+                      if s.endswith("unchanged from input")],
+    }
+
+
 def cmd_select_publish(args: argparse.Namespace) -> int:
     work_dir = Path(args.work_dir)
     publish_dir = Path(args.publish_dir)
@@ -453,7 +466,8 @@ def cmd_select_publish(args: argparse.Namespace) -> int:
     if queue_data.get("targetCurve"):
         target_curve = normalize_target_curve(queue_data["targetCurve"])
 
-    if args.yesterday_solve_rate is not None:
+    # A check is read-only: it may run once per scored candidate, so it never recalibrates
+    if args.yesterday_solve_rate is not None and not args.check_only:
         target_curve = calibrate_target_curve(
             current_curve=target_curve,
             yesterday_solve_rate=args.yesterday_solve_rate,
@@ -503,27 +517,42 @@ def cmd_select_publish(args: argparse.Namespace) -> int:
             )
         )
 
-    ranked = rank_passing(evaluations, target_curve)[: max(1, args.count)]
-    if not ranked:
+    passing = rank_passing(evaluations, target_curve)
+    if args.check_only:
+        # The driver reads this to decide whether to score another candidate; nothing is written
+        # to the queue, so a check can run after every candidate
+        result = {"scored": len(evaluations), "passing": len(passing),
+                  "solverModes": solver_modes, "fallbackReasons": fallback_reasons}
+        (work_dir / "select-result.json").write_text(json.dumps(result) + "\n", encoding="utf-8")
+        print(json.dumps(result))
+        for ev in evaluations[-1:]:
+            print(json.dumps(_candidate_line(ev)))
+        return 0
+
+    wanted = max(1, args.count)
+    ranked = passing[:wanted]
+    # Out of tries: the best near-miss (hard checks still pass) fills at most fallback_max days,
+    # so a day is never left empty but one run cannot fill the week with near-misses
+    fallbacks = []
+    if len(ranked) < wanted and args.fallback_max > 0:
+        room = min(args.fallback_max, wanted - len(ranked))
+        fallbacks = rank_fallback(evaluations, target_curve)[:room]
+    if not ranked and not fallbacks:
         # One line per candidate, so the whole report fits in the tail a failed Job keeps
         print(json.dumps({"published": False, "evaluated": len(evaluations),
                           "solverModes": solver_modes, "fallbackReasons": fallback_reasons}))
         for ev in evaluations:
-            print(json.dumps({
-                "candidate": ev.chain.candidate_id,
-                "words": len(ev.chain.original_sentence.split()),
-                "curve": {r: round(ev.curve.scores_by_round.get(r, 0.0), 2)
-                          for r in PLAYABLE_ROUNDS_ORDER},
-                "failed": [k for k, ok in ev.acceptance.checks.items() if not ok],
-                "unchanged": [int(s.split()[1]) for s in ev.acceptance.reasons
-                              if s.endswith("unchanged from input")],
-            }))
+            print(json.dumps(_candidate_line(ev)))
         return 1
+    fallback_ids = {ev.chain.candidate_id for ev in fallbacks}
+    ranked = ranked + fallbacks
 
     entries = [
         {
             "candidate": winner.chain.candidate_id,
             "curveDistance": winner.curve_distance,
+            "fallback": winner.chain.candidate_id in fallback_ids,
+            "failed": [k for k, ok in winner.acceptance.checks.items() if not ok],
             "entry": queue_mgr.enqueue_winner(
                 winner=winner,
                 source_audio_dir=work_dir / winner.chain.candidate_id,
@@ -774,6 +803,10 @@ def build_parser() -> argparse.ArgumentParser:
     p_sel.add_argument("--yesterday-solve-rate", type=float, default=None)
     p_sel.add_argument("--yesterday-plays", type=int, default=0)
     p_sel.add_argument("--count", type=int, default=1, help="publish up to N best passing")
+    p_sel.add_argument("--check-only", action="store_true",
+                       help="count passing candidates into select-result.json; publish nothing")
+    p_sel.add_argument("--fallback-max", type=int, default=0,
+                       help="if too few pass, publish up to N best near-misses (hard checks pass)")
 
     p_chain = sub.add_parser("chain")
     add_common_stage_args(p_chain)

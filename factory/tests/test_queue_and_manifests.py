@@ -160,10 +160,10 @@ def test_stage_cli_execution_and_manifests(tmp_path: Path) -> None:
     assert "ConfigMap" in kinds
     assert "PersistentVolumeClaim" in kinds
     jobs = [d for d in docs if d["kind"] == "Job"]
-    # 1 sentence-gen + 10*3 round jobs + 1 solver + 1 select-publish = 33 Jobs
-    assert len(jobs) == 33
+    # 1 sentence-gen + 10*3 round jobs + 20 x (solver + read-only check) + 1 select-publish
+    assert len(jobs) == 72
     indexed_jobs = [j for j in jobs if j["spec"].get("completionMode") == "Indexed"]
-    assert len(indexed_jobs) == 31
+    assert len(indexed_jobs) == 30 + 20  # the round jobs and one single-index solver per candidate
     assert all(j["spec"]["parallelism"] <= 4 for j in indexed_jobs)
 
     # 3. Run individual CLI stage commands end-to-end on 1 candidate (2 rounds test speed)

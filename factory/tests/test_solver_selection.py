@@ -215,3 +215,29 @@ def test_selection_and_calibration() -> None:
     # Too hard yesterday (0.40 < 0.70) nudges curve UP (easier)
     easier = calibrate_target_curve(target, yesterday_solve_rate=0.40, plays_count=100)
     assert easier[10] > target[10]
+
+
+def test_fallback_ranks_near_misses_and_never_bypasses_hard_checks() -> None:
+    from crossed_wires.models import AcceptanceReport, EvaluatedCandidate
+    from crossed_wires.selection import rank_fallback
+
+    target = {10: 0.32, 9: 0.44, 8: 0.58, 7: 0.72, 6: 0.85, 5: 0.94}
+
+    def cand(cid: str, failed: tuple[str, ...], r6: float) -> EvaluatedCandidate:
+        names = ("not_too_easy", "solvable", "gradual", "always_changing",
+                 "sentence_quality", "audio_budget")
+        checks = {n: n not in failed for n in names}
+        curve = SolverCurve(cid, {**target, 6: r6}, {}, {}, 1)
+        report = AcceptanceReport(passed=not failed, checks=checks, reasons=[])
+        return EvaluatedCandidate(_make_chain(candidate_id=cid), curve, report, 0.0)
+
+    evals = [
+        cand("two-misses", ("solvable", "gradual"), 0.70),
+        cand("one-far", ("solvable",), 0.40),
+        cand("one-near", ("solvable",), 0.78),
+        cand("unsafe", ("sentence_quality",), 0.85),
+        cand("too-big", ("audio_budget",), 0.85),
+        cand("passes", (), 0.85),
+    ]
+    ranked = [ev.chain.candidate_id for ev in rank_fallback(evals, target)]
+    assert ranked == ["one-near", "one-far", "two-misses"]

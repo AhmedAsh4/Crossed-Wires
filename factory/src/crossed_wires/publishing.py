@@ -230,7 +230,8 @@ def curve_problems(curve: dict[str, float], rules: dict[str, Any]) -> list[str]:
 
 
 def _stage_file_names(rounds: int) -> list[str]:
-    names = ["round-00.txt", "clean.opus", "solver.json"]
+    # solver.json is not required: scoring stops at the first candidates that pass
+    names = ["round-00.txt", "clean.opus"]
     for r in range(1, rounds + 1):
         names += [
             f"round-{r:02d}-tts.json",

@@ -53,6 +53,37 @@ def rank_passing(
     return scored
 
 
+# Never relaxed, even for a fallback: sentence safety/quality and the audio size budget
+HARD_CHECKS = ("sentence_quality", "audio_budget")
+
+
+def rank_fallback(
+    evaluations: list[EvaluatedCandidate],
+    target_curve: dict[int, float],
+) -> list[EvaluatedCandidate]:
+    """Near-misses that pass every hard check: fewest failed difficulty checks, then RMSE."""
+    near = [
+        ev
+        for ev in evaluations
+        if not ev.acceptance.passed and all(ev.acceptance.checks.get(k) for k in HARD_CHECKS)
+    ]
+    scored = [
+        EvaluatedCandidate(
+            chain=ev.chain,
+            curve=ev.curve,
+            acceptance=ev.acceptance,
+            curve_distance=curve_distance(ev.curve.scores_by_round, target_curve),
+        )
+        for ev in near
+    ]
+
+    def failed(ev: EvaluatedCandidate) -> int:
+        return sum(1 for ok in ev.acceptance.checks.values() if not ok)
+
+    scored.sort(key=lambda ev: (failed(ev), ev.curve_distance, ev.chain.candidate_id))
+    return scored
+
+
 def calibrate_target_curve(
     current_curve: dict[int, float],
     yesterday_solve_rate: float | None,

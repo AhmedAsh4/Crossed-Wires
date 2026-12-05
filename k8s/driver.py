@@ -31,6 +31,9 @@ IO_POD = "io"
 SECRET_NAME = "factory-secrets"
 SENTENCE_GEN_CALLS = 1
 MAX_SOLVER_TRIALS = 3
+CHECK_LABEL = "crossed-wires/check"
+# Days per run that may go to the best near-miss when no candidate passes every check
+FALLBACK_MAX = 1
 
 
 class StageFailed(RuntimeError):
@@ -218,19 +221,39 @@ def render_nightly_manifests(
             _rewrite_job_image(job, stage, image_prefix, image_tag, image_pull_policy)
             docs.append(job)
 
-    solver_job = _load_manifest("job-solver.yaml")
-    solver_job["metadata"]["namespace"] = namespace
-    solver_job["spec"]["completions"] = candidates
-    solver_job["spec"]["parallelism"] = min(parallelism, max(1, candidates))
-    solver_args = solver_job["spec"]["template"]["spec"]["containers"][0]["args"]
-    solver_args[solver_args.index("--trials") + 1] = str(trials)
-    _append_args(solver_job, ["--reconstructor", reconstructor])
-    _rewrite_job_image(solver_job, "solver", image_prefix, image_tag, image_pull_policy)
-    docs.append(solver_job)
+    # Audio is free, so every candidate's chain runs above in parallel. Scoring spends Gemini
+    # calls, so it goes one candidate at a time, each followed by a read-only check; the driver
+    # stops scoring once enough candidates pass (see _execute)
+    solver_template = _load_manifest("job-solver.yaml")
+    check_template = _load_manifest("job-select-publish.yaml")
+    for index in range(candidates):
+        solver_job = copy.deepcopy(solver_template)
+        solver_job["metadata"]["name"] = f"stage-solver-{index}"
+        solver_job["metadata"]["namespace"] = namespace
+        solver_job["spec"]["completions"] = 1
+        solver_job["spec"]["parallelism"] = 1
+        solver_args = solver_job["spec"]["template"]["spec"]["containers"][0]["args"]
+        solver_args[solver_args.index("--trials") + 1] = str(trials)
+        _append_args(solver_job, ["--reconstructor", reconstructor,
+                                  "--candidate-index", str(index)])
+        _rewrite_job_image(solver_job, "solver", image_prefix, image_tag, image_pull_policy)
+        docs.append(solver_job)
+
+        check_job = copy.deepcopy(check_template)
+        check_job["metadata"]["name"] = f"stage-check-{index}"
+        check_job["metadata"]["namespace"] = namespace
+        check_job["metadata"]["labels"][CHECK_LABEL] = "true"
+        _append_args(check_job, ["--mode", mode, "--acceptance-config",
+                                 "/etc/crossed-wires/acceptance-default.yaml", "--check-only"])
+        _rewrite_job_image(check_job, "select-publish", image_prefix, image_tag,
+                           image_pull_policy)
+        docs.append(check_job)
 
     pub_job = _load_manifest("job-select-publish.yaml")
     pub_job["metadata"]["namespace"] = namespace
     pub_args = [
+        "--fallback-max",
+        str(FALLBACK_MAX),
         "--mode",
         mode,
         "--acceptance-config",
@@ -374,6 +397,15 @@ def _wait_default_service_account(namespace: str, timeout_seconds: float = 60.0)
     raise RuntimeError(f"serviceaccount/default not created in {namespace}")
 
 
+def _check_passing(namespace: str) -> int:
+    """How many scored candidates pass so far, from the last read-only check's result file."""
+    raw = _kubectl(["exec", "--namespace", namespace, IO_POD, "--", "cat",
+                    "/work/select-result.json"])
+    result = json.loads(raw)
+    print(f"scored {result.get('scored')}, passing {result.get('passing')}", flush=True)
+    return int(result.get("passing", 0))
+
+
 def _execute(args: argparse.Namespace, docs: list[dict[str, Any]], namespace: str) -> str:
     """Apply everything in order; returns the stage reached (for failure reports)."""
     for doc in docs:
@@ -390,10 +422,18 @@ def _execute(args: argparse.Namespace, docs: list[dict[str, Any]], namespace: st
     )
     if args.seed_dir:
         _kubectl(["cp", args.seed_dir, f"{namespace}/{IO_POD}:/work/publish"])
+    enough = False
     for doc in docs:
-        if doc["kind"] == "Job":
-            _kubectl_apply(doc)
-            _wait_job(namespace, doc, args.job_timeout, args.poll_seconds)
+        if doc["kind"] != "Job":
+            continue
+        name = doc["metadata"]["name"]
+        is_check = doc["metadata"].get("labels", {}).get(CHECK_LABEL) == "true"
+        if enough and (is_check or name.startswith("stage-solver-")):
+            continue  # enough candidates already pass: spend no more Gemini calls
+        _kubectl_apply(doc)
+        _wait_job(namespace, doc, args.job_timeout, args.poll_seconds)
+        if is_check:
+            enough = _check_passing(namespace) >= max(1, args.publish_count)
     if args.export_dir:
         _export(namespace, args.export_dir, args.export_subpath)
     return "done"
