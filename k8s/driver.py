@@ -309,6 +309,16 @@ def _print_failed_logs(namespace: str, job_name: str) -> None:
     print(f"--- last log lines of {job_name} ---\n{logs}", flush=True)
 
 
+def _print_setup_diagnostics(namespace: str) -> None:
+    """Show why setup stalled (pending PVC, image pull, quota): object names, never values."""
+    for args in (
+        ["get", "pods,pvc", "--namespace", namespace, "-o", "wide"],
+        ["get", "events", "--namespace", namespace, "--sort-by=.lastTimestamp"],
+    ):
+        out = _kubectl(args, check=False)
+        print(f"--- kubectl {' '.join(args[:2])} ---\n{out[-4000:]}", flush=True)
+
+
 def _wait_job(namespace: str, job: dict[str, Any], timeout_seconds: int, poll: float) -> None:
     """Wait for Complete, failing fast on Failed instead of sitting out the timeout."""
     name = job["metadata"]["name"]
@@ -402,6 +412,8 @@ def run_driver(args: argparse.Namespace) -> int:
         return 0
     except (StageFailed, RuntimeError) as exc:
         failed = exc.stage if isinstance(exc, StageFailed) else "setup"
+        if failed == "setup":
+            _print_setup_diagnostics(namespace)
         print(f"::error::factory stage {failed} failed: {exc}", file=sys.stderr, flush=True)
         _write_status(args.status_file, {"ok": False, "failedStage": failed, "message": str(exc)})
         return 1

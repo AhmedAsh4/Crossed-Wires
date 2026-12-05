@@ -222,3 +222,19 @@ def test_cli_plan_and_buffer_status(tmp_path, capsys) -> None:
     capsys.readouterr()
     assert main(["date-seed", "--date", "2026-12-05"]) == 0
     assert int(capsys.readouterr().out) == date_seed(20261204, "2026-12-05")
+
+
+def test_setup_failure_prints_pod_and_event_diagnostics(monkeypatch, capsys) -> None:
+    calls: list[list[str]] = []
+
+    def fake_kubectl(args, stdin=None, check=True):
+        calls.append(args)
+        if args[0] == "wait":
+            raise RuntimeError("kubectl wait failed: timed out")
+        return "io   0/1   ImagePullBackOff" if args[:2] == ["get", "pods,pvc"] else ""
+
+    monkeypatch.setattr(driver, "_kubectl", fake_kubectl)
+    code = driver.main(["--run-id", "t", "--mode", "mock"])
+    assert code == 1
+    assert ["get", "events", "--namespace", "crossed-wires-t", "--sort-by=.lastTimestamp"] in calls
+    assert "ImagePullBackOff" in capsys.readouterr().out
