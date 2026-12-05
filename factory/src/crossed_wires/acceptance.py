@@ -9,7 +9,8 @@ from crossed_wires.safety.filters import check_sentence_quality
 from crossed_wires.scoring.scorer import tokenize_words
 
 
-def _tokens_equal(left: str, right: str) -> bool:
+def same_words(left: str, right: str) -> bool:
+    """True when two texts hold the same normalized words (case and punctuation ignored)."""
     left_norm = [s.normalized for s in tokenize_words(left)]
     right_norm = [s.normalized for s in tokenize_words(right)]
     return left_norm == right_norm
@@ -67,7 +68,7 @@ def evaluate_acceptance(
     if require_change:
         prev_text = chain.original_sentence
         for item in sorted(chain.rounds, key=lambda r: r.round_num):
-            if item.round_num in change_rounds and _tokens_equal(prev_text, item.transcript):
+            if item.round_num in change_rounds and same_words(prev_text, item.transcript):
                 always_changing = False
                 reasons.append(f"round {item.round_num} transcript unchanged from input")
             prev_text = item.transcript

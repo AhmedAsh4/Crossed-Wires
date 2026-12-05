@@ -9,7 +9,7 @@ from dataclasses import asdict
 from pathlib import Path
 from typing import Any
 
-from crossed_wires.acceptance import evaluate_acceptance
+from crossed_wires.acceptance import evaluate_acceptance, same_words
 from crossed_wires.cli_publish import register_publish_commands
 from crossed_wires.config import (
     load_acceptance_config,
@@ -334,13 +334,25 @@ def cmd_stt(args: argparse.Namespace) -> int:
     prev_txt = cdir / (f"round-{round_num - 1:02d}.txt" if round_num > 1 else "round-00.txt")
     prev_text = prev_txt.read_text(encoding="utf-8").strip()
 
-    transcript = stt_engine.transcribe(
-        cdir / f"round-{round_num:02d}.wav",
-        model_name=stt_model,
-        seed=derive_seed(round_seed, "stt"),
-        round_num=round_num,
-        source_text=prev_text,
-    ).strip() or prev_text
+    def transcribe(model: str) -> str:
+        return stt_engine.transcribe(
+            cdir / f"round-{round_num:02d}.wav",
+            model_name=model,
+            seed=derive_seed(round_seed, "stt"),
+            round_num=round_num,
+            source_text=prev_text,
+        ).strip() or prev_text
+
+    transcript = transcribe(stt_model)
+    # A round the player hears must change a word, so a perfect hearing gets one more listen
+    # from the other model before the candidate is lost to the acceptance rule
+    acceptance = load_acceptance_config(
+        Path(args.acceptance_config) if args.acceptance_config else None
+    )
+    change_rounds = {int(r) for r in acceptance.get("round_change_rounds", [])}
+    if round_num in change_rounds and same_words(prev_text, transcript):
+        stt_model = "base" if stt_model == "tiny" else "tiny"
+        transcript = transcribe(stt_model)
 
     blocked = contains_blocked_word(transcript, blocklist)
     (cdir / f"round-{round_num:02d}.txt").write_text(transcript, encoding="utf-8")
