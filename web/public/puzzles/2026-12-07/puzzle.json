@@ -1,0 +1,256 @@
+{
+  "id": "cw-2026-12-07",
+  "puzzleNumber": 5,
+  "date": "2026-12-07",
+  "category": "Kitchen",
+  "originalSentence": "He dropped buttered toast behind the heavy stove.",
+  "words": [
+    {
+      "index": 0,
+      "text": "He",
+      "normalized": "he",
+      "isArticle": false
+    },
+    {
+      "index": 1,
+      "text": "dropped",
+      "normalized": "dropped",
+      "isArticle": false
+    },
+    {
+      "index": 2,
+      "text": "buttered",
+      "normalized": "buttered",
+      "isArticle": false
+    },
+    {
+      "index": 3,
+      "text": "toast",
+      "normalized": "toast",
+      "isArticle": false
+    },
+    {
+      "index": 4,
+      "text": "behind",
+      "normalized": "behind",
+      "isArticle": false
+    },
+    {
+      "index": 5,
+      "text": "the",
+      "normalized": "the",
+      "isArticle": true
+    },
+    {
+      "index": 6,
+      "text": "heavy",
+      "normalized": "heavy",
+      "isArticle": false
+    },
+    {
+      "index": 7,
+      "text": "stove.",
+      "normalized": "stove",
+      "isArticle": false
+    }
+  ],
+  "playableRounds": [
+    10,
+    9,
+    8,
+    7,
+    6,
+    5
+  ],
+  "cleanAudioFile": "clean.opus",
+  "playableAudioTotalBytes": 33471,
+  "rounds": [
+    {
+      "round": 1,
+      "audioFile": "round-01.opus",
+      "audioBytes": 4712,
+      "transcript": "He dropped buttered toast behind the heavy stove.",
+      "ttsVoice": "en_US-kristin-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -33.32,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 1.0247,
+        "pitchSemitones": 1.202
+      }
+    },
+    {
+      "round": 2,
+      "audioFile": "round-02.opus",
+      "audioBytes": 5877,
+      "transcript": "He dropped busted toast behind Behevee Stove.",
+      "ttsVoice": "en_GB-alan-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -33.63,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 1.0253,
+        "pitchSemitones": -1.121
+      }
+    },
+    {
+      "round": 3,
+      "audioFile": "round-03.opus",
+      "audioBytes": 4693,
+      "transcript": "He dropped us to toast behind the heavy stones.",
+      "ttsVoice": "en_GB-cori-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -33.53,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 1.0186,
+        "pitchSemitones": -0.534
+      }
+    },
+    {
+      "round": 4,
+      "audioFile": "round-04.opus",
+      "audioBytes": 5296,
+      "transcript": "He dropped us to toast behind the heavy stone.",
+      "ttsVoice": "en_US-joe-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -33.36,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 0.9877,
+        "pitchSemitones": -1.474
+      }
+    },
+    {
+      "round": 5,
+      "audioFile": "round-05.opus",
+      "audioBytes": 4754,
+      "transcript": "He dropped us to the coast behind the heavy stone.",
+      "ttsVoice": "en_GB-alba-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -26.27,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 13.0,
+        "speedFactor": 1.056,
+        "pitchSemitones": 0.147
+      }
+    },
+    {
+      "round": 6,
+      "audioFile": "round-06.opus",
+      "audioBytes": 4506,
+      "transcript": "He dropped us to the coast behind the heavy stove.",
+      "ttsVoice": "en_US-danny-low",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -24.35,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 12.0,
+        "speedFactor": 1.0691,
+        "pitchSemitones": 0.952
+      }
+    },
+    {
+      "round": 7,
+      "audioFile": "round-07.opus",
+      "audioBytes": 4840,
+      "transcript": "He drops us to the coast behind the heavy storm.",
+      "ttsVoice": "en_US-lessac-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -21.03,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 10.5,
+        "speedFactor": 0.9827,
+        "pitchSemitones": -0.719
+      }
+    },
+    {
+      "round": 8,
+      "audioFile": "round-08.opus",
+      "audioBytes": 5674,
+      "transcript": "he'd rock us to the coast behind the heavy storm.",
+      "ttsVoice": "en_US-kathleen-low",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -19.71,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 9.5,
+        "speedFactor": 0.9627,
+        "pitchSemitones": 0.089
+      }
+    },
+    {
+      "round": 9,
+      "audioFile": "round-09.opus",
+      "audioBytes": 6421,
+      "transcript": "Feed Rack us to the coast behind the heavy storm.",
+      "ttsVoice": "en_US-amy-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -17.59,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 9.0,
+        "speedFactor": 1.0562,
+        "pitchSemitones": 1.473
+      }
+    },
+    {
+      "round": 10,
+      "audioFile": "round-10.opus",
+      "audioBytes": 7276,
+      "transcript": "feed racas to the coast behind the heavy storm.",
+      "ttsVoice": "en_US-bryce-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -15.45,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 8.5,
+        "speedFactor": 0.9461,
+        "pitchSemitones": -0.776
+      }
+    }
+  ],
+  "reproducibility": {
+    "seed": 10695166060883665565,
+    "configHash": "19ebe4c429429f9d",
+    "configVersion": "1.0.0",
+    "ttsEngineVersion": "piper-or-wav",
+    "sttEngineVersion": "faster-whisper-or-mock",
+    "degradeEngineVersion": "ffmpeg-sox",
+    "solverCurve": {
+      "10": 0.4286,
+      "9": 0.3571,
+      "8": 0.6429,
+      "7": 0.6429,
+      "6": 0.7857,
+      "5": 0.7143
+    },
+    "generatedAtUtc": "2026-12-06T11:57:19Z"
+  }
+}
