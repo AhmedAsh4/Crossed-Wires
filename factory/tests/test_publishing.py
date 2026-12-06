@@ -32,7 +32,6 @@ REPO_PUZZLES = REPO_ROOT / "web" / "public" / "puzzles"
 sys.path.insert(0, str(REPO_ROOT / "k8s"))
 import driver  # noqa: E402
 
-
 # The tests are written against the two launch days; the nightly keeps adding real ones
 FIXTURE_LAST_DATE = "2026-12-04"
 
