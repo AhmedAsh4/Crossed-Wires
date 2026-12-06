@@ -825,6 +825,23 @@
       }
     },
     {
+      "name": "joined_words_need_spelling_not_sound_fell_off",
+      "original": "Two yellow ducks followed my red umbrella.",
+      "guess": "two yellow socks fell off my bed",
+      "expected": {
+        "score": 0.428571,
+        "pct": 43,
+        "matchedCount": 3,
+        "totalCount": 7,
+        "orderScore": 1.0,
+        "matchedIndices": [
+          0,
+          1,
+          4
+        ]
+      }
+    },
+    {
       "name": "listed_homophones_write_right_wood_would",
       "original": "I will write you a letter by the wood fence.",
       "guess": "i will right you a letter by the would fence",

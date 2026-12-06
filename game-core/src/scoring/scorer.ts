@@ -439,14 +439,12 @@ export function wordsMatch(origNorm: string, guessNorm: string): MatchKind | nul
     }
 
     if (origLemma !== origNorm || guessLemma !== guessNorm) {
-      const [lp1, ls1] = doubleMetaphone(origLemma);
-      const [lp2, ls2] = doubleMetaphone(guessLemma);
-      const lcodes1 = [lp1, ls1].filter(Boolean);
-      const lcodes2 = new Set([lp2, ls2].filter(Boolean));
-      const lOverlap = lcodes1.filter((c) => lcodes2.has(c));
-      // Long codes only: base forms are short, and 2-letter codes there join unrelated
-      // verbs (followed/fell become follow/fall, both FL)
-      if (lOverlap.some((c) => c.length >= 3)) return "phonetic";
+      // Same primary code of 3+ letters (neighbours/neighbor). Short codes join unrelated
+      // verbs (fell/followed via fall/follow, both FL), and alternate codes are loose
+      // (follow's FLF would let "fluff" in)
+      const [lp1] = doubleMetaphone(origLemma);
+      const [lp2] = doubleMetaphone(guessLemma);
+      if (lp1 && lp1 === lp2 && lp1.length >= 3) return "phonetic";
     }
   }
 
@@ -596,7 +594,8 @@ export function scoreGuess(original: string, guess: string): ScoreResult {
       const next = guessContent[gi + 1];
       if (next && next.index === gSlot.index + 1) {
         const joinedKind = wordsMatch(oSlot.normalized, gSlot.normalized + next.normalized);
-        if (joinedKind !== null) {
+        // Spelling only: two words read as one can sound like anything ("fell off" ~ "follow")
+        if (joinedKind !== null && joinedKind !== "phonetic") {
           candidates.push({
             prio: MATCH_PRIORITY[joinedKind] + JOINED_PRIORITY_OFFSET,
             dist: Math.abs(oi - gi),

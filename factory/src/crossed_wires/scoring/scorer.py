@@ -437,14 +437,12 @@ def words_match(orig_norm: str, guess_norm: str) -> MatchKind | None:
 
         # Also check lemma metaphones (e.g. neighbours vs neighbor)
         if orig_lemma != orig_norm or guess_lemma != guess_norm:
-            lp1, ls1 = double_metaphone(orig_lemma)
-            lp2, ls2 = double_metaphone(guess_lemma)
-            lcodes1 = {c for c in (lp1, ls1) if c}
-            lcodes2 = {c for c in (lp2, ls2) if c}
-            l_overlap = lcodes1 & lcodes2
-            # Long codes only: base forms are short, and 2-letter codes there join unrelated
-            # verbs (followed/fell become follow/fall, both FL)
-            if any(len(code) >= 3 for code in l_overlap):
+            # Same primary code of 3+ letters (neighbours/neighbor). Short codes join unrelated
+            # verbs (fell/followed via fall/follow, both FL), and alternate codes are loose
+            # (follow's FLF would let "fluff" in)
+            lp1, _ = double_metaphone(orig_lemma)
+            lp2, _ = double_metaphone(guess_lemma)
+            if lp1 and lp1 == lp2 and len(lp1) >= 3:
                 return "phonetic"
 
     # Near spellings of longer words: the raw words or their lemmas are at least 75% alike
@@ -567,7 +565,9 @@ def score_guess(original: str, guess: str) -> ScoreResult:
             nxt = guess_content[gi + 1] if gi + 1 < len(guess_content) else None
             if nxt is not None and nxt.index == g_slot.index + 1:
                 joined_kind = words_match(o_slot.normalized, g_slot.normalized + nxt.normalized)
-                if joined_kind is not None:
+                # Spelling only: two words read as one can sound like anything
+                # ("fell off" ~ "follow")
+                if joined_kind is not None and joined_kind != "phonetic":
                     candidates.append(
                         (
                             _MATCH_PRIORITY[joined_kind] + _JOINED_PRIORITY_OFFSET,
