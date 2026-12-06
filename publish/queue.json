@@ -1,5 +1,5 @@
 {
-  "updatedAtUtc": "2026-12-06T11:57:24Z",
+  "updatedAtUtc": "2026-12-06T17:29:06Z",
   "targetCurve": {
     "10": 0.32,
     "9": 0.44,
@@ -21,6 +21,18 @@
       "date": "2026-12-07",
       "puzzleNumber": 5,
       "puzzlePath": "puzzles/2026-12-07/puzzle.json",
+      "status": "queued"
+    },
+    {
+      "date": "2026-12-08",
+      "puzzleNumber": 6,
+      "puzzlePath": "puzzles/2026-12-08/puzzle.json",
+      "status": "queued"
+    },
+    {
+      "date": "2026-12-09",
+      "puzzleNumber": 7,
+      "puzzlePath": "puzzles/2026-12-09/puzzle.json",
       "status": "queued"
     }
   ],

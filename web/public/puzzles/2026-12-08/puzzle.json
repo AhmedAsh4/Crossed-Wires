@@ -1,0 +1,250 @@
+{
+  "id": "cw-2026-12-08",
+  "puzzleNumber": 6,
+  "date": "2026-12-08",
+  "category": "Weather",
+  "originalSentence": "Sudden thunder rattled every window before noon.",
+  "words": [
+    {
+      "index": 0,
+      "text": "Sudden",
+      "normalized": "sudden",
+      "isArticle": false
+    },
+    {
+      "index": 1,
+      "text": "thunder",
+      "normalized": "thunder",
+      "isArticle": false
+    },
+    {
+      "index": 2,
+      "text": "rattled",
+      "normalized": "rattled",
+      "isArticle": false
+    },
+    {
+      "index": 3,
+      "text": "every",
+      "normalized": "every",
+      "isArticle": false
+    },
+    {
+      "index": 4,
+      "text": "window",
+      "normalized": "window",
+      "isArticle": false
+    },
+    {
+      "index": 5,
+      "text": "before",
+      "normalized": "before",
+      "isArticle": false
+    },
+    {
+      "index": 6,
+      "text": "noon.",
+      "normalized": "noon",
+      "isArticle": false
+    }
+  ],
+  "playableRounds": [
+    10,
+    9,
+    8,
+    7,
+    6,
+    5
+  ],
+  "cleanAudioFile": "clean.opus",
+  "playableAudioTotalBytes": 36149,
+  "rounds": [
+    {
+      "round": 1,
+      "audioFile": "round-01.opus",
+      "audioBytes": 5636,
+      "transcript": "Suddenly thunder rattled every window before noon.",
+      "ttsVoice": "en_GB-alba-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -34.68,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 0.9703,
+        "pitchSemitones": 0.283
+      }
+    },
+    {
+      "round": 2,
+      "audioFile": "round-02.opus",
+      "audioBytes": 6257,
+      "transcript": "Suddenly thunder rattled every window before noon.",
+      "ttsVoice": "en_US-kathleen-low",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -33.36,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 0.9573,
+        "pitchSemitones": 0.02
+      }
+    },
+    {
+      "round": 3,
+      "audioFile": "round-03.opus",
+      "audioBytes": 5970,
+      "transcript": "Suddenly Thunder rattled every window before noon.",
+      "ttsVoice": "en_US-hfc_female-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -33.4,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 0.9522,
+        "pitchSemitones": 1.3
+      }
+    },
+    {
+      "round": 4,
+      "audioFile": "round-04.opus",
+      "audioBytes": 6221,
+      "transcript": "Suddenly, Thunder rattled every window before noon.",
+      "ttsVoice": "en_US-amy-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -33.67,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 1.0641,
+        "pitchSemitones": 0.532
+      }
+    },
+    {
+      "round": 5,
+      "audioFile": "round-05.opus",
+      "audioBytes": 7012,
+      "transcript": "Suddenly, thunder rattles every window before noon.",
+      "ttsVoice": "en_US-kristin-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -26.6,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 13.0,
+        "speedFactor": 0.9671,
+        "pitchSemitones": 0.076
+      }
+    },
+    {
+      "round": 6,
+      "audioFile": "round-06.opus",
+      "audioBytes": 5984,
+      "transcript": "Suddenly, under rattles every window before noon.",
+      "ttsVoice": "en_US-joe-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -24.04,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 12.0,
+        "speedFactor": 1.0483,
+        "pitchSemitones": -0.542
+      }
+    },
+    {
+      "round": 7,
+      "audioFile": "round-07.opus",
+      "audioBytes": 5994,
+      "transcript": "Suddenly, underwraffled every window before noon.",
+      "ttsVoice": "en_US-lessac-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -21.76,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 10.5,
+        "speedFactor": 0.9992,
+        "pitchSemitones": -0.574
+      }
+    },
+    {
+      "round": 8,
+      "audioFile": "round-08.opus",
+      "audioBytes": 5933,
+      "transcript": "Everyone under Apple every window before noon.",
+      "ttsVoice": "en_GB-cori-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -18.88,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 9.5,
+        "speedFactor": 0.9608,
+        "pitchSemitones": 1.157
+      }
+    },
+    {
+      "round": 9,
+      "audioFile": "round-09.opus",
+      "audioBytes": 6530,
+      "transcript": "Everyone underappled every window before noon.",
+      "ttsVoice": "en_US-bryce-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -17.1,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 9.0,
+        "speedFactor": 0.9845,
+        "pitchSemitones": 0.52
+      }
+    },
+    {
+      "round": 10,
+      "audioFile": "round-10.opus",
+      "audioBytes": 4696,
+      "transcript": "Everyone under a full every window for foreign news.",
+      "ttsVoice": "en_US-hfc_male-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -15.02,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 8.5,
+        "speedFactor": 1.0606,
+        "pitchSemitones": -1.496
+      }
+    }
+  ],
+  "reproducibility": {
+    "seed": 13018173513781317306,
+    "configHash": "19ebe4c429429f9d",
+    "configVersion": "1.0.0",
+    "ttsEngineVersion": "piper-or-wav",
+    "sttEngineVersion": "faster-whisper-or-mock",
+    "degradeEngineVersion": "ffmpeg-sox",
+    "solverCurve": {
+      "10": 0.2857,
+      "9": 0.5,
+      "8": 0.5715,
+      "7": 0.7143,
+      "6": 0.8572,
+      "5": 1.0
+    },
+    "generatedAtUtc": "2026-12-06T17:29:01Z"
+  }
+}

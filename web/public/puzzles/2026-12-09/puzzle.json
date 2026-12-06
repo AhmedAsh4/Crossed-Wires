@@ -1,0 +1,256 @@
+{
+  "id": "cw-2026-12-09",
+  "puzzleNumber": 7,
+  "date": "2026-12-09",
+  "category": "Office",
+  "originalSentence": "Someone left cold coffee beside the broken clock.",
+  "words": [
+    {
+      "index": 0,
+      "text": "Someone",
+      "normalized": "someone",
+      "isArticle": false
+    },
+    {
+      "index": 1,
+      "text": "left",
+      "normalized": "left",
+      "isArticle": false
+    },
+    {
+      "index": 2,
+      "text": "cold",
+      "normalized": "cold",
+      "isArticle": false
+    },
+    {
+      "index": 3,
+      "text": "coffee",
+      "normalized": "coffee",
+      "isArticle": false
+    },
+    {
+      "index": 4,
+      "text": "beside",
+      "normalized": "beside",
+      "isArticle": false
+    },
+    {
+      "index": 5,
+      "text": "the",
+      "normalized": "the",
+      "isArticle": true
+    },
+    {
+      "index": 6,
+      "text": "broken",
+      "normalized": "broken",
+      "isArticle": false
+    },
+    {
+      "index": 7,
+      "text": "clock.",
+      "normalized": "clock",
+      "isArticle": false
+    }
+  ],
+  "playableRounds": [
+    10,
+    9,
+    8,
+    7,
+    6,
+    5
+  ],
+  "cleanAudioFile": "clean.opus",
+  "playableAudioTotalBytes": 35830,
+  "rounds": [
+    {
+      "round": 1,
+      "audioFile": "round-01.opus",
+      "audioBytes": 5728,
+      "transcript": "Someone left cold coffee beside the broken clock.",
+      "ttsVoice": "en_US-kathleen-low",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -34.64,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 1.0178,
+        "pitchSemitones": 1.021
+      }
+    },
+    {
+      "round": 2,
+      "audioFile": "round-02.opus",
+      "audioBytes": 6891,
+      "transcript": "Someone left cold coffee beside the broken clock.",
+      "ttsVoice": "en_US-bryce-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -33.83,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 1.0089,
+        "pitchSemitones": -1.258
+      }
+    },
+    {
+      "round": 3,
+      "audioFile": "round-03.opus",
+      "audioBytes": 6806,
+      "transcript": "Someone left cold causty beside the broken clock.",
+      "ttsVoice": "en_US-amy-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -33.88,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 1.0166,
+        "pitchSemitones": -0.259
+      }
+    },
+    {
+      "round": 4,
+      "audioFile": "round-04.opus",
+      "audioBytes": 6109,
+      "transcript": "Someone left cold causty beside the broken clock.",
+      "ttsVoice": "en_US-hfc_female-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -33.2,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 0.9367,
+        "pitchSemitones": -0.92
+      }
+    },
+    {
+      "round": 5,
+      "audioFile": "round-05.opus",
+      "audioBytes": 5572,
+      "transcript": "Someone left cold, costy beside the broken clock.",
+      "ttsVoice": "en_US-lessac-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -26.37,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 13.0,
+        "speedFactor": 0.9331,
+        "pitchSemitones": -0.505
+      }
+    },
+    {
+      "round": 6,
+      "audioFile": "round-06.opus",
+      "audioBytes": 5703,
+      "transcript": "Someone left cold, coughed beside the broken clock.",
+      "ttsVoice": "en_GB-cori-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -23.69,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 12.0,
+        "speedFactor": 1.0466,
+        "pitchSemitones": 0.14
+      }
+    },
+    {
+      "round": 7,
+      "audioFile": "round-07.opus",
+      "audioBytes": 6287,
+      "transcript": "Someone left cold, coughed beside the broken flock.",
+      "ttsVoice": "en_US-danny-low",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -21.27,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 10.5,
+        "speedFactor": 0.9458,
+        "pitchSemitones": -0.632
+      }
+    },
+    {
+      "round": 8,
+      "audioFile": "round-08.opus",
+      "audioBytes": 5762,
+      "transcript": "Someone left cold, coughed beside the broken block.",
+      "ttsVoice": "en_US-hfc_male-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -19.24,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 9.5,
+        "speedFactor": 1.0565,
+        "pitchSemitones": 1.413
+      }
+    },
+    {
+      "round": 9,
+      "audioFile": "round-09.opus",
+      "audioBytes": 6320,
+      "transcript": "Someone's last call, half the flag at the broken block.",
+      "ttsVoice": "en_US-joe-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -16.65,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 9.0,
+        "speedFactor": 0.9836,
+        "pitchSemitones": -0.758
+      }
+    },
+    {
+      "round": 10,
+      "audioFile": "round-10.opus",
+      "audioBytes": 6186,
+      "transcript": "Some of my skulls have to slide at the broken glass.",
+      "ttsVoice": "en_US-kristin-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -15.53,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 8.5,
+        "speedFactor": 1.0617,
+        "pitchSemitones": 0.919
+      }
+    }
+  ],
+  "reproducibility": {
+    "seed": 7030699540477774364,
+    "configHash": "19ebe4c429429f9d",
+    "configVersion": "1.0.0",
+    "ttsEngineVersion": "piper-or-wav",
+    "sttEngineVersion": "faster-whisper-or-mock",
+    "degradeEngineVersion": "ffmpeg-sox",
+    "solverCurve": {
+      "10": 0.2143,
+      "9": 0.5,
+      "8": 0.7857,
+      "7": 0.7857,
+      "6": 0.7857,
+      "5": 0.9285
+    },
+    "generatedAtUtc": "2026-12-06T17:29:01Z"
+  }
+}
