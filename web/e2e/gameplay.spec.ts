@@ -7,9 +7,16 @@ async function writeGuess(page: Page, text: string): Promise<void> {
   await page.keyboard.press("Enter");
 }
 
-// Every run plays on puzzle #2's day, whatever the real date is
+// Every run plays on puzzle #2's day, whatever the real date is, and sees only the launch days:
+// the nightly keeps adding real puzzles to public/puzzles/index.json
 test.beforeEach(async ({ page }) => {
   await page.clock.setFixedTime(new Date("2026-12-04T12:00:00Z"));
+  await page.route("**/puzzles/index.json", async (route) => {
+    const response = await route.fetch();
+    const index = (await response.json()) as { puzzles: { date: string }[] };
+    const puzzles = index.puzzles.filter((entry) => entry.date <= "2026-12-04");
+    await route.fulfill({ response, json: { ...index, puzzles } });
+  });
 });
 
 test.describe("Crossed Wires PC & Mobile end-to-end", () => {
@@ -17,6 +24,8 @@ test.describe("Crossed Wires PC & Mobile end-to-end", () => {
     page,
     context,
   }) => {
+    // A whole game plus an archive replay: ~11s locally, past the 30s default on slow CI runners
+    test.slow();
     await context.grantPermissions(["clipboard-read", "clipboard-write"]);
     await page.setViewportSize({ width: 1440, height: 900 });
 
