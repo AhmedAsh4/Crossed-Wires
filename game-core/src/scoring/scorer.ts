@@ -238,6 +238,19 @@ const SHORT_HOMOPHONE_GROUP: Record<string, string> = {};
   ["ant", "aunt"],
   ["our", "hour"],
   ["red", "read"],
+  // Longer true homophones whose sound codes are too short, or spellings too far apart, to match
+  ["write", "right", "rite"],
+  ["wear", "where", "ware"],
+  ["would", "wood"],
+  ["through", "threw"],
+  ["him", "hymn"],
+  ["knows", "nose"],
+  ["toe", "tow"],
+  ["way", "weigh"],
+  ["whale", "wail"],
+  ["dew", "due"],
+  ["suite", "sweet"],
+  ["yolk", "yoke"],
 ].forEach((group, idx) => {
   const tag = `hg_${idx}`;
   for (const w of group) {
@@ -431,7 +444,9 @@ export function wordsMatch(origNorm: string, guessNorm: string): MatchKind | nul
       const lcodes1 = [lp1, ls1].filter(Boolean);
       const lcodes2 = new Set([lp2, ls2].filter(Boolean));
       const lOverlap = lcodes1.filter((c) => lcodes2.has(c));
-      if (lOverlap.some((c) => codeMatches(c, origLemma, guessLemma))) return "phonetic";
+      // Long codes only: base forms are short, and 2-letter codes there join unrelated
+      // verbs (followed/fell become follow/fall, both FL)
+      if (lOverlap.some((c) => c.length >= 3)) return "phonetic";
     }
   }
 

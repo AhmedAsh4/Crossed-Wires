@@ -249,6 +249,19 @@ for _group_id, _words in enumerate(
         ("ant", "aunt"),
         ("our", "hour"),
         ("red", "read"),
+        # Longer true homophones whose sound codes are too short, or spellings too far apart
+        ("write", "right", "rite"),
+        ("wear", "where", "ware"),
+        ("would", "wood"),
+        ("through", "threw"),
+        ("him", "hymn"),
+        ("knows", "nose"),
+        ("toe", "tow"),
+        ("way", "weigh"),
+        ("whale", "wail"),
+        ("dew", "due"),
+        ("suite", "sweet"),
+        ("yolk", "yoke"),
     ]
 ):
     _tag = f"hg_{_group_id}"
@@ -429,7 +442,9 @@ def words_match(orig_norm: str, guess_norm: str) -> MatchKind | None:
             lcodes1 = {c for c in (lp1, ls1) if c}
             lcodes2 = {c for c in (lp2, ls2) if c}
             l_overlap = lcodes1 & lcodes2
-            if any(_code_matches(code, orig_lemma, guess_lemma) for code in l_overlap):
+            # Long codes only: base forms are short, and 2-letter codes there join unrelated
+            # verbs (followed/fell become follow/fall, both FL)
+            if any(len(code) >= 3 for code in l_overlap):
                 return "phonetic"
 
     # Near spellings of longer words: the raw words or their lemmas are at least 75% alike
