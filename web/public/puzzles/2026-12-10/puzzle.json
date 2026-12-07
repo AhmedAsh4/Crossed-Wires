@@ -1,0 +1,256 @@
+{
+  "id": "cw-2026-12-10",
+  "puzzleNumber": 8,
+  "date": "2026-12-10",
+  "category": "Market",
+  "originalSentence": "Fresh sweet peaches rolled across the market floor.",
+  "words": [
+    {
+      "index": 0,
+      "text": "Fresh",
+      "normalized": "fresh",
+      "isArticle": false
+    },
+    {
+      "index": 1,
+      "text": "sweet",
+      "normalized": "sweet",
+      "isArticle": false
+    },
+    {
+      "index": 2,
+      "text": "peaches",
+      "normalized": "peaches",
+      "isArticle": false
+    },
+    {
+      "index": 3,
+      "text": "rolled",
+      "normalized": "rolled",
+      "isArticle": false
+    },
+    {
+      "index": 4,
+      "text": "across",
+      "normalized": "across",
+      "isArticle": false
+    },
+    {
+      "index": 5,
+      "text": "the",
+      "normalized": "the",
+      "isArticle": true
+    },
+    {
+      "index": 6,
+      "text": "market",
+      "normalized": "market",
+      "isArticle": false
+    },
+    {
+      "index": 7,
+      "text": "floor.",
+      "normalized": "floor",
+      "isArticle": false
+    }
+  ],
+  "playableRounds": [
+    10,
+    9,
+    8,
+    7,
+    6,
+    5
+  ],
+  "cleanAudioFile": "clean.opus",
+  "playableAudioTotalBytes": 35598,
+  "rounds": [
+    {
+      "round": 1,
+      "audioFile": "round-01.opus",
+      "audioBytes": 6039,
+      "transcript": "fresh sweet peaches rolled across the market floor.",
+      "ttsVoice": "en_GB-alan-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -33.25,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 1.0482,
+        "pitchSemitones": -1.277
+      }
+    },
+    {
+      "round": 2,
+      "audioFile": "round-02.opus",
+      "audioBytes": 5478,
+      "transcript": "Fresh sweet peaches rolled across the market floor.",
+      "ttsVoice": "en_GB-alba-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -34.48,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 0.9846,
+        "pitchSemitones": 0.593
+      }
+    },
+    {
+      "round": 3,
+      "audioFile": "round-03.opus",
+      "audioBytes": 5325,
+      "transcript": "Fresh sweet peaches rolled across the market floor.",
+      "ttsVoice": "en_US-lessac-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -34.44,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 0.9663,
+        "pitchSemitones": -1.188
+      }
+    },
+    {
+      "round": 4,
+      "audioFile": "round-04.opus",
+      "audioBytes": 5280,
+      "transcript": "Fresh sweep peaches roll across the market floor.",
+      "ttsVoice": "en_US-joe-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -33.61,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 1.0678,
+        "pitchSemitones": -1.396
+      }
+    },
+    {
+      "round": 5,
+      "audioFile": "round-05.opus",
+      "audioBytes": 5072,
+      "transcript": "fresh sweep features roll across the market floor.",
+      "ttsVoice": "en_GB-cori-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -26.19,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 13.0,
+        "speedFactor": 1.0229,
+        "pitchSemitones": -0.71
+      }
+    },
+    {
+      "round": 6,
+      "audioFile": "round-06.opus",
+      "audioBytes": 6888,
+      "transcript": "fresh, sweet features roll across the market floor.",
+      "ttsVoice": "en_US-bryce-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -23.28,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 12.0,
+        "speedFactor": 1.0551,
+        "pitchSemitones": -1.136
+      }
+    },
+    {
+      "round": 7,
+      "audioFile": "round-07.opus",
+      "audioBytes": 6930,
+      "transcript": "Fresh, wheat features roll across the market floor.",
+      "ttsVoice": "en_US-amy-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -21.1,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 10.5,
+        "speedFactor": 1.0608,
+        "pitchSemitones": 0.692
+      }
+    },
+    {
+      "round": 8,
+      "audioFile": "round-08.opus",
+      "audioBytes": 6266,
+      "transcript": "fresh weed features roll across the market floor.",
+      "ttsVoice": "en_US-kristin-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -19.77,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 9.5,
+        "speedFactor": 1.0539,
+        "pitchSemitones": 1.352
+      }
+    },
+    {
+      "round": 9,
+      "audioFile": "round-09.opus",
+      "audioBytes": 5140,
+      "transcript": "Fresh Wee Features roll across the market floor.",
+      "ttsVoice": "en_US-hfc_male-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -17.19,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 9.0,
+        "speedFactor": 0.9593,
+        "pitchSemitones": -1.129
+      }
+    },
+    {
+      "round": 10,
+      "audioFile": "round-10.opus",
+      "audioBytes": 5302,
+      "transcript": "Freshweed features will across the market zone.",
+      "ttsVoice": "en_US-danny-low",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -16.1,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 8.5,
+        "speedFactor": 0.9436,
+        "pitchSemitones": 0.205
+      }
+    }
+  ],
+  "reproducibility": {
+    "seed": 13575389501022950162,
+    "configHash": "19ebe4c429429f9d",
+    "configVersion": "1.0.0",
+    "ttsEngineVersion": "piper-or-wav",
+    "sttEngineVersion": "faster-whisper-or-mock",
+    "degradeEngineVersion": "ffmpeg-sox",
+    "solverCurve": {
+      "10": 0.4285,
+      "9": 0.5715,
+      "8": 0.5714,
+      "7": 0.7857,
+      "6": 0.7857,
+      "5": 0.9285
+    },
+    "generatedAtUtc": "2026-12-07T22:14:29Z"
+  }
+}
