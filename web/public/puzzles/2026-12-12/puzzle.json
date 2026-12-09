@@ -1,0 +1,250 @@
+{
+  "id": "cw-2026-12-12",
+  "puzzleNumber": 10,
+  "date": "2026-12-12",
+  "category": "Kitchen",
+  "originalSentence": "She spilled cold milk over warm pancakes.",
+  "words": [
+    {
+      "index": 0,
+      "text": "She",
+      "normalized": "she",
+      "isArticle": false
+    },
+    {
+      "index": 1,
+      "text": "spilled",
+      "normalized": "spilled",
+      "isArticle": false
+    },
+    {
+      "index": 2,
+      "text": "cold",
+      "normalized": "cold",
+      "isArticle": false
+    },
+    {
+      "index": 3,
+      "text": "milk",
+      "normalized": "milk",
+      "isArticle": false
+    },
+    {
+      "index": 4,
+      "text": "over",
+      "normalized": "over",
+      "isArticle": false
+    },
+    {
+      "index": 5,
+      "text": "warm",
+      "normalized": "warm",
+      "isArticle": false
+    },
+    {
+      "index": 6,
+      "text": "pancakes.",
+      "normalized": "pancakes",
+      "isArticle": false
+    }
+  ],
+  "playableRounds": [
+    10,
+    9,
+    8,
+    7,
+    6,
+    5
+  ],
+  "cleanAudioFile": "clean.opus",
+  "playableAudioTotalBytes": 35000,
+  "rounds": [
+    {
+      "round": 1,
+      "audioFile": "round-01.opus",
+      "audioBytes": 4710,
+      "transcript": "She spilled cold milk over warm pancakes.",
+      "ttsVoice": "en_GB-cori-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -34.11,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 0.963,
+        "pitchSemitones": -0.339
+      }
+    },
+    {
+      "round": 2,
+      "audioFile": "round-02.opus",
+      "audioBytes": 5147,
+      "transcript": "She spilled cold milk over warm pancakes.",
+      "ttsVoice": "en_GB-alba-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -33.24,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 0.9951,
+        "pitchSemitones": 0.775
+      }
+    },
+    {
+      "round": 3,
+      "audioFile": "round-03.opus",
+      "audioBytes": 4266,
+      "transcript": "She spilled cold milk over warm pancakes.",
+      "ttsVoice": "en_US-lessac-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -34.54,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 1.0331,
+        "pitchSemitones": 0.798
+      }
+    },
+    {
+      "round": 4,
+      "audioFile": "round-04.opus",
+      "audioBytes": 5091,
+      "transcript": "she spilled cold milk over warm pancakes.",
+      "ttsVoice": "en_US-danny-low",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -33.35,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 1.0508,
+        "pitchSemitones": 1.336
+      }
+    },
+    {
+      "round": 5,
+      "audioFile": "round-05.opus",
+      "audioBytes": 5218,
+      "transcript": "She's filled cold milk over warm pancakes.",
+      "ttsVoice": "en_US-hfc_female-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -26.3,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 13.0,
+        "speedFactor": 1.0302,
+        "pitchSemitones": -0.21
+      }
+    },
+    {
+      "round": 6,
+      "audioFile": "round-06.opus",
+      "audioBytes": 7420,
+      "transcript": "She's filled cold milk over warm pancakes.",
+      "ttsVoice": "en_US-amy-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -23.55,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 12.0,
+        "speedFactor": 0.9922,
+        "pitchSemitones": 1.16
+      }
+    },
+    {
+      "round": 7,
+      "audioFile": "round-07.opus",
+      "audioBytes": 6511,
+      "transcript": "She's built cold milk over warm pancakes.",
+      "ttsVoice": "en_GB-alan-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -20.78,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 10.5,
+        "speedFactor": 0.9388,
+        "pitchSemitones": -0.253
+      }
+    },
+    {
+      "round": 8,
+      "audioFile": "round-08.opus",
+      "audioBytes": 6338,
+      "transcript": "She's built, called milk over one pig eggs.",
+      "ttsVoice": "en_US-bryce-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -19.51,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 9.5,
+        "speedFactor": 0.9357,
+        "pitchSemitones": -1.12
+      }
+    },
+    {
+      "round": 9,
+      "audioFile": "round-09.opus",
+      "audioBytes": 4965,
+      "transcript": "She's built called now called the one pig egg.",
+      "ttsVoice": "en_US-kathleen-low",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -16.2,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 9.0,
+        "speedFactor": 1.0251,
+        "pitchSemitones": 0.576
+      }
+    },
+    {
+      "round": 10,
+      "audioFile": "round-10.opus",
+      "audioBytes": 4548,
+      "transcript": "She's so calm now called the one figure.",
+      "ttsVoice": "en_US-joe-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -15.75,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 8.5,
+        "speedFactor": 1.0288,
+        "pitchSemitones": -1.376
+      }
+    }
+  ],
+  "reproducibility": {
+    "seed": 6237512314165539302,
+    "configHash": "19ebe4c429429f9d",
+    "configVersion": "1.0.0",
+    "ttsEngineVersion": "piper-or-wav",
+    "sttEngineVersion": "faster-whisper-or-mock",
+    "degradeEngineVersion": "ffmpeg-sox",
+    "solverCurve": {
+      "10": 0.2858,
+      "9": 0.2857,
+      "8": 0.6429,
+      "7": 0.7143,
+      "6": 0.8571,
+      "5": 0.7857
+    },
+    "generatedAtUtc": "2026-12-09T23:52:58Z"
+  }
+}
