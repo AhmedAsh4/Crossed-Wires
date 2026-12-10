@@ -67,7 +67,7 @@ export function HowToPlayDialog({
       </div>
 
       <p className="dialog-foot">
-        <a href="/privacy.html">Privacy</a>
+        <a href="privacy.html">Privacy</a>
         <a href={SUPPORT_URL} target="_blank" rel="noopener noreferrer">
           Support on Ko-fi
         </a>

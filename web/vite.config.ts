@@ -75,6 +75,7 @@ function pagesHeaders(statsUrl: string | undefined): Plugin {
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, __dirname, "VITE_");
   return {
+    base: "./",
     plugins: [react(), pagesHeaders(env.VITE_STATS_API_URL)],
     resolve: {
       alias: {

@@ -8,7 +8,7 @@ workers_dev = true
 
 [vars]
 # Pages origins allowed to post completions (comma-separated, no trailing slash)
-ALLOWED_ORIGINS = "https://crossed-wires.pages.dev"
+ALLOWED_ORIGINS = "https://crossed-wires.pages.dev,https://ahmedashraaff.dev"
 # D1 rows written per UTC day: sample 1 in 10 above 80%, stop above 95% (free: 100,000)
 WRITE_BUDGET_PER_DAY = "80000"
 
