@@ -1,0 +1,256 @@
+{
+  "id": "cw-2026-12-14",
+  "puzzleNumber": 12,
+  "date": "2026-12-14",
+  "category": "Office",
+  "originalSentence": "The printer jammed right before our team meeting.",
+  "words": [
+    {
+      "index": 0,
+      "text": "The",
+      "normalized": "the",
+      "isArticle": true
+    },
+    {
+      "index": 1,
+      "text": "printer",
+      "normalized": "printer",
+      "isArticle": false
+    },
+    {
+      "index": 2,
+      "text": "jammed",
+      "normalized": "jammed",
+      "isArticle": false
+    },
+    {
+      "index": 3,
+      "text": "right",
+      "normalized": "right",
+      "isArticle": false
+    },
+    {
+      "index": 4,
+      "text": "before",
+      "normalized": "before",
+      "isArticle": false
+    },
+    {
+      "index": 5,
+      "text": "our",
+      "normalized": "our",
+      "isArticle": false
+    },
+    {
+      "index": 6,
+      "text": "team",
+      "normalized": "team",
+      "isArticle": false
+    },
+    {
+      "index": 7,
+      "text": "meeting.",
+      "normalized": "meeting",
+      "isArticle": false
+    }
+  ],
+  "playableRounds": [
+    10,
+    9,
+    8,
+    7,
+    6,
+    5
+  ],
+  "cleanAudioFile": "clean.opus",
+  "playableAudioTotalBytes": 33542,
+  "rounds": [
+    {
+      "round": 1,
+      "audioFile": "round-01.opus",
+      "audioBytes": 4709,
+      "transcript": "the printer jammed right before our teen meeting.",
+      "ttsVoice": "en_US-hfc_male-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -33.41,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 1.0415,
+        "pitchSemitones": 1.059
+      }
+    },
+    {
+      "round": 2,
+      "audioFile": "round-02.opus",
+      "audioBytes": 4921,
+      "transcript": "the print your jammed right before our teen meeting.",
+      "ttsVoice": "en_US-kristin-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -34.02,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 0.9542,
+        "pitchSemitones": 1.159
+      }
+    },
+    {
+      "round": 3,
+      "audioFile": "round-03.opus",
+      "audioBytes": 7365,
+      "transcript": "the print you're jammed right before our teen meeting.",
+      "ttsVoice": "en_US-bryce-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -33.3,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 0.9437,
+        "pitchSemitones": 0.265
+      }
+    },
+    {
+      "round": 4,
+      "audioFile": "round-04.opus",
+      "audioBytes": 5442,
+      "transcript": "The print you're jammed right before our teen meeting.",
+      "ttsVoice": "en_US-hfc_female-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -34.6,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 0.9516,
+        "pitchSemitones": -0.816
+      }
+    },
+    {
+      "round": 5,
+      "audioFile": "round-05.opus",
+      "audioBytes": 5210,
+      "transcript": "the print you're jammed right before our team meeting.",
+      "ttsVoice": "en_US-kathleen-low",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -26.52,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 13.0,
+        "speedFactor": 0.9463,
+        "pitchSemitones": -0.826
+      }
+    },
+    {
+      "round": 6,
+      "audioFile": "round-06.opus",
+      "audioBytes": 4531,
+      "transcript": "The print your jammed right before I see anything.",
+      "ttsVoice": "en_GB-cori-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -24.79,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 12.0,
+        "speedFactor": 1.0623,
+        "pitchSemitones": -1.394
+      }
+    },
+    {
+      "round": 7,
+      "audioFile": "round-07.opus",
+      "audioBytes": 5106,
+      "transcript": "The printer jammed right before I see anything.",
+      "ttsVoice": "en_US-lessac-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -20.31,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 10.5,
+        "speedFactor": 0.9804,
+        "pitchSemitones": 0.409
+      }
+    },
+    {
+      "round": 8,
+      "audioFile": "round-08.opus",
+      "audioBytes": 5222,
+      "transcript": "The printer's jammed right before I see anything.",
+      "ttsVoice": "en_US-joe-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -18.31,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 9.5,
+        "speedFactor": 1.0206,
+        "pitchSemitones": 1.024
+      }
+    },
+    {
+      "round": 9,
+      "audioFile": "round-09.opus",
+      "audioBytes": 6309,
+      "transcript": "The printer is jammed right before our scene and a thing.",
+      "ttsVoice": "en_US-amy-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -17.59,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 9.0,
+        "speedFactor": 1.0371,
+        "pitchSemitones": 1.344
+      }
+    },
+    {
+      "round": 10,
+      "audioFile": "round-10.opus",
+      "audioBytes": 7164,
+      "transcript": "The printer is jammed right before our scene and a thing.",
+      "ttsVoice": "en_GB-alan-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -15.88,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 8.5,
+        "speedFactor": 0.9591,
+        "pitchSemitones": 1.049
+      }
+    }
+  ],
+  "reproducibility": {
+    "seed": 1463878558593394457,
+    "configHash": "19ebe4c429429f9d",
+    "configVersion": "1.0.0",
+    "ttsEngineVersion": "piper-or-wav",
+    "sttEngineVersion": "faster-whisper-or-mock",
+    "degradeEngineVersion": "ffmpeg-sox",
+    "solverCurve": {
+      "10": 0.4286,
+      "9": 0.5,
+      "8": 0.5,
+      "7": 0.5,
+      "6": 0.8572,
+      "5": 1.0
+    },
+    "generatedAtUtc": "2026-12-11T01:54:36Z"
+  }
+}

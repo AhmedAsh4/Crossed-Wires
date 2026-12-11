@@ -1,0 +1,256 @@
+{
+  "id": "cw-2026-12-15",
+  "puzzleNumber": 13,
+  "date": "2026-12-15",
+  "category": "Garden",
+  "originalSentence": "Fresh green beans climbed up the wooden ladder.",
+  "words": [
+    {
+      "index": 0,
+      "text": "Fresh",
+      "normalized": "fresh",
+      "isArticle": false
+    },
+    {
+      "index": 1,
+      "text": "green",
+      "normalized": "green",
+      "isArticle": false
+    },
+    {
+      "index": 2,
+      "text": "beans",
+      "normalized": "beans",
+      "isArticle": false
+    },
+    {
+      "index": 3,
+      "text": "climbed",
+      "normalized": "climbed",
+      "isArticle": false
+    },
+    {
+      "index": 4,
+      "text": "up",
+      "normalized": "up",
+      "isArticle": false
+    },
+    {
+      "index": 5,
+      "text": "the",
+      "normalized": "the",
+      "isArticle": true
+    },
+    {
+      "index": 6,
+      "text": "wooden",
+      "normalized": "wooden",
+      "isArticle": false
+    },
+    {
+      "index": 7,
+      "text": "ladder.",
+      "normalized": "ladder",
+      "isArticle": false
+    }
+  ],
+  "playableRounds": [
+    10,
+    9,
+    8,
+    7,
+    6,
+    5
+  ],
+  "cleanAudioFile": "clean.opus",
+  "playableAudioTotalBytes": 31639,
+  "rounds": [
+    {
+      "round": 1,
+      "audioFile": "round-01.opus",
+      "audioBytes": 4705,
+      "transcript": "fresh green beans climbed up the wooden ladder.",
+      "ttsVoice": "en_US-lessac-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -33.46,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 1.0544,
+        "pitchSemitones": -1.323
+      }
+    },
+    {
+      "round": 2,
+      "audioFile": "round-02.opus",
+      "audioBytes": 4625,
+      "transcript": "fresh green beans climbed up the wooden ladder.",
+      "ttsVoice": "en_GB-cori-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -33.91,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 0.978,
+        "pitchSemitones": 0.057
+      }
+    },
+    {
+      "round": 3,
+      "audioFile": "round-03.opus",
+      "audioBytes": 4977,
+      "transcript": "Fresh green beans climbed up the wooden ladder.",
+      "ttsVoice": "en_GB-alba-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -33.61,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 0.959,
+        "pitchSemitones": -0.605
+      }
+    },
+    {
+      "round": 4,
+      "audioFile": "round-04.opus",
+      "audioBytes": 6489,
+      "transcript": "Fresh green beans climbed up the wooden ladder.",
+      "ttsVoice": "en_US-amy-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -33.8,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 0.9858,
+        "pitchSemitones": 1.409
+      }
+    },
+    {
+      "round": 5,
+      "audioFile": "round-05.opus",
+      "audioBytes": 5098,
+      "transcript": "fresh green being climbed up the wooden ladder.",
+      "ttsVoice": "en_US-hfc_male-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -25.64,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 13.0,
+        "speedFactor": 1.025,
+        "pitchSemitones": 1.231
+      }
+    },
+    {
+      "round": 6,
+      "audioFile": "round-06.opus",
+      "audioBytes": 4983,
+      "transcript": "fresh green being climbed up the wooden ladder.",
+      "ttsVoice": "en_US-danny-low",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -23.59,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 12.0,
+        "speedFactor": 0.9715,
+        "pitchSemitones": 1.405
+      }
+    },
+    {
+      "round": 7,
+      "audioFile": "round-07.opus",
+      "audioBytes": 4760,
+      "transcript": "fresh green being climbed up with wooden ladder.",
+      "ttsVoice": "en_US-joe-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -21.02,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 10.5,
+        "speedFactor": 1.0271,
+        "pitchSemitones": 0.097
+      }
+    },
+    {
+      "round": 8,
+      "audioFile": "round-08.opus",
+      "audioBytes": 5577,
+      "transcript": "fresh green being climbed up with wooden matter.",
+      "ttsVoice": "en_US-kristin-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -18.94,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 9.5,
+        "speedFactor": 0.9579,
+        "pitchSemitones": 0.636
+      }
+    },
+    {
+      "round": 9,
+      "audioFile": "round-09.opus",
+      "audioBytes": 5556,
+      "transcript": "Fresh green being climbed up with wooden mander.",
+      "ttsVoice": "en_US-kathleen-low",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -17.77,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 9.0,
+        "speedFactor": 0.9505,
+        "pitchSemitones": 1.154
+      }
+    },
+    {
+      "round": 10,
+      "audioFile": "round-10.opus",
+      "audioBytes": 5665,
+      "transcript": "Fresh Queen being tied up with wooden banser.",
+      "ttsVoice": "en_GB-alan-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -14.75,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 8.5,
+        "speedFactor": 0.9956,
+        "pitchSemitones": -1.135
+      }
+    }
+  ],
+  "reproducibility": {
+    "seed": 1662847353878737109,
+    "configHash": "19ebe4c429429f9d",
+    "configVersion": "1.0.0",
+    "ttsEngineVersion": "piper-or-wav",
+    "sttEngineVersion": "faster-whisper-or-mock",
+    "degradeEngineVersion": "ffmpeg-sox",
+    "solverCurve": {
+      "10": 0.4286,
+      "9": 0.6429,
+      "8": 0.5714,
+      "7": 0.5714,
+      "6": 0.7143,
+      "5": 0.9285
+    },
+    "generatedAtUtc": "2026-12-11T01:54:36Z"
+  }
+}
