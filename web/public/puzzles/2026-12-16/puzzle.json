@@ -1,0 +1,256 @@
+{
+  "id": "cw-2026-12-16",
+  "puzzleNumber": 14,
+  "date": "2026-12-16",
+  "category": "Kitchen",
+  "originalSentence": "The baker forgot sugar in today's apple pie.",
+  "words": [
+    {
+      "index": 0,
+      "text": "The",
+      "normalized": "the",
+      "isArticle": true
+    },
+    {
+      "index": 1,
+      "text": "baker",
+      "normalized": "baker",
+      "isArticle": false
+    },
+    {
+      "index": 2,
+      "text": "forgot",
+      "normalized": "forgot",
+      "isArticle": false
+    },
+    {
+      "index": 3,
+      "text": "sugar",
+      "normalized": "sugar",
+      "isArticle": false
+    },
+    {
+      "index": 4,
+      "text": "in",
+      "normalized": "in",
+      "isArticle": false
+    },
+    {
+      "index": 5,
+      "text": "today's",
+      "normalized": "todays",
+      "isArticle": false
+    },
+    {
+      "index": 6,
+      "text": "apple",
+      "normalized": "apple",
+      "isArticle": false
+    },
+    {
+      "index": 7,
+      "text": "pie.",
+      "normalized": "pie",
+      "isArticle": false
+    }
+  ],
+  "playableRounds": [
+    10,
+    9,
+    8,
+    7,
+    6,
+    5
+  ],
+  "cleanAudioFile": "clean.opus",
+  "playableAudioTotalBytes": 31804,
+  "rounds": [
+    {
+      "round": 1,
+      "audioFile": "round-01.opus",
+      "audioBytes": 4975,
+      "transcript": "The Baker forgot sugar in today's apple pie.",
+      "ttsVoice": "en_US-hfc_female-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -34.74,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 1.0095,
+        "pitchSemitones": 0.842
+      }
+    },
+    {
+      "round": 2,
+      "audioFile": "round-02.opus",
+      "audioBytes": 5342,
+      "transcript": "The baker forgot sugar in today's apple pie.",
+      "ttsVoice": "en_US-hfc_male-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -34.6,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 0.9494,
+        "pitchSemitones": 1.023
+      }
+    },
+    {
+      "round": 3,
+      "audioFile": "round-03.opus",
+      "audioBytes": 6240,
+      "transcript": "The baker forgot sugar in today's apple pie.",
+      "ttsVoice": "en_US-bryce-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -34.69,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 0.9854,
+        "pitchSemitones": -0.802
+      }
+    },
+    {
+      "round": 4,
+      "audioFile": "round-04.opus",
+      "audioBytes": 6768,
+      "transcript": "The baker forgot sugar in today's apple pie.",
+      "ttsVoice": "en_US-amy-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -33.55,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 0.9454,
+        "pitchSemitones": 1.127
+      }
+    },
+    {
+      "round": 5,
+      "audioFile": "round-05.opus",
+      "audioBytes": 4527,
+      "transcript": "The Baker forgot sugar in today's apple pie.",
+      "ttsVoice": "en_US-lessac-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -26.64,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 13.0,
+        "speedFactor": 1.0313,
+        "pitchSemitones": -0.454
+      }
+    },
+    {
+      "round": 6,
+      "audioFile": "round-06.opus",
+      "audioBytes": 4844,
+      "transcript": "The baker forgot sugar in today's apple pie.",
+      "ttsVoice": "en_US-kathleen-low",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -24.35,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 12.0,
+        "speedFactor": 0.9809,
+        "pitchSemitones": 0.325
+      }
+    },
+    {
+      "round": 7,
+      "audioFile": "round-07.opus",
+      "audioBytes": 5333,
+      "transcript": "The Bakers forgot sugar in today's apple pie.",
+      "ttsVoice": "en_US-kristin-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -20.31,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 10.5,
+        "speedFactor": 0.9316,
+        "pitchSemitones": -1.424
+      }
+    },
+    {
+      "round": 8,
+      "audioFile": "round-08.opus",
+      "audioBytes": 6138,
+      "transcript": "The vacus forgot sugar in today's apple pie.",
+      "ttsVoice": "en_GB-alan-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -18.81,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 9.5,
+        "speedFactor": 0.9784,
+        "pitchSemitones": 0.072
+      }
+    },
+    {
+      "round": 9,
+      "audioFile": "round-09.opus",
+      "audioBytes": 4667,
+      "transcript": "The fact is, to God's sugar in today's upper pie.",
+      "ttsVoice": "en_GB-cori-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -17.43,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 9.0,
+        "speedFactor": 1.0243,
+        "pitchSemitones": 0.964
+      }
+    },
+    {
+      "round": 10,
+      "audioFile": "round-10.opus",
+      "audioBytes": 6295,
+      "transcript": "The fact is, we got sugar into these upper pipes.",
+      "ttsVoice": "en_GB-alba-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -15.03,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 8.5,
+        "speedFactor": 0.9871,
+        "pitchSemitones": 0.296
+      }
+    }
+  ],
+  "reproducibility": {
+    "seed": 10810806211242441201,
+    "configHash": "19ebe4c429429f9d",
+    "configVersion": "1.0.0",
+    "ttsEngineVersion": "piper-or-wav",
+    "sttEngineVersion": "faster-whisper-or-mock",
+    "degradeEngineVersion": "ffmpeg-sox",
+    "solverCurve": {
+      "10": 0.2143,
+      "9": 0.5,
+      "8": 0.6428,
+      "7": 0.7143,
+      "6": 0.9285,
+      "5": 1.0
+    },
+    "generatedAtUtc": "2026-12-12T01:52:07Z"
+  }
+}
