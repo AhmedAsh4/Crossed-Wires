@@ -1,0 +1,256 @@
+{
+  "id": "cw-2026-12-17",
+  "puzzleNumber": 15,
+  "date": "2026-12-17",
+  "category": "Office",
+  "originalSentence": "A loose folder slid under the locked cabinet.",
+  "words": [
+    {
+      "index": 0,
+      "text": "A",
+      "normalized": "a",
+      "isArticle": true
+    },
+    {
+      "index": 1,
+      "text": "loose",
+      "normalized": "loose",
+      "isArticle": false
+    },
+    {
+      "index": 2,
+      "text": "folder",
+      "normalized": "folder",
+      "isArticle": false
+    },
+    {
+      "index": 3,
+      "text": "slid",
+      "normalized": "slid",
+      "isArticle": false
+    },
+    {
+      "index": 4,
+      "text": "under",
+      "normalized": "under",
+      "isArticle": false
+    },
+    {
+      "index": 5,
+      "text": "the",
+      "normalized": "the",
+      "isArticle": true
+    },
+    {
+      "index": 6,
+      "text": "locked",
+      "normalized": "locked",
+      "isArticle": false
+    },
+    {
+      "index": 7,
+      "text": "cabinet.",
+      "normalized": "cabinet",
+      "isArticle": false
+    }
+  ],
+  "playableRounds": [
+    10,
+    9,
+    8,
+    7,
+    6,
+    5
+  ],
+  "cleanAudioFile": "clean.opus",
+  "playableAudioTotalBytes": 31130,
+  "rounds": [
+    {
+      "round": 1,
+      "audioFile": "round-01.opus",
+      "audioBytes": 5484,
+      "transcript": "A loose folder slid under the locked cabinet.",
+      "ttsVoice": "en_US-hfc_female-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -34.75,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 0.9565,
+        "pitchSemitones": -0.252
+      }
+    },
+    {
+      "round": 2,
+      "audioFile": "round-02.opus",
+      "audioBytes": 5137,
+      "transcript": "A loose fold is laid under the locked cabinet.",
+      "ttsVoice": "en_GB-cori-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -34.68,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 0.9342,
+        "pitchSemitones": -0.879
+      }
+    },
+    {
+      "round": 3,
+      "audioFile": "round-03.opus",
+      "audioBytes": 4690,
+      "transcript": "A loose fold is laid under the locked cabinet.",
+      "ttsVoice": "en_US-lessac-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -33.91,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 0.9685,
+        "pitchSemitones": 0.31
+      }
+    },
+    {
+      "round": 4,
+      "audioFile": "round-04.opus",
+      "audioBytes": 5812,
+      "transcript": "A loose fold is laid under the locked cabinet.",
+      "ttsVoice": "en_GB-alan-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -33.93,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 1.0687,
+        "pitchSemitones": 1.078
+      }
+    },
+    {
+      "round": 5,
+      "audioFile": "round-05.opus",
+      "audioBytes": 4496,
+      "transcript": "a loose fold is laid under the lock cabinet.",
+      "ttsVoice": "en_US-joe-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -26.58,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 13.0,
+        "speedFactor": 1.067,
+        "pitchSemitones": 0.681
+      }
+    },
+    {
+      "round": 6,
+      "audioFile": "round-06.opus",
+      "audioBytes": 5828,
+      "transcript": "a loose fold is laid under the walk cabinet.",
+      "ttsVoice": "en_US-bryce-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -23.45,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 12.0,
+        "speedFactor": 1.0435,
+        "pitchSemitones": -0.504
+      }
+    },
+    {
+      "round": 7,
+      "audioFile": "round-07.opus",
+      "audioBytes": 4387,
+      "transcript": "at least fold this blade under the wall cabinet.",
+      "ttsVoice": "en_US-kathleen-low",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -21.01,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 10.5,
+        "speedFactor": 1.016,
+        "pitchSemitones": -1.206
+      }
+    },
+    {
+      "round": 8,
+      "audioFile": "round-08.opus",
+      "audioBytes": 5511,
+      "transcript": "At least for this late under the wall cabinet.",
+      "ttsVoice": "en_GB-alba-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -18.24,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 9.5,
+        "speedFactor": 0.991,
+        "pitchSemitones": 0.704
+      }
+    },
+    {
+      "round": 9,
+      "audioFile": "round-09.opus",
+      "audioBytes": 5005,
+      "transcript": "at least for this late under the wall cabinets.",
+      "ttsVoice": "en_US-hfc_male-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -16.66,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 9.0,
+        "speedFactor": 0.9954,
+        "pitchSemitones": -0.498
+      }
+    },
+    {
+      "round": 10,
+      "audioFile": "round-10.opus",
+      "audioBytes": 5903,
+      "transcript": "at least because late under the wall cabinets.",
+      "ttsVoice": "en_US-kristin-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -15.6,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 8.5,
+        "speedFactor": 0.9717,
+        "pitchSemitones": -1.373
+      }
+    }
+  ],
+  "reproducibility": {
+    "seed": 2615395332561909827,
+    "configHash": "19ebe4c429429f9d",
+    "configVersion": "1.0.0",
+    "ttsEngineVersion": "piper-or-wav",
+    "sttEngineVersion": "faster-whisper-or-mock",
+    "degradeEngineVersion": "ffmpeg-sox",
+    "solverCurve": {
+      "10": 0.25,
+      "9": 0.3333,
+      "8": 0.25,
+      "7": 0.3333,
+      "6": 0.5,
+      "5": 0.5834
+    },
+    "generatedAtUtc": "2026-12-13T00:25:06Z"
+  }
+}
