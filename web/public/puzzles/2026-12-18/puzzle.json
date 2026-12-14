@@ -1,0 +1,256 @@
+{
+  "id": "cw-2026-12-18",
+  "puzzleNumber": 16,
+  "date": "2026-12-18",
+  "category": "Garden",
+  "originalSentence": "Six tall sunflowers leaned toward the garden gate.",
+  "words": [
+    {
+      "index": 0,
+      "text": "Six",
+      "normalized": "six",
+      "isArticle": false
+    },
+    {
+      "index": 1,
+      "text": "tall",
+      "normalized": "tall",
+      "isArticle": false
+    },
+    {
+      "index": 2,
+      "text": "sunflowers",
+      "normalized": "sunflowers",
+      "isArticle": false
+    },
+    {
+      "index": 3,
+      "text": "leaned",
+      "normalized": "leaned",
+      "isArticle": false
+    },
+    {
+      "index": 4,
+      "text": "toward",
+      "normalized": "toward",
+      "isArticle": false
+    },
+    {
+      "index": 5,
+      "text": "the",
+      "normalized": "the",
+      "isArticle": true
+    },
+    {
+      "index": 6,
+      "text": "garden",
+      "normalized": "garden",
+      "isArticle": false
+    },
+    {
+      "index": 7,
+      "text": "gate.",
+      "normalized": "gate",
+      "isArticle": false
+    }
+  ],
+  "playableRounds": [
+    10,
+    9,
+    8,
+    7,
+    6,
+    5
+  ],
+  "cleanAudioFile": "clean.opus",
+  "playableAudioTotalBytes": 36621,
+  "rounds": [
+    {
+      "round": 1,
+      "audioFile": "round-01.opus",
+      "audioBytes": 7182,
+      "transcript": "Six tall sunflowers leaned toward the garden gate.",
+      "ttsVoice": "en_US-amy-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -34.27,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 0.9758,
+        "pitchSemitones": -1.19
+      }
+    },
+    {
+      "round": 2,
+      "audioFile": "round-02.opus",
+      "audioBytes": 5678,
+      "transcript": "six tall sunflowers leans toward the garden gate.",
+      "ttsVoice": "en_US-hfc_male-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -34.79,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 0.9785,
+        "pitchSemitones": 0.216
+      }
+    },
+    {
+      "round": 3,
+      "audioFile": "round-03.opus",
+      "audioBytes": 5955,
+      "transcript": "Sixth Hall Sunflowers leans toward the Garden Gate.",
+      "ttsVoice": "en_US-kathleen-low",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -34.34,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 0.9461,
+        "pitchSemitones": -0.057
+      }
+    },
+    {
+      "round": 4,
+      "audioFile": "round-04.opus",
+      "audioBytes": 5705,
+      "transcript": "Sixth hole Sunfos leans toward the Garden Gate.",
+      "ttsVoice": "en_US-kristin-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -33.89,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 1.0091,
+        "pitchSemitones": 1.12
+      }
+    },
+    {
+      "round": 5,
+      "audioFile": "round-05.opus",
+      "audioBytes": 5327,
+      "transcript": "6th hole thumbs was leaned toward the garden gate.",
+      "ttsVoice": "en_US-hfc_female-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -25.95,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 13.0,
+        "speedFactor": 1.029,
+        "pitchSemitones": -1.165
+      }
+    },
+    {
+      "round": 6,
+      "audioFile": "round-06.opus",
+      "audioBytes": 6193,
+      "transcript": "Sixth hold thumbs was leaned towards the garden gate.",
+      "ttsVoice": "en_US-danny-low",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -23.49,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 12.0,
+        "speedFactor": 0.9338,
+        "pitchSemitones": 0.822
+      }
+    },
+    {
+      "round": 7,
+      "audioFile": "round-07.opus",
+      "audioBytes": 5545,
+      "transcript": "6th hold comes with lean towards the garden gate.",
+      "ttsVoice": "en_GB-alba-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -21.29,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 10.5,
+        "speedFactor": 1.0019,
+        "pitchSemitones": 0.417
+      }
+    },
+    {
+      "round": 8,
+      "audioFile": "round-08.opus",
+      "audioBytes": 6885,
+      "transcript": "Six-fold comes with lean towards the garden gate.",
+      "ttsVoice": "en_GB-alan-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -18.22,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 9.5,
+        "speedFactor": 0.9643,
+        "pitchSemitones": -1.154
+      }
+    },
+    {
+      "round": 9,
+      "audioFile": "round-09.opus",
+      "audioBytes": 4710,
+      "transcript": "Sixfold comes with Lean towards Garden Base.",
+      "ttsVoice": "en_GB-cori-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -16.78,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 9.0,
+        "speedFactor": 1.0676,
+        "pitchSemitones": -0.819
+      }
+    },
+    {
+      "round": 10,
+      "audioFile": "round-10.opus",
+      "audioBytes": 7961,
+      "transcript": "This fold comes with lean towards certain base.",
+      "ttsVoice": "en_US-bryce-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -15.46,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 8.5,
+        "speedFactor": 0.9856,
+        "pitchSemitones": 0.089
+      }
+    }
+  ],
+  "reproducibility": {
+    "seed": 12269240144072125220,
+    "configHash": "19ebe4c429429f9d",
+    "configVersion": "1.0.0",
+    "ttsEngineVersion": "piper-or-wav",
+    "sttEngineVersion": "faster-whisper-or-mock",
+    "degradeEngineVersion": "ffmpeg-sox",
+    "solverCurve": {
+      "10": 0.4285,
+      "9": 0.2857,
+      "8": 0.5714,
+      "7": 0.5714,
+      "6": 0.6429,
+      "5": 0.6429
+    },
+    "generatedAtUtc": "2026-12-14T00:08:19Z"
+  }
+}
