@@ -1,0 +1,250 @@
+{
+  "id": "cw-2026-12-19",
+  "puzzleNumber": 17,
+  "date": "2026-12-19",
+  "category": "Music",
+  "originalSentence": "Four brass bells chimed loudly after midnight.",
+  "words": [
+    {
+      "index": 0,
+      "text": "Four",
+      "normalized": "four",
+      "isArticle": false
+    },
+    {
+      "index": 1,
+      "text": "brass",
+      "normalized": "brass",
+      "isArticle": false
+    },
+    {
+      "index": 2,
+      "text": "bells",
+      "normalized": "bells",
+      "isArticle": false
+    },
+    {
+      "index": 3,
+      "text": "chimed",
+      "normalized": "chimed",
+      "isArticle": false
+    },
+    {
+      "index": 4,
+      "text": "loudly",
+      "normalized": "loudly",
+      "isArticle": false
+    },
+    {
+      "index": 5,
+      "text": "after",
+      "normalized": "after",
+      "isArticle": false
+    },
+    {
+      "index": 6,
+      "text": "midnight.",
+      "normalized": "midnight",
+      "isArticle": false
+    }
+  ],
+  "playableRounds": [
+    10,
+    9,
+    8,
+    7,
+    6,
+    5
+  ],
+  "cleanAudioFile": "clean.opus",
+  "playableAudioTotalBytes": 34637,
+  "rounds": [
+    {
+      "round": 1,
+      "audioFile": "round-01.opus",
+      "audioBytes": 4777,
+      "transcript": "for brass bells chimed loudly after midnight.",
+      "ttsVoice": "en_US-kathleen-low",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -33.94,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 1.0354,
+        "pitchSemitones": -0.539
+      }
+    },
+    {
+      "round": 2,
+      "audioFile": "round-02.opus",
+      "audioBytes": 4931,
+      "transcript": "for brass bells, chime loudly after midnight.",
+      "ttsVoice": "en_US-danny-low",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -34.45,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 1.0003,
+        "pitchSemitones": -0.613
+      }
+    },
+    {
+      "round": 3,
+      "audioFile": "round-03.opus",
+      "audioBytes": 5684,
+      "transcript": "for brass bells, chime loudly after midnight.",
+      "ttsVoice": "en_US-joe-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -34.21,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 0.9972,
+        "pitchSemitones": 1.454
+      }
+    },
+    {
+      "round": 4,
+      "audioFile": "round-04.opus",
+      "audioBytes": 5702,
+      "transcript": "For breath bells, chime loudly after midnight.",
+      "ttsVoice": "en_GB-alba-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -34.74,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 0.9696,
+        "pitchSemitones": -1.177
+      }
+    },
+    {
+      "round": 5,
+      "audioFile": "round-05.opus",
+      "audioBytes": 5274,
+      "transcript": "For Breath Bell, chime loudly after midnight.",
+      "ttsVoice": "en_GB-cori-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -26.1,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 13.0,
+        "speedFactor": 1.0202,
+        "pitchSemitones": -0.844
+      }
+    },
+    {
+      "round": 6,
+      "audioFile": "round-06.opus",
+      "audioBytes": 5188,
+      "transcript": "for Breath Bell, China Lodley after midnight.",
+      "ttsVoice": "en_US-kristin-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -23.95,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 12.0,
+        "speedFactor": 1.026,
+        "pitchSemitones": 0.608
+      }
+    },
+    {
+      "round": 7,
+      "audioFile": "round-07.opus",
+      "audioBytes": 6785,
+      "transcript": "For Breath Bo, China Lodley after midnight.",
+      "ttsVoice": "en_US-amy-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -21.2,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 10.5,
+        "speedFactor": 0.9985,
+        "pitchSemitones": 1.397
+      }
+    },
+    {
+      "round": 8,
+      "audioFile": "round-08.opus",
+      "audioBytes": 5758,
+      "transcript": "for breathboat China Lodley after midnight.",
+      "ttsVoice": "en_US-hfc_male-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -19.56,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 9.5,
+        "speedFactor": 1.0038,
+        "pitchSemitones": -1.161
+      }
+    },
+    {
+      "round": 9,
+      "audioFile": "round-09.opus",
+      "audioBytes": 5443,
+      "transcript": "or breath with China, logically after midnight.",
+      "ttsVoice": "en_GB-alan-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -17.68,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 9.0,
+        "speedFactor": 0.9621,
+        "pitchSemitones": 0.776
+      }
+    },
+    {
+      "round": 10,
+      "audioFile": "round-10.opus",
+      "audioBytes": 6189,
+      "transcript": "or breath with China logically after midnight.",
+      "ttsVoice": "en_US-bryce-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -14.85,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 8.5,
+        "speedFactor": 1.0507,
+        "pitchSemitones": -1.164
+      }
+    }
+  ],
+  "reproducibility": {
+    "seed": 7477950502160587079,
+    "configHash": "19ebe4c429429f9d",
+    "configVersion": "1.0.0",
+    "ttsEngineVersion": "piper-or-wav",
+    "sttEngineVersion": "faster-whisper-or-mock",
+    "degradeEngineVersion": "ffmpeg-sox",
+    "solverCurve": {
+      "10": 0.2857,
+      "9": 0.4286,
+      "8": 0.4286,
+      "7": 0.5,
+      "6": 0.7143,
+      "5": 0.6429
+    },
+    "generatedAtUtc": "2026-12-15T05:28:02Z"
+  }
+}
