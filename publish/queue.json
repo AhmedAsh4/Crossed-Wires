@@ -1,5 +1,5 @@
 {
-  "updatedAtUtc": "2026-12-15T05:28:07Z",
+  "updatedAtUtc": "2026-12-16T04:05:20Z",
   "targetCurve": {
     "10": 0.32,
     "9": 0.44,
@@ -12,16 +12,10 @@
   "bufferDays": 7,
   "activeQueue": [
     {
-      "date": "2026-12-15",
-      "puzzleNumber": 13,
-      "puzzlePath": "puzzles/2026-12-15/puzzle.json",
-      "status": "published"
-    },
-    {
       "date": "2026-12-16",
       "puzzleNumber": 14,
       "puzzlePath": "puzzles/2026-12-16/puzzle.json",
-      "status": "queued"
+      "status": "published"
     },
     {
       "date": "2026-12-17",
@@ -39,6 +33,18 @@
       "date": "2026-12-19",
       "puzzleNumber": 17,
       "puzzlePath": "puzzles/2026-12-19/puzzle.json",
+      "status": "queued"
+    },
+    {
+      "date": "2026-12-20",
+      "puzzleNumber": 18,
+      "puzzlePath": "puzzles/2026-12-20/puzzle.json",
+      "status": "queued"
+    },
+    {
+      "date": "2026-12-21",
+      "puzzleNumber": 19,
+      "puzzlePath": "puzzles/2026-12-21/puzzle.json",
       "status": "queued"
     }
   ],
@@ -102,6 +108,11 @@
       "date": "2026-12-14",
       "puzzleNumber": 12,
       "puzzlePath": "puzzles/2026-12-14/puzzle.json"
+    },
+    {
+      "date": "2026-12-15",
+      "puzzleNumber": 13,
+      "puzzlePath": "puzzles/2026-12-15/puzzle.json"
     }
   ],
   "vetoed": []

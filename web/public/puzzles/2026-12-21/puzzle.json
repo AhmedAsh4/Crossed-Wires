@@ -1,0 +1,256 @@
+{
+  "id": "cw-2026-12-21",
+  "puzzleNumber": 19,
+  "date": "2026-12-21",
+  "category": "Beach",
+  "originalSentence": "A clever crab carried off one blue sandal.",
+  "words": [
+    {
+      "index": 0,
+      "text": "A",
+      "normalized": "a",
+      "isArticle": true
+    },
+    {
+      "index": 1,
+      "text": "clever",
+      "normalized": "clever",
+      "isArticle": false
+    },
+    {
+      "index": 2,
+      "text": "crab",
+      "normalized": "crab",
+      "isArticle": false
+    },
+    {
+      "index": 3,
+      "text": "carried",
+      "normalized": "carried",
+      "isArticle": false
+    },
+    {
+      "index": 4,
+      "text": "off",
+      "normalized": "off",
+      "isArticle": false
+    },
+    {
+      "index": 5,
+      "text": "one",
+      "normalized": "one",
+      "isArticle": false
+    },
+    {
+      "index": 6,
+      "text": "blue",
+      "normalized": "blue",
+      "isArticle": false
+    },
+    {
+      "index": 7,
+      "text": "sandal.",
+      "normalized": "sandal",
+      "isArticle": false
+    }
+  ],
+  "playableRounds": [
+    10,
+    9,
+    8,
+    7,
+    6,
+    5
+  ],
+  "cleanAudioFile": "clean.opus",
+  "playableAudioTotalBytes": 35432,
+  "rounds": [
+    {
+      "round": 1,
+      "audioFile": "round-01.opus",
+      "audioBytes": 5180,
+      "transcript": "A clever crab carried off one blue sandal.",
+      "ttsVoice": "en_US-hfc_male-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -34.68,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 0.9855,
+        "pitchSemitones": 1.309
+      }
+    },
+    {
+      "round": 2,
+      "audioFile": "round-02.opus",
+      "audioBytes": 5282,
+      "transcript": "The clever crab carried off one blue sandal.",
+      "ttsVoice": "en_US-kristin-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -34.8,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 0.9464,
+        "pitchSemitones": -0.72
+      }
+    },
+    {
+      "round": 3,
+      "audioFile": "round-03.opus",
+      "audioBytes": 4329,
+      "transcript": "The clever crab carried off one blue sandal.",
+      "ttsVoice": "en_US-lessac-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -33.72,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 1.0245,
+        "pitchSemitones": 1.003
+      }
+    },
+    {
+      "round": 4,
+      "audioFile": "round-04.opus",
+      "audioBytes": 5068,
+      "transcript": "The clever crab carried off one blue sandal.",
+      "ttsVoice": "en_US-hfc_female-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -33.92,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 1.0623,
+        "pitchSemitones": -0.329
+      }
+    },
+    {
+      "round": 5,
+      "audioFile": "round-05.opus",
+      "audioBytes": 6338,
+      "transcript": "The clever crab carried off one blue fandal.",
+      "ttsVoice": "en_US-amy-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -25.76,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 13.0,
+        "speedFactor": 0.9356,
+        "pitchSemitones": -0.426
+      }
+    },
+    {
+      "round": 6,
+      "audioFile": "round-06.opus",
+      "audioBytes": 4629,
+      "transcript": "The clever crab carried off one blue fangle.",
+      "ttsVoice": "en_GB-cori-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -23.69,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 12.0,
+        "speedFactor": 1.0289,
+        "pitchSemitones": -0.463
+      }
+    },
+    {
+      "round": 7,
+      "audioFile": "round-07.opus",
+      "audioBytes": 5996,
+      "transcript": "The CleverCraft Carried Off 1 Blue Fankles.",
+      "ttsVoice": "en_US-joe-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -20.28,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 10.5,
+        "speedFactor": 0.9569,
+        "pitchSemitones": 0.887
+      }
+    },
+    {
+      "round": 8,
+      "audioFile": "round-08.opus",
+      "audioBytes": 5737,
+      "transcript": "The clever craft carries off one blue fine course.",
+      "ttsVoice": "en_GB-alba-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -19.61,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 9.5,
+        "speedFactor": 1.0459,
+        "pitchSemitones": -1.1
+      }
+    },
+    {
+      "round": 9,
+      "audioFile": "round-09.opus",
+      "audioBytes": 6882,
+      "transcript": "The clever craft carried off one new fine cord.",
+      "ttsVoice": "en_US-kathleen-low",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -17.77,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 9.0,
+        "speedFactor": 0.9416,
+        "pitchSemitones": 1.131
+      }
+    },
+    {
+      "round": 10,
+      "audioFile": "round-10.opus",
+      "audioBytes": 5850,
+      "transcript": "The clever craft carried off when you find gold.",
+      "ttsVoice": "en_GB-alan-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -14.8,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 8.5,
+        "speedFactor": 1.0447,
+        "pitchSemitones": 1.057
+      }
+    }
+  ],
+  "reproducibility": {
+    "seed": 8545091624116749300,
+    "configHash": "19ebe4c429429f9d",
+    "configVersion": "1.0.0",
+    "ttsEngineVersion": "piper-or-wav",
+    "sttEngineVersion": "faster-whisper-or-mock",
+    "degradeEngineVersion": "ffmpeg-sox",
+    "solverCurve": {
+      "10": 0.5,
+      "9": 0.5,
+      "8": 0.6429,
+      "7": 0.7143,
+      "6": 0.7857,
+      "5": 1.0
+    },
+    "generatedAtUtc": "2026-12-16T04:05:15Z"
+  }
+}

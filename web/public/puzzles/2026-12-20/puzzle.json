@@ -1,0 +1,256 @@
+{
+  "id": "cw-2026-12-20",
+  "puzzleNumber": 18,
+  "date": "2026-12-20",
+  "category": "Weather",
+  "originalSentence": "Warm autumn wind blew dry leaves across town.",
+  "words": [
+    {
+      "index": 0,
+      "text": "Warm",
+      "normalized": "warm",
+      "isArticle": false
+    },
+    {
+      "index": 1,
+      "text": "autumn",
+      "normalized": "autumn",
+      "isArticle": false
+    },
+    {
+      "index": 2,
+      "text": "wind",
+      "normalized": "wind",
+      "isArticle": false
+    },
+    {
+      "index": 3,
+      "text": "blew",
+      "normalized": "blew",
+      "isArticle": false
+    },
+    {
+      "index": 4,
+      "text": "dry",
+      "normalized": "dry",
+      "isArticle": false
+    },
+    {
+      "index": 5,
+      "text": "leaves",
+      "normalized": "leaves",
+      "isArticle": false
+    },
+    {
+      "index": 6,
+      "text": "across",
+      "normalized": "across",
+      "isArticle": false
+    },
+    {
+      "index": 7,
+      "text": "town.",
+      "normalized": "town",
+      "isArticle": false
+    }
+  ],
+  "playableRounds": [
+    10,
+    9,
+    8,
+    7,
+    6,
+    5
+  ],
+  "cleanAudioFile": "clean.opus",
+  "playableAudioTotalBytes": 31722,
+  "rounds": [
+    {
+      "round": 1,
+      "audioFile": "round-01.opus",
+      "audioBytes": 7625,
+      "transcript": "warm autumn wind blue dry leaves across town.",
+      "ttsVoice": "en_US-bryce-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -34.1,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 0.9565,
+        "pitchSemitones": 0.564
+      }
+    },
+    {
+      "round": 2,
+      "audioFile": "round-02.opus",
+      "audioBytes": 6954,
+      "transcript": "Warm autumn wind blew dry leaves across town.",
+      "ttsVoice": "en_US-amy-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -34.57,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 0.9584,
+        "pitchSemitones": -0.226
+      }
+    },
+    {
+      "round": 3,
+      "audioFile": "round-03.opus",
+      "audioBytes": 5824,
+      "transcript": "Warm autumn wind blew dry leaves across town.",
+      "ttsVoice": "en_US-joe-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -34.5,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 0.9397,
+        "pitchSemitones": 1.473
+      }
+    },
+    {
+      "round": 4,
+      "audioFile": "round-04.opus",
+      "audioBytes": 5650,
+      "transcript": "warm autumn wind blue dry leads across town.",
+      "ttsVoice": "en_US-danny-low",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -34.15,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 1.0105,
+        "pitchSemitones": -1.412
+      }
+    },
+    {
+      "round": 5,
+      "audioFile": "round-05.opus",
+      "audioBytes": 4745,
+      "transcript": "warm autumn wind blew dry leaves across town.",
+      "ttsVoice": "en_GB-cori-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -25.86,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 13.0,
+        "speedFactor": 1.0548,
+        "pitchSemitones": -1.347
+      }
+    },
+    {
+      "round": 6,
+      "audioFile": "round-06.opus",
+      "audioBytes": 6116,
+      "transcript": "Warm Autumn Wind Blue dry leaves across town.",
+      "ttsVoice": "en_US-hfc_female-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -23.63,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 12.0,
+        "speedFactor": 0.9713,
+        "pitchSemitones": 1.281
+      }
+    },
+    {
+      "round": 7,
+      "audioFile": "round-07.opus",
+      "audioBytes": 5353,
+      "transcript": "One ottoman flew Chinese across time.",
+      "ttsVoice": "en_GB-alba-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -20.62,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 10.5,
+        "speedFactor": 1.0139,
+        "pitchSemitones": 1.388
+      }
+    },
+    {
+      "round": 8,
+      "audioFile": "round-08.opus",
+      "audioBytes": 5019,
+      "transcript": "One Ottoman flu in Chinese across time.",
+      "ttsVoice": "en_GB-alan-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -18.25,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 9.5,
+        "speedFactor": 1.0416,
+        "pitchSemitones": -1.043
+      }
+    },
+    {
+      "round": 9,
+      "audioFile": "round-09.opus",
+      "audioBytes": 4988,
+      "transcript": "One item in flu in Chinese across time.",
+      "ttsVoice": "en_US-lessac-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -16.2,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 9.0,
+        "speedFactor": 0.9597,
+        "pitchSemitones": -0.942
+      }
+    },
+    {
+      "round": 10,
+      "audioFile": "round-10.opus",
+      "audioBytes": 5501,
+      "transcript": "It's one item in clearing Chinese across town.",
+      "ttsVoice": "en_US-kristin-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -15.17,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 8.5,
+        "speedFactor": 0.9445,
+        "pitchSemitones": -1.484
+      }
+    }
+  ],
+  "reproducibility": {
+    "seed": 16291012903135197062,
+    "configHash": "19ebe4c429429f9d",
+    "configVersion": "1.0.0",
+    "ttsEngineVersion": "piper-or-wav",
+    "sttEngineVersion": "faster-whisper-or-mock",
+    "degradeEngineVersion": "ffmpeg-sox",
+    "solverCurve": {
+      "10": 0.25,
+      "9": 0.0625,
+      "8": 0.1875,
+      "7": 0.5,
+      "6": 0.875,
+      "5": 0.875
+    },
+    "generatedAtUtc": "2026-12-16T04:05:15Z"
+  }
+}
