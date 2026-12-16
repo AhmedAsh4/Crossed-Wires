@@ -1,0 +1,256 @@
+{
+  "id": "cw-2026-12-22",
+  "puzzleNumber": 20,
+  "date": "2026-12-22",
+  "category": "Weather",
+  "originalSentence": "Bright morning frost painted the wooden fence white.",
+  "words": [
+    {
+      "index": 0,
+      "text": "Bright",
+      "normalized": "bright",
+      "isArticle": false
+    },
+    {
+      "index": 1,
+      "text": "morning",
+      "normalized": "morning",
+      "isArticle": false
+    },
+    {
+      "index": 2,
+      "text": "frost",
+      "normalized": "frost",
+      "isArticle": false
+    },
+    {
+      "index": 3,
+      "text": "painted",
+      "normalized": "painted",
+      "isArticle": false
+    },
+    {
+      "index": 4,
+      "text": "the",
+      "normalized": "the",
+      "isArticle": true
+    },
+    {
+      "index": 5,
+      "text": "wooden",
+      "normalized": "wooden",
+      "isArticle": false
+    },
+    {
+      "index": 6,
+      "text": "fence",
+      "normalized": "fence",
+      "isArticle": false
+    },
+    {
+      "index": 7,
+      "text": "white.",
+      "normalized": "white",
+      "isArticle": false
+    }
+  ],
+  "playableRounds": [
+    10,
+    9,
+    8,
+    7,
+    6,
+    5
+  ],
+  "cleanAudioFile": "clean.opus",
+  "playableAudioTotalBytes": 41641,
+  "rounds": [
+    {
+      "round": 1,
+      "audioFile": "round-01.opus",
+      "audioBytes": 5197,
+      "transcript": "Bright morning frost painted the wooden fence white.",
+      "ttsVoice": "en_US-hfc_female-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -33.25,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 1.0561,
+        "pitchSemitones": -0.474
+      }
+    },
+    {
+      "round": 2,
+      "audioFile": "round-02.opus",
+      "audioBytes": 5517,
+      "transcript": "bright morning frost painted the wooden fence white.",
+      "ttsVoice": "en_US-kristin-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -33.57,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 0.9595,
+        "pitchSemitones": 0.095
+      }
+    },
+    {
+      "round": 3,
+      "audioFile": "round-03.opus",
+      "audioBytes": 5112,
+      "transcript": "Bright morning fraught a peent at the wooden fence white.",
+      "ttsVoice": "en_GB-alba-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -34.21,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 1.0393,
+        "pitchSemitones": 0.917
+      }
+    },
+    {
+      "round": 4,
+      "audioFile": "round-04.opus",
+      "audioBytes": 4431,
+      "transcript": "Bright morning, Florida, Pinto, the Wooden Fence White.",
+      "ttsVoice": "en_GB-cori-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -34.3,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 1.0167,
+        "pitchSemitones": -1.409
+      }
+    },
+    {
+      "round": 5,
+      "audioFile": "round-05.opus",
+      "audioBytes": 7715,
+      "transcript": "Bright morning, Florida, Pinto, the wooden fence white.",
+      "ttsVoice": "en_US-amy-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -26.26,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 13.0,
+        "speedFactor": 0.9762,
+        "pitchSemitones": 0.139
+      }
+    },
+    {
+      "round": 6,
+      "audioFile": "round-06.opus",
+      "audioBytes": 5559,
+      "transcript": "Bright morning, Florida, Pinto, the wooden fence white.",
+      "ttsVoice": "en_US-danny-low",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -24.16,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 12.0,
+        "speedFactor": 1.0235,
+        "pitchSemitones": -0.994
+      }
+    },
+    {
+      "round": 7,
+      "audioFile": "round-07.opus",
+      "audioBytes": 8012,
+      "transcript": "Bright morning, Florida, until the wooden fence white.",
+      "ttsVoice": "en_US-bryce-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -20.87,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 10.5,
+        "speedFactor": 0.9926,
+        "pitchSemitones": -0.041
+      }
+    },
+    {
+      "round": 8,
+      "audioFile": "round-08.opus",
+      "audioBytes": 6769,
+      "transcript": "Right morning, Florida, until the Whitten fence waits.",
+      "ttsVoice": "en_US-hfc_male-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -18.75,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 9.5,
+        "speedFactor": 0.9424,
+        "pitchSemitones": -0.245
+      }
+    },
+    {
+      "round": 9,
+      "audioFile": "round-09.opus",
+      "audioBytes": 6025,
+      "transcript": "Right morning, Florida, until the Wittings Ends wait.",
+      "ttsVoice": "en_US-lessac-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -17.67,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 9.0,
+        "speedFactor": 0.9693,
+        "pitchSemitones": 0.184
+      }
+    },
+    {
+      "round": 10,
+      "audioFile": "round-10.opus",
+      "audioBytes": 7561,
+      "transcript": "Right morning, Florida until the witting and wait.",
+      "ttsVoice": "en_GB-alan-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -15.69,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 8.5,
+        "speedFactor": 0.9901,
+        "pitchSemitones": -0.665
+      }
+    }
+  ],
+  "reproducibility": {
+    "seed": 8204640317289956889,
+    "configHash": "19ebe4c429429f9d",
+    "configVersion": "1.0.0",
+    "ttsEngineVersion": "piper-or-wav",
+    "sttEngineVersion": "faster-whisper-or-mock",
+    "degradeEngineVersion": "ffmpeg-sox",
+    "solverCurve": {
+      "10": 0.3571,
+      "9": 0.3571,
+      "8": 0.5714,
+      "7": 0.7143,
+      "6": 0.8571,
+      "5": 0.8571
+    },
+    "generatedAtUtc": "2026-12-16T19:14:57Z"
+  }
+}
