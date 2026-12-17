@@ -1,0 +1,256 @@
+{
+  "id": "cw-2026-12-23",
+  "puzzleNumber": 21,
+  "date": "2026-12-23",
+  "category": "Garden",
+  "originalSentence": "A tiny frog slept inside my empty boot.",
+  "words": [
+    {
+      "index": 0,
+      "text": "A",
+      "normalized": "a",
+      "isArticle": true
+    },
+    {
+      "index": 1,
+      "text": "tiny",
+      "normalized": "tiny",
+      "isArticle": false
+    },
+    {
+      "index": 2,
+      "text": "frog",
+      "normalized": "frog",
+      "isArticle": false
+    },
+    {
+      "index": 3,
+      "text": "slept",
+      "normalized": "slept",
+      "isArticle": false
+    },
+    {
+      "index": 4,
+      "text": "inside",
+      "normalized": "inside",
+      "isArticle": false
+    },
+    {
+      "index": 5,
+      "text": "my",
+      "normalized": "my",
+      "isArticle": false
+    },
+    {
+      "index": 6,
+      "text": "empty",
+      "normalized": "empty",
+      "isArticle": false
+    },
+    {
+      "index": 7,
+      "text": "boot.",
+      "normalized": "boot",
+      "isArticle": false
+    }
+  ],
+  "playableRounds": [
+    10,
+    9,
+    8,
+    7,
+    6,
+    5
+  ],
+  "cleanAudioFile": "clean.opus",
+  "playableAudioTotalBytes": 36346,
+  "rounds": [
+    {
+      "round": 1,
+      "audioFile": "round-01.opus",
+      "audioBytes": 6914,
+      "transcript": "A tiny frog slept inside my empty boot.",
+      "ttsVoice": "en_US-amy-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -33.2,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 0.9323,
+        "pitchSemitones": 1.447
+      }
+    },
+    {
+      "round": 2,
+      "audioFile": "round-02.opus",
+      "audioBytes": 5491,
+      "transcript": "A tiny frog slept inside my empty booth.",
+      "ttsVoice": "en_US-joe-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -33.7,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 1.01,
+        "pitchSemitones": -0.981
+      }
+    },
+    {
+      "round": 3,
+      "audioFile": "round-03.opus",
+      "audioBytes": 5588,
+      "transcript": "A tiny frog slept inside my empty booth.",
+      "ttsVoice": "en_GB-alba-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -33.56,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 1.008,
+        "pitchSemitones": -0.042
+      }
+    },
+    {
+      "round": 4,
+      "audioFile": "round-04.opus",
+      "audioBytes": 5319,
+      "transcript": "A tiny frog slept inside my empty booth.",
+      "ttsVoice": "en_US-hfc_male-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -34.31,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 0.9582,
+        "pitchSemitones": -0.31
+      }
+    },
+    {
+      "round": 5,
+      "audioFile": "round-05.opus",
+      "audioBytes": 6397,
+      "transcript": "A tiny frog swept inside my empty booth.",
+      "ttsVoice": "en_US-bryce-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -26.66,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 13.0,
+        "speedFactor": 0.994,
+        "pitchSemitones": -0.101
+      }
+    },
+    {
+      "round": 6,
+      "audioFile": "round-06.opus",
+      "audioBytes": 5930,
+      "transcript": "A tiny frog swept inside my empty booth.",
+      "ttsVoice": "en_US-hfc_female-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -24.17,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 12.0,
+        "speedFactor": 1.0584,
+        "pitchSemitones": -1.129
+      }
+    },
+    {
+      "round": 7,
+      "audioFile": "round-07.opus",
+      "audioBytes": 6914,
+      "transcript": "At Iney Frog's rep it inside my empty booth.",
+      "ttsVoice": "en_GB-alan-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -20.42,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 10.5,
+        "speedFactor": 0.9613,
+        "pitchSemitones": 0.953
+      }
+    },
+    {
+      "round": 8,
+      "audioFile": "round-08.opus",
+      "audioBytes": 5927,
+      "transcript": "and an eye frog's rep it inside my empty roof.",
+      "ttsVoice": "en_US-kathleen-low",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -19.29,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 9.5,
+        "speedFactor": 0.9684,
+        "pitchSemitones": -0.712
+      }
+    },
+    {
+      "round": 9,
+      "audioFile": "round-09.opus",
+      "audioBytes": 5777,
+      "transcript": "and the night prawns rep it inside my empty roof.",
+      "ttsVoice": "en_US-lessac-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -17.56,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 9.0,
+        "speedFactor": 0.9739,
+        "pitchSemitones": -0.024
+      }
+    },
+    {
+      "round": 10,
+      "audioFile": "round-10.opus",
+      "audioBytes": 5401,
+      "transcript": "and for night's prawns record inside my empty room.",
+      "ttsVoice": "en_GB-cori-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -15.63,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 8.5,
+        "speedFactor": 0.9862,
+        "pitchSemitones": -0.611
+      }
+    }
+  ],
+  "reproducibility": {
+    "seed": 9613539784189415369,
+    "configHash": "19ebe4c429429f9d",
+    "configVersion": "1.0.0",
+    "ttsEngineVersion": "piper-or-wav",
+    "sttEngineVersion": "faster-whisper-or-mock",
+    "degradeEngineVersion": "ffmpeg-sox",
+    "solverCurve": {
+      "10": 0.2858,
+      "9": 0.5,
+      "8": 0.5,
+      "7": 0.7857,
+      "6": 0.9285,
+      "5": 0.9285
+    },
+    "generatedAtUtc": "2026-12-17T15:23:44Z"
+  }
+}
