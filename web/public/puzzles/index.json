@@ -1,5 +1,5 @@
 {
-  "updatedAtUtc": "2026-12-17T15:23:48Z",
+  "updatedAtUtc": "2026-12-18T15:22:05Z",
   "puzzles": [
     {
       "date": "2026-12-03",
@@ -105,6 +105,11 @@
       "date": "2026-12-23",
       "puzzleNumber": 21,
       "puzzlePath": "puzzles/2026-12-23/puzzle.json"
+    },
+    {
+      "date": "2026-12-24",
+      "puzzleNumber": 22,
+      "puzzlePath": "puzzles/2026-12-24/puzzle.json"
     }
   ]
 }

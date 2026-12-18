@@ -1,0 +1,256 @@
+{
+  "id": "cw-2026-12-24",
+  "puzzleNumber": 22,
+  "date": "2026-12-24",
+  "category": "Kitchen",
+  "originalSentence": "Two wooden spoons vanished from the top drawer.",
+  "words": [
+    {
+      "index": 0,
+      "text": "Two",
+      "normalized": "two",
+      "isArticle": false
+    },
+    {
+      "index": 1,
+      "text": "wooden",
+      "normalized": "wooden",
+      "isArticle": false
+    },
+    {
+      "index": 2,
+      "text": "spoons",
+      "normalized": "spoons",
+      "isArticle": false
+    },
+    {
+      "index": 3,
+      "text": "vanished",
+      "normalized": "vanished",
+      "isArticle": false
+    },
+    {
+      "index": 4,
+      "text": "from",
+      "normalized": "from",
+      "isArticle": false
+    },
+    {
+      "index": 5,
+      "text": "the",
+      "normalized": "the",
+      "isArticle": true
+    },
+    {
+      "index": 6,
+      "text": "top",
+      "normalized": "top",
+      "isArticle": false
+    },
+    {
+      "index": 7,
+      "text": "drawer.",
+      "normalized": "drawer",
+      "isArticle": false
+    }
+  ],
+  "playableRounds": [
+    10,
+    9,
+    8,
+    7,
+    6,
+    5
+  ],
+  "cleanAudioFile": "clean.opus",
+  "playableAudioTotalBytes": 32863,
+  "rounds": [
+    {
+      "round": 1,
+      "audioFile": "round-01.opus",
+      "audioBytes": 4728,
+      "transcript": "two wooden spoons vanished from the top drawer.",
+      "ttsVoice": "en_GB-cori-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -34.37,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 1.0104,
+        "pitchSemitones": -0.221
+      }
+    },
+    {
+      "round": 2,
+      "audioFile": "round-02.opus",
+      "audioBytes": 6192,
+      "transcript": "two wooden spoons vanished from the top drawer.",
+      "ttsVoice": "en_US-amy-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -34.54,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 1.0306,
+        "pitchSemitones": -1.074
+      }
+    },
+    {
+      "round": 3,
+      "audioFile": "round-03.opus",
+      "audioBytes": 5329,
+      "transcript": "two wooden spoons vanished from the top drawer.",
+      "ttsVoice": "en_US-joe-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -34.27,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 0.9997,
+        "pitchSemitones": 1.343
+      }
+    },
+    {
+      "round": 4,
+      "audioFile": "round-04.opus",
+      "audioBytes": 4479,
+      "transcript": "Two wooden spoons vanished from the top drawer.",
+      "ttsVoice": "en_GB-alba-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -33.52,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 1.004,
+        "pitchSemitones": 0.479
+      }
+    },
+    {
+      "round": 5,
+      "audioFile": "round-05.opus",
+      "audioBytes": 5300,
+      "transcript": "The two wooden spoons vanished from the top drawer.",
+      "ttsVoice": "en_US-kristin-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -26.2,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 13.0,
+        "speedFactor": 0.9532,
+        "pitchSemitones": 0.36
+      }
+    },
+    {
+      "round": 6,
+      "audioFile": "round-06.opus",
+      "audioBytes": 5413,
+      "transcript": "The two with ensues vanished from the top drawer.",
+      "ttsVoice": "en_US-kathleen-low",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -24.25,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 12.0,
+        "speedFactor": 0.9318,
+        "pitchSemitones": 0.283
+      }
+    },
+    {
+      "round": 7,
+      "audioFile": "round-07.opus",
+      "audioBytes": 5323,
+      "transcript": "the two with an excuse vanished from the top drawer.",
+      "ttsVoice": "en_GB-alan-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -21.23,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 10.5,
+        "speedFactor": 1.0635,
+        "pitchSemitones": 0.306
+      }
+    },
+    {
+      "round": 8,
+      "audioFile": "round-08.opus",
+      "audioBytes": 5602,
+      "transcript": "the two with an excuse vanished from the top drawer.",
+      "ttsVoice": "en_US-hfc_male-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -18.93,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 9.5,
+        "speedFactor": 0.9659,
+        "pitchSemitones": -0.69
+      }
+    },
+    {
+      "round": 9,
+      "audioFile": "round-09.opus",
+      "audioBytes": 6149,
+      "transcript": "The two with an excuse finished from the top draw.",
+      "ttsVoice": "en_US-bryce-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -17.13,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 9.0,
+        "speedFactor": 1.0623,
+        "pitchSemitones": 0.826
+      }
+    },
+    {
+      "round": 10,
+      "audioFile": "round-10.opus",
+      "audioBytes": 5076,
+      "transcript": "The deal is an excuse finished from the top floor.",
+      "ttsVoice": "en_US-hfc_female-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -15.93,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 8.5,
+        "speedFactor": 1.065,
+        "pitchSemitones": 1.264
+      }
+    }
+  ],
+  "reproducibility": {
+    "seed": 2291542798005276134,
+    "configHash": "19ebe4c429429f9d",
+    "configVersion": "1.0.0",
+    "ttsEngineVersion": "piper-or-wav",
+    "sttEngineVersion": "faster-whisper-or-mock",
+    "degradeEngineVersion": "ffmpeg-sox",
+    "solverCurve": {
+      "10": 0.4285,
+      "9": 0.5,
+      "8": 0.7143,
+      "7": 0.6429,
+      "6": 0.9285,
+      "5": 0.9285
+    },
+    "generatedAtUtc": "2026-12-18T15:22:00Z"
+  }
+}
