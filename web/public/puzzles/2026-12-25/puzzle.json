@@ -1,0 +1,256 @@
+{
+  "id": "cw-2026-12-25",
+  "puzzleNumber": 23,
+  "date": "2026-12-25",
+  "category": "Weather",
+  "originalSentence": "Soft snow fell quietly onto empty park benches.",
+  "words": [
+    {
+      "index": 0,
+      "text": "Soft",
+      "normalized": "soft",
+      "isArticle": false
+    },
+    {
+      "index": 1,
+      "text": "snow",
+      "normalized": "snow",
+      "isArticle": false
+    },
+    {
+      "index": 2,
+      "text": "fell",
+      "normalized": "fell",
+      "isArticle": false
+    },
+    {
+      "index": 3,
+      "text": "quietly",
+      "normalized": "quietly",
+      "isArticle": false
+    },
+    {
+      "index": 4,
+      "text": "onto",
+      "normalized": "onto",
+      "isArticle": false
+    },
+    {
+      "index": 5,
+      "text": "empty",
+      "normalized": "empty",
+      "isArticle": false
+    },
+    {
+      "index": 6,
+      "text": "park",
+      "normalized": "park",
+      "isArticle": false
+    },
+    {
+      "index": 7,
+      "text": "benches.",
+      "normalized": "benches",
+      "isArticle": false
+    }
+  ],
+  "playableRounds": [
+    10,
+    9,
+    8,
+    7,
+    6,
+    5
+  ],
+  "cleanAudioFile": "clean.opus",
+  "playableAudioTotalBytes": 40748,
+  "rounds": [
+    {
+      "round": 1,
+      "audioFile": "round-01.opus",
+      "audioBytes": 6566,
+      "transcript": "soft snow fell quietly onto empty park benches.",
+      "ttsVoice": "en_US-kristin-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -34.57,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 1.0111,
+        "pitchSemitones": 1.415
+      }
+    },
+    {
+      "round": 2,
+      "audioFile": "round-02.opus",
+      "audioBytes": 7290,
+      "transcript": "Soft snow fell quietly onto empty park benches.",
+      "ttsVoice": "en_US-amy-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -34.44,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 0.986,
+        "pitchSemitones": -1.111
+      }
+    },
+    {
+      "round": 3,
+      "audioFile": "round-03.opus",
+      "audioBytes": 6160,
+      "transcript": "Soft snow fell quietly onto empty park benches.",
+      "ttsVoice": "en_US-hfc_male-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -34.44,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 1.0337,
+        "pitchSemitones": 0.529
+      }
+    },
+    {
+      "round": 4,
+      "audioFile": "round-04.opus",
+      "audioBytes": 6465,
+      "transcript": "Soft snow fell quietly on to empty park benches.",
+      "ttsVoice": "en_US-joe-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -34.08,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 0.9655,
+        "pitchSemitones": -0.045
+      }
+    },
+    {
+      "round": 5,
+      "audioFile": "round-05.opus",
+      "audioBytes": 6293,
+      "transcript": "It's not snow fell quietly onto empty park benches.",
+      "ttsVoice": "en_US-kathleen-low",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -26.79,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 13.0,
+        "speedFactor": 1.024,
+        "pitchSemitones": -1.11
+      }
+    },
+    {
+      "round": 6,
+      "audioFile": "round-06.opus",
+      "audioBytes": 5699,
+      "transcript": "It's not no felt quite way onto empty park benches.",
+      "ttsVoice": "en_GB-alba-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -23.51,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 12.0,
+        "speedFactor": 1.0662,
+        "pitchSemitones": -0.756
+      }
+    },
+    {
+      "round": 7,
+      "audioFile": "round-07.opus",
+      "audioBytes": 8146,
+      "transcript": "It's not no felt quite way onto empty park benches.",
+      "ttsVoice": "en_US-bryce-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -21.56,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 10.5,
+        "speedFactor": 0.9902,
+        "pitchSemitones": -0.559
+      }
+    },
+    {
+      "round": 8,
+      "audioFile": "round-08.opus",
+      "audioBytes": 7027,
+      "transcript": "It's not known felt quite way onto anti-power ventures.",
+      "ttsVoice": "en_GB-alan-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -19.52,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 9.5,
+        "speedFactor": 0.9429,
+        "pitchSemitones": -0.609
+      }
+    },
+    {
+      "round": 9,
+      "audioFile": "round-09.opus",
+      "audioBytes": 6403,
+      "transcript": "It's not new and felt quite way onto and had our adventures.",
+      "ttsVoice": "en_US-danny-low",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -16.8,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 9.0,
+        "speedFactor": 0.9378,
+        "pitchSemitones": 0.173
+      }
+    },
+    {
+      "round": 10,
+      "audioFile": "round-10.opus",
+      "audioBytes": 7180,
+      "transcript": "It's not new and felt quite way on to impact our adventures.",
+      "ttsVoice": "en_US-hfc_female-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -14.93,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 8.5,
+        "speedFactor": 0.9721,
+        "pitchSemitones": -1.278
+      }
+    }
+  ],
+  "reproducibility": {
+    "seed": 4841776397249350199,
+    "configHash": "19ebe4c429429f9d",
+    "configVersion": "1.0.0",
+    "ttsEngineVersion": "piper-or-wav",
+    "sttEngineVersion": "faster-whisper-or-mock",
+    "degradeEngineVersion": "ffmpeg-sox",
+    "solverCurve": {
+      "10": 0.25,
+      "9": 0.3125,
+      "8": 0.6875,
+      "7": 0.6875,
+      "6": 0.8125,
+      "5": 0.875
+    },
+    "generatedAtUtc": "2026-12-19T14:26:20Z"
+  }
+}
