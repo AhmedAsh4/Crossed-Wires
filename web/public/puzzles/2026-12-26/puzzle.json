@@ -1,0 +1,250 @@
+{
+  "id": "cw-2026-12-26",
+  "puzzleNumber": 24,
+  "date": "2026-12-26",
+  "category": "Sports",
+  "originalSentence": "Two tired runners shared cold orange slices.",
+  "words": [
+    {
+      "index": 0,
+      "text": "Two",
+      "normalized": "two",
+      "isArticle": false
+    },
+    {
+      "index": 1,
+      "text": "tired",
+      "normalized": "tired",
+      "isArticle": false
+    },
+    {
+      "index": 2,
+      "text": "runners",
+      "normalized": "runners",
+      "isArticle": false
+    },
+    {
+      "index": 3,
+      "text": "shared",
+      "normalized": "shared",
+      "isArticle": false
+    },
+    {
+      "index": 4,
+      "text": "cold",
+      "normalized": "cold",
+      "isArticle": false
+    },
+    {
+      "index": 5,
+      "text": "orange",
+      "normalized": "orange",
+      "isArticle": false
+    },
+    {
+      "index": 6,
+      "text": "slices.",
+      "normalized": "slices",
+      "isArticle": false
+    }
+  ],
+  "playableRounds": [
+    10,
+    9,
+    8,
+    7,
+    6,
+    5
+  ],
+  "cleanAudioFile": "clean.opus",
+  "playableAudioTotalBytes": 32444,
+  "rounds": [
+    {
+      "round": 1,
+      "audioFile": "round-01.opus",
+      "audioBytes": 7629,
+      "transcript": "two tired runners shared cold orange slices.",
+      "ttsVoice": "en_US-bryce-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -34.43,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 0.9415,
+        "pitchSemitones": 0.021
+      }
+    },
+    {
+      "round": 2,
+      "audioFile": "round-02.opus",
+      "audioBytes": 5444,
+      "transcript": "Two tired runner shared cold orange slices.",
+      "ttsVoice": "en_US-hfc_male-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -34.11,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 0.9499,
+        "pitchSemitones": 1.199
+      }
+    },
+    {
+      "round": 3,
+      "audioFile": "round-03.opus",
+      "audioBytes": 5749,
+      "transcript": "who tired run a share code orange slices.",
+      "ttsVoice": "en_US-kristin-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -34.39,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 0.9782,
+        "pitchSemitones": 0.57
+      }
+    },
+    {
+      "round": 4,
+      "audioFile": "round-04.opus",
+      "audioBytes": 5102,
+      "transcript": "Who tired run a share code orange slices?",
+      "ttsVoice": "en_US-joe-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -33.27,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 0.9802,
+        "pitchSemitones": 0.259
+      }
+    },
+    {
+      "round": 5,
+      "audioFile": "round-05.opus",
+      "audioBytes": 5113,
+      "transcript": "Who tired run the share code orange slices?",
+      "ttsVoice": "en_US-lessac-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -26.21,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 13.0,
+        "speedFactor": 1.0481,
+        "pitchSemitones": 0.158
+      }
+    },
+    {
+      "round": 6,
+      "audioFile": "round-06.opus",
+      "audioBytes": 5251,
+      "transcript": "Food tide run the share code orange slices.",
+      "ttsVoice": "en_GB-alan-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -24.41,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 12.0,
+        "speedFactor": 0.9728,
+        "pitchSemitones": 1.474
+      }
+    },
+    {
+      "round": 7,
+      "audioFile": "round-07.opus",
+      "audioBytes": 5525,
+      "transcript": "food tied around the sharecode orange slices.",
+      "ttsVoice": "en_US-danny-low",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -20.39,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 10.5,
+        "speedFactor": 1.0461,
+        "pitchSemitones": -0.088
+      }
+    },
+    {
+      "round": 8,
+      "audioFile": "round-08.opus",
+      "audioBytes": 5606,
+      "transcript": "Put tight around the sharecode orange slices.",
+      "ttsVoice": "en_GB-alba-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -19.51,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 9.5,
+        "speedFactor": 0.9659,
+        "pitchSemitones": -0.195
+      }
+    },
+    {
+      "round": 9,
+      "audioFile": "round-09.opus",
+      "audioBytes": 5865,
+      "transcript": "put tight around the share code orange slices.",
+      "ttsVoice": "en_US-amy-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -16.44,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 9.0,
+        "speedFactor": 1.0317,
+        "pitchSemitones": -0.326
+      }
+    },
+    {
+      "round": 10,
+      "audioFile": "round-10.opus",
+      "audioBytes": 5084,
+      "transcript": "Put the head around the sheer cold orange lights.",
+      "ttsVoice": "en_US-hfc_female-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -15.99,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 8.5,
+        "speedFactor": 1.0666,
+        "pitchSemitones": 0.24
+      }
+    }
+  ],
+  "reproducibility": {
+    "seed": 12925804582915751443,
+    "configHash": "19ebe4c429429f9d",
+    "configVersion": "1.0.0",
+    "ttsEngineVersion": "piper-or-wav",
+    "sttEngineVersion": "faster-whisper-or-mock",
+    "degradeEngineVersion": "ffmpeg-sox",
+    "solverCurve": {
+      "10": 0.4286,
+      "9": 0.2858,
+      "8": 0.5714,
+      "7": 0.5,
+      "6": 0.5,
+      "5": 0.5
+    },
+    "generatedAtUtc": "2026-12-21T18:14:59Z"
+  }
+}
