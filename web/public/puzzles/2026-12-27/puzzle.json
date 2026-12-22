@@ -1,0 +1,256 @@
+{
+  "id": "cw-2026-12-27",
+  "puzzleNumber": 25,
+  "date": "2026-12-27",
+  "category": "Animals",
+  "originalSentence": "A sleepy dog hid under the kitchen table.",
+  "words": [
+    {
+      "index": 0,
+      "text": "A",
+      "normalized": "a",
+      "isArticle": true
+    },
+    {
+      "index": 1,
+      "text": "sleepy",
+      "normalized": "sleepy",
+      "isArticle": false
+    },
+    {
+      "index": 2,
+      "text": "dog",
+      "normalized": "dog",
+      "isArticle": false
+    },
+    {
+      "index": 3,
+      "text": "hid",
+      "normalized": "hid",
+      "isArticle": false
+    },
+    {
+      "index": 4,
+      "text": "under",
+      "normalized": "under",
+      "isArticle": false
+    },
+    {
+      "index": 5,
+      "text": "the",
+      "normalized": "the",
+      "isArticle": true
+    },
+    {
+      "index": 6,
+      "text": "kitchen",
+      "normalized": "kitchen",
+      "isArticle": false
+    },
+    {
+      "index": 7,
+      "text": "table.",
+      "normalized": "table",
+      "isArticle": false
+    }
+  ],
+  "playableRounds": [
+    10,
+    9,
+    8,
+    7,
+    6,
+    5
+  ],
+  "cleanAudioFile": "clean.opus",
+  "playableAudioTotalBytes": 30001,
+  "rounds": [
+    {
+      "round": 1,
+      "audioFile": "round-01.opus",
+      "audioBytes": 5009,
+      "transcript": "a sleepy dog hid under the kitchen table.",
+      "ttsVoice": "en_US-bryce-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -33.4,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 1.0681,
+        "pitchSemitones": -0.596
+      }
+    },
+    {
+      "round": 2,
+      "audioFile": "round-02.opus",
+      "audioBytes": 4338,
+      "transcript": "a sleepy dog hit under the kitchen table.",
+      "ttsVoice": "en_US-kristin-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -33.78,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 1.0335,
+        "pitchSemitones": -0.591
+      }
+    },
+    {
+      "round": 3,
+      "audioFile": "round-03.opus",
+      "audioBytes": 4731,
+      "transcript": "I sleepy dog hit under the kitchen table.",
+      "ttsVoice": "en_GB-alba-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -33.7,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 1.0607,
+        "pitchSemitones": 0.702
+      }
+    },
+    {
+      "round": 4,
+      "audioFile": "round-04.opus",
+      "audioBytes": 4253,
+      "transcript": "I sleep the dog head under the kitchen table.",
+      "ttsVoice": "en_US-hfc_male-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -33.42,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 1.0687,
+        "pitchSemitones": 0.436
+      }
+    },
+    {
+      "round": 5,
+      "audioFile": "round-05.opus",
+      "audioBytes": 5624,
+      "transcript": "I sweep the dog head under the kitchen table.",
+      "ttsVoice": "en_US-hfc_female-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -25.73,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 13.0,
+        "speedFactor": 0.9324,
+        "pitchSemitones": -0.04
+      }
+    },
+    {
+      "round": 6,
+      "audioFile": "round-06.opus",
+      "audioBytes": 5364,
+      "transcript": "I sweep the dog head under the kitchen table.",
+      "ttsVoice": "en_GB-alan-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -23.74,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 12.0,
+        "speedFactor": 1.063,
+        "pitchSemitones": -0.43
+      }
+    },
+    {
+      "round": 7,
+      "audioFile": "round-07.opus",
+      "audioBytes": 4863,
+      "transcript": "I sweep the dog hat under the kitchen table.",
+      "ttsVoice": "en_US-joe-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -21.61,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 10.5,
+        "speedFactor": 1.0368,
+        "pitchSemitones": 1.315
+      }
+    },
+    {
+      "round": 8,
+      "audioFile": "round-08.opus",
+      "audioBytes": 5807,
+      "transcript": "I sweep the dogcat under the kitchen table.",
+      "ttsVoice": "en_US-amy-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -18.78,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 9.5,
+        "speedFactor": 1.0638,
+        "pitchSemitones": 0.524
+      }
+    },
+    {
+      "round": 9,
+      "audioFile": "round-09.opus",
+      "audioBytes": 4350,
+      "transcript": "I'll leave the dog as under the kitchen table.",
+      "ttsVoice": "en_US-kathleen-low",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -16.91,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 9.0,
+        "speedFactor": 1.0611,
+        "pitchSemitones": -0.173
+      }
+    },
+    {
+      "round": 10,
+      "audioFile": "round-10.opus",
+      "audioBytes": 3993,
+      "transcript": "I'll leave the doors, it's under the kitchen table.",
+      "ttsVoice": "en_US-lessac-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -14.97,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 8.5,
+        "speedFactor": 1.0292,
+        "pitchSemitones": -0.555
+      }
+    }
+  ],
+  "reproducibility": {
+    "seed": 14059128440961396954,
+    "configHash": "19ebe4c429429f9d",
+    "configVersion": "1.0.0",
+    "ttsEngineVersion": "piper-or-wav",
+    "sttEngineVersion": "faster-whisper-or-mock",
+    "degradeEngineVersion": "ffmpeg-sox",
+    "solverCurve": {
+      "10": 0.4166,
+      "9": 0.6666,
+      "8": 0.75,
+      "7": 0.75,
+      "6": 0.8333,
+      "5": 0.9166
+    },
+    "generatedAtUtc": "2026-12-22T16:11:08Z"
+  }
+}
