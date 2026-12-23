@@ -1,0 +1,256 @@
+{
+  "id": "cw-2026-12-29",
+  "puzzleNumber": 27,
+  "date": "2026-12-29",
+  "category": "Commute",
+  "originalSentence": "The green taxi turned left before the tunnel.",
+  "words": [
+    {
+      "index": 0,
+      "text": "The",
+      "normalized": "the",
+      "isArticle": true
+    },
+    {
+      "index": 1,
+      "text": "green",
+      "normalized": "green",
+      "isArticle": false
+    },
+    {
+      "index": 2,
+      "text": "taxi",
+      "normalized": "taxi",
+      "isArticle": false
+    },
+    {
+      "index": 3,
+      "text": "turned",
+      "normalized": "turned",
+      "isArticle": false
+    },
+    {
+      "index": 4,
+      "text": "left",
+      "normalized": "left",
+      "isArticle": false
+    },
+    {
+      "index": 5,
+      "text": "before",
+      "normalized": "before",
+      "isArticle": false
+    },
+    {
+      "index": 6,
+      "text": "the",
+      "normalized": "the",
+      "isArticle": true
+    },
+    {
+      "index": 7,
+      "text": "tunnel.",
+      "normalized": "tunnel",
+      "isArticle": false
+    }
+  ],
+  "playableRounds": [
+    10,
+    9,
+    8,
+    7,
+    6,
+    5
+  ],
+  "cleanAudioFile": "clean.opus",
+  "playableAudioTotalBytes": 34093,
+  "rounds": [
+    {
+      "round": 1,
+      "audioFile": "round-01.opus",
+      "audioBytes": 5290,
+      "transcript": "The green taxi turns left before the tunnel.",
+      "ttsVoice": "en_GB-alba-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -34.55,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 0.9542,
+        "pitchSemitones": 0.797
+      }
+    },
+    {
+      "round": 2,
+      "audioFile": "round-02.opus",
+      "audioBytes": 4410,
+      "transcript": "The green taxi turns left before the tunnel.",
+      "ttsVoice": "en_US-danny-low",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -33.46,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 0.9929,
+        "pitchSemitones": -0.843
+      }
+    },
+    {
+      "round": 3,
+      "audioFile": "round-03.opus",
+      "audioBytes": 4576,
+      "transcript": "The green taxi turns left before the tunnel.",
+      "ttsVoice": "en_US-lessac-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -34.79,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 1.0495,
+        "pitchSemitones": 0.39
+      }
+    },
+    {
+      "round": 4,
+      "audioFile": "round-04.opus",
+      "audioBytes": 4608,
+      "transcript": "The green taxi turns left before the tunnel.",
+      "ttsVoice": "en_GB-cori-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -33.26,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 1.0681,
+        "pitchSemitones": -1.095
+      }
+    },
+    {
+      "round": 5,
+      "audioFile": "round-05.opus",
+      "audioBytes": 6456,
+      "transcript": "The green taxi turns left before the tunnel.",
+      "ttsVoice": "en_US-bryce-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -26.73,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 13.0,
+        "speedFactor": 0.9481,
+        "pitchSemitones": 0.504
+      }
+    },
+    {
+      "round": 6,
+      "audioFile": "round-06.opus",
+      "audioBytes": 6095,
+      "transcript": "The green taxi turns left before the tunnel.",
+      "ttsVoice": "en_US-amy-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -24.35,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 12.0,
+        "speedFactor": 0.9866,
+        "pitchSemitones": 1.158
+      }
+    },
+    {
+      "round": 7,
+      "audioFile": "round-07.opus",
+      "audioBytes": 5212,
+      "transcript": "the green tax it turns last before the tunnel.",
+      "ttsVoice": "en_US-kristin-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -21.67,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 10.5,
+        "speedFactor": 0.9388,
+        "pitchSemitones": -0.871
+      }
+    },
+    {
+      "round": 8,
+      "audioFile": "round-08.opus",
+      "audioBytes": 5832,
+      "transcript": "the green taxi turns last before the tunnel.",
+      "ttsVoice": "en_GB-alan-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -18.93,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 9.5,
+        "speedFactor": 1.0245,
+        "pitchSemitones": -1.197
+      }
+    },
+    {
+      "round": 9,
+      "audioFile": "round-09.opus",
+      "audioBytes": 5083,
+      "transcript": "The green pack returns last before the tunnel.",
+      "ttsVoice": "en_US-joe-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -17.13,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 9.0,
+        "speedFactor": 1.0168,
+        "pitchSemitones": 1.238
+      }
+    },
+    {
+      "round": 10,
+      "audioFile": "round-10.opus",
+      "audioBytes": 5415,
+      "transcript": "The green patch returns last before the tunnel.",
+      "ttsVoice": "en_US-hfc_male-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -15.9,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 8.5,
+        "speedFactor": 0.9648,
+        "pitchSemitones": -0.866
+      }
+    }
+  ],
+  "reproducibility": {
+    "seed": 11725875169936007649,
+    "configHash": "19ebe4c429429f9d",
+    "configVersion": "1.0.0",
+    "ttsEngineVersion": "piper-or-wav",
+    "sttEngineVersion": "faster-whisper-or-mock",
+    "degradeEngineVersion": "ffmpeg-sox",
+    "solverCurve": {
+      "10": 0.5,
+      "9": 0.5,
+      "8": 0.75,
+      "7": 0.75,
+      "6": 0.9166,
+      "5": 0.9166
+    },
+    "generatedAtUtc": "2026-12-23T16:11:58Z"
+  }
+}

@@ -1,0 +1,256 @@
+{
+  "id": "cw-2026-12-28",
+  "puzzleNumber": 26,
+  "date": "2026-12-28",
+  "category": "Music",
+  "originalSentence": "The trumpet player dropped sheet music into mud.",
+  "words": [
+    {
+      "index": 0,
+      "text": "The",
+      "normalized": "the",
+      "isArticle": true
+    },
+    {
+      "index": 1,
+      "text": "trumpet",
+      "normalized": "trumpet",
+      "isArticle": false
+    },
+    {
+      "index": 2,
+      "text": "player",
+      "normalized": "player",
+      "isArticle": false
+    },
+    {
+      "index": 3,
+      "text": "dropped",
+      "normalized": "dropped",
+      "isArticle": false
+    },
+    {
+      "index": 4,
+      "text": "sheet",
+      "normalized": "sheet",
+      "isArticle": false
+    },
+    {
+      "index": 5,
+      "text": "music",
+      "normalized": "music",
+      "isArticle": false
+    },
+    {
+      "index": 6,
+      "text": "into",
+      "normalized": "into",
+      "isArticle": false
+    },
+    {
+      "index": 7,
+      "text": "mud.",
+      "normalized": "mud",
+      "isArticle": false
+    }
+  ],
+  "playableRounds": [
+    10,
+    9,
+    8,
+    7,
+    6,
+    5
+  ],
+  "cleanAudioFile": "clean.opus",
+  "playableAudioTotalBytes": 34813,
+  "rounds": [
+    {
+      "round": 1,
+      "audioFile": "round-01.opus",
+      "audioBytes": 5565,
+      "transcript": "The trumpet player dropped cheap music into mud.",
+      "ttsVoice": "en_GB-alba-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -33.72,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 0.9377,
+        "pitchSemitones": 0.24
+      }
+    },
+    {
+      "round": 2,
+      "audioFile": "round-02.opus",
+      "audioBytes": 5399,
+      "transcript": "The trumpet player drop cheap music into mud.",
+      "ttsVoice": "en_US-lessac-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -33.39,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 0.9583,
+        "pitchSemitones": 0.886
+      }
+    },
+    {
+      "round": 3,
+      "audioFile": "round-03.opus",
+      "audioBytes": 4707,
+      "transcript": "The trumpet player dropped cheap music into mud.",
+      "ttsVoice": "en_US-kathleen-low",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -34.56,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 1.0602,
+        "pitchSemitones": -0.712
+      }
+    },
+    {
+      "round": 4,
+      "audioFile": "round-04.opus",
+      "audioBytes": 6089,
+      "transcript": "The trumpet player drops cheap music into mud.",
+      "ttsVoice": "en_GB-alan-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -33.35,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 1.0669,
+        "pitchSemitones": 0.86
+      }
+    },
+    {
+      "round": 5,
+      "audioFile": "round-05.opus",
+      "audioBytes": 4687,
+      "transcript": "The trumpet player drops a sheet music into mud.",
+      "ttsVoice": "en_US-hfc_male-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -25.77,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 13.0,
+        "speedFactor": 1.0454,
+        "pitchSemitones": 1.204
+      }
+    },
+    {
+      "round": 6,
+      "audioFile": "round-06.opus",
+      "audioBytes": 5400,
+      "transcript": "The trumpet player dropped the sheet music into mud.",
+      "ttsVoice": "en_US-danny-low",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -24.58,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 12.0,
+        "speedFactor": 0.9761,
+        "pitchSemitones": 1.449
+      }
+    },
+    {
+      "round": 7,
+      "audioFile": "round-07.opus",
+      "audioBytes": 6263,
+      "transcript": "The trumpet player dropped the sheep music into mud.",
+      "ttsVoice": "en_US-hfc_female-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -20.4,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 10.5,
+        "speedFactor": 0.9538,
+        "pitchSemitones": 1.349
+      }
+    },
+    {
+      "round": 8,
+      "audioFile": "round-08.opus",
+      "audioBytes": 5551,
+      "transcript": "The Trump that players rock the sheet knees against a mud.",
+      "ttsVoice": "en_US-joe-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -18.64,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 9.5,
+        "speedFactor": 1.003,
+        "pitchSemitones": 0.224
+      }
+    },
+    {
+      "round": 9,
+      "audioFile": "round-09.opus",
+      "audioBytes": 6497,
+      "transcript": "The trumpet, they'll rock the shoot me the next time I'd.",
+      "ttsVoice": "en_US-kristin-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -16.3,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 9.0,
+        "speedFactor": 0.9577,
+        "pitchSemitones": 1.354
+      }
+    },
+    {
+      "round": 10,
+      "audioFile": "round-10.opus",
+      "audioBytes": 6415,
+      "transcript": "The trumpet, they'll rock the shoes, meet the next timeide.",
+      "ttsVoice": "en_US-amy-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -16.23,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 8.5,
+        "speedFactor": 1.048,
+        "pitchSemitones": 1.208
+      }
+    }
+  ],
+  "reproducibility": {
+    "seed": 9421479860961901271,
+    "configHash": "19ebe4c429429f9d",
+    "configVersion": "1.0.0",
+    "ttsEngineVersion": "piper-or-wav",
+    "sttEngineVersion": "faster-whisper-or-mock",
+    "degradeEngineVersion": "ffmpeg-sox",
+    "solverCurve": {
+      "10": 0.2143,
+      "9": 0.4286,
+      "8": 0.7143,
+      "7": 0.9285,
+      "6": 0.8572,
+      "5": 0.8571
+    },
+    "generatedAtUtc": "2026-12-23T16:11:58Z"
+  }
+}
