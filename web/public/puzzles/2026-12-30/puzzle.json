@@ -1,0 +1,256 @@
+{
+  "id": "cw-2026-12-30",
+  "puzzleNumber": 28,
+  "date": "2026-12-30",
+  "category": "Weather",
+  "originalSentence": "Heavy gray fog covered the harbor until lunch.",
+  "words": [
+    {
+      "index": 0,
+      "text": "Heavy",
+      "normalized": "heavy",
+      "isArticle": false
+    },
+    {
+      "index": 1,
+      "text": "gray",
+      "normalized": "gray",
+      "isArticle": false
+    },
+    {
+      "index": 2,
+      "text": "fog",
+      "normalized": "fog",
+      "isArticle": false
+    },
+    {
+      "index": 3,
+      "text": "covered",
+      "normalized": "covered",
+      "isArticle": false
+    },
+    {
+      "index": 4,
+      "text": "the",
+      "normalized": "the",
+      "isArticle": true
+    },
+    {
+      "index": 5,
+      "text": "harbor",
+      "normalized": "harbor",
+      "isArticle": false
+    },
+    {
+      "index": 6,
+      "text": "until",
+      "normalized": "until",
+      "isArticle": false
+    },
+    {
+      "index": 7,
+      "text": "lunch.",
+      "normalized": "lunch",
+      "isArticle": false
+    }
+  ],
+  "playableRounds": [
+    10,
+    9,
+    8,
+    7,
+    6,
+    5
+  ],
+  "cleanAudioFile": "clean.opus",
+  "playableAudioTotalBytes": 36388,
+  "rounds": [
+    {
+      "round": 1,
+      "audioFile": "round-01.opus",
+      "audioBytes": 5790,
+      "transcript": "Heavy grey fog covered the harbor until lunch.",
+      "ttsVoice": "en_GB-alan-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -34.46,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 1.0084,
+        "pitchSemitones": 0.75
+      }
+    },
+    {
+      "round": 2,
+      "audioFile": "round-02.opus",
+      "audioBytes": 5981,
+      "transcript": "Heavy grey fog covered the harbor until lunch.",
+      "ttsVoice": "en_US-joe-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -33.47,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 0.9352,
+        "pitchSemitones": -1.429
+      }
+    },
+    {
+      "round": 3,
+      "audioFile": "round-03.opus",
+      "audioBytes": 4677,
+      "transcript": "Heavy grey fog covered the harbor until lunch.",
+      "ttsVoice": "en_US-hfc_male-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -34.43,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 1.0643,
+        "pitchSemitones": 1.289
+      }
+    },
+    {
+      "round": 4,
+      "audioFile": "round-04.opus",
+      "audioBytes": 5352,
+      "transcript": "Heavy grey fog covered the hotter until lunch.",
+      "ttsVoice": "en_US-danny-low",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -33.5,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 0.972,
+        "pitchSemitones": -1.261
+      }
+    },
+    {
+      "round": 5,
+      "audioFile": "round-05.opus",
+      "audioBytes": 5781,
+      "transcript": "heavy gray fog covered the heart or until lunch.",
+      "ttsVoice": "en_US-kristin-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -26.04,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 13.0,
+        "speedFactor": 0.9984,
+        "pitchSemitones": -0.024
+      }
+    },
+    {
+      "round": 6,
+      "audioFile": "round-06.opus",
+      "audioBytes": 7878,
+      "transcript": "heavy gray fog covered the heart for until lunch.",
+      "ttsVoice": "en_US-bryce-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -23.88,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 12.0,
+        "speedFactor": 0.9333,
+        "pitchSemitones": -0.373
+      }
+    },
+    {
+      "round": 7,
+      "audioFile": "round-07.opus",
+      "audioBytes": 4949,
+      "transcript": "heavy grey fog covered the heart find till lunch.",
+      "ttsVoice": "en_GB-cori-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -21.03,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 10.5,
+        "speedFactor": 1.0543,
+        "pitchSemitones": -1.049
+      }
+    },
+    {
+      "round": 8,
+      "audioFile": "round-08.opus",
+      "audioBytes": 7053,
+      "transcript": "heavy gray fog covered the heart find kill lunch.",
+      "ttsVoice": "en_US-amy-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -19.5,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 9.5,
+        "speedFactor": 0.9596,
+        "pitchSemitones": -0.475
+      }
+    },
+    {
+      "round": 9,
+      "audioFile": "round-09.opus",
+      "audioBytes": 5812,
+      "transcript": "Heavy grey fog covered the hot fine kill launch.",
+      "ttsVoice": "en_GB-alba-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -16.95,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 9.0,
+        "speedFactor": 0.9925,
+        "pitchSemitones": 0.465
+      }
+    },
+    {
+      "round": 10,
+      "audioFile": "round-10.opus",
+      "audioBytes": 4915,
+      "transcript": "The fibi grade falls covers the hutch find to lock.",
+      "ttsVoice": "en_US-lessac-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -14.76,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 8.5,
+        "speedFactor": 1.0123,
+        "pitchSemitones": -1.426
+      }
+    }
+  ],
+  "reproducibility": {
+    "seed": 12597823146340480214,
+    "configHash": "19ebe4c429429f9d",
+    "configVersion": "1.0.0",
+    "ttsEngineVersion": "piper-or-wav",
+    "sttEngineVersion": "faster-whisper-or-mock",
+    "degradeEngineVersion": "ffmpeg-sox",
+    "solverCurve": {
+      "10": 0.2143,
+      "9": 0.2858,
+      "8": 0.6429,
+      "7": 0.7857,
+      "6": 0.7857,
+      "5": 0.7857
+    },
+    "generatedAtUtc": "2026-12-24T16:02:46Z"
+  }
+}
