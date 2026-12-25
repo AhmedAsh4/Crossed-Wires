@@ -1,0 +1,256 @@
+{
+  "id": "cw-2026-12-31",
+  "puzzleNumber": 29,
+  "date": "2026-12-31",
+  "category": "Garden",
+  "originalSentence": "Someone buried silver spoons beneath the apple tree.",
+  "words": [
+    {
+      "index": 0,
+      "text": "Someone",
+      "normalized": "someone",
+      "isArticle": false
+    },
+    {
+      "index": 1,
+      "text": "buried",
+      "normalized": "buried",
+      "isArticle": false
+    },
+    {
+      "index": 2,
+      "text": "silver",
+      "normalized": "silver",
+      "isArticle": false
+    },
+    {
+      "index": 3,
+      "text": "spoons",
+      "normalized": "spoons",
+      "isArticle": false
+    },
+    {
+      "index": 4,
+      "text": "beneath",
+      "normalized": "beneath",
+      "isArticle": false
+    },
+    {
+      "index": 5,
+      "text": "the",
+      "normalized": "the",
+      "isArticle": true
+    },
+    {
+      "index": 6,
+      "text": "apple",
+      "normalized": "apple",
+      "isArticle": false
+    },
+    {
+      "index": 7,
+      "text": "tree.",
+      "normalized": "tree",
+      "isArticle": false
+    }
+  ],
+  "playableRounds": [
+    10,
+    9,
+    8,
+    7,
+    6,
+    5
+  ],
+  "cleanAudioFile": "clean.opus",
+  "playableAudioTotalBytes": 39486,
+  "rounds": [
+    {
+      "round": 1,
+      "audioFile": "round-01.opus",
+      "audioBytes": 5658,
+      "transcript": "Someone buried Silver Spoon beneath the apple tree.",
+      "ttsVoice": "en_US-hfc_male-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -34.14,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 1.0242,
+        "pitchSemitones": -1.333
+      }
+    },
+    {
+      "round": 2,
+      "audioFile": "round-02.opus",
+      "audioBytes": 4751,
+      "transcript": "someone buried still the spoon beneath the apple tree.",
+      "ttsVoice": "en_GB-cori-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -34.68,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 1.0645,
+        "pitchSemitones": -0.85
+      }
+    },
+    {
+      "round": 3,
+      "audioFile": "round-03.opus",
+      "audioBytes": 6450,
+      "transcript": "Someone buried still the spoon beneath the apple tree.",
+      "ttsVoice": "en_US-kathleen-low",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -33.57,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 0.9312,
+        "pitchSemitones": 0.092
+      }
+    },
+    {
+      "round": 4,
+      "audioFile": "round-04.opus",
+      "audioBytes": 6504,
+      "transcript": "Someone buried still the spoon beneath the apple tree.",
+      "ttsVoice": "en_GB-alan-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -34.1,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 0.9815,
+        "pitchSemitones": -0.895
+      }
+    },
+    {
+      "round": 5,
+      "audioFile": "round-05.opus",
+      "audioBytes": 5326,
+      "transcript": "Someone very still the spoon beneath the apple tree.",
+      "ttsVoice": "en_US-danny-low",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -26.63,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 13.0,
+        "speedFactor": 1.0631,
+        "pitchSemitones": -0.236
+      }
+    },
+    {
+      "round": 6,
+      "audioFile": "round-06.opus",
+      "audioBytes": 6696,
+      "transcript": "Someone very still to spoon beneath the apple tree.",
+      "ttsVoice": "en_US-amy-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -23.27,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 12.0,
+        "speedFactor": 1.0135,
+        "pitchSemitones": 0.34
+      }
+    },
+    {
+      "round": 7,
+      "audioFile": "round-07.opus",
+      "audioBytes": 5729,
+      "transcript": "Someone very still to spoon beneath the apple trees.",
+      "ttsVoice": "en_US-lessac-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -21.29,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 10.5,
+        "speedFactor": 0.9967,
+        "pitchSemitones": -0.704
+      }
+    },
+    {
+      "round": 8,
+      "audioFile": "round-08.opus",
+      "audioBytes": 7925,
+      "transcript": "Someone very still to assume the needs the apple trees.",
+      "ttsVoice": "en_US-bryce-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -18.67,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 9.5,
+        "speedFactor": 0.9344,
+        "pitchSemitones": -0.589
+      }
+    },
+    {
+      "round": 9,
+      "audioFile": "round-09.opus",
+      "audioBytes": 6669,
+      "transcript": "Someone very still to assume the need to be apple trees.",
+      "ttsVoice": "en_US-hfc_female-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -16.68,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 9.0,
+        "speedFactor": 0.9375,
+        "pitchSemitones": -0.999
+      }
+    },
+    {
+      "round": 10,
+      "audioFile": "round-10.opus",
+      "audioBytes": 7141,
+      "transcript": "Someone's very skilled through some of these to be Apple 3.",
+      "ttsVoice": "en_US-joe-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -15.26,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 8.5,
+        "speedFactor": 0.9365,
+        "pitchSemitones": -0.27
+      }
+    }
+  ],
+  "reproducibility": {
+    "seed": 15117437271732909632,
+    "configHash": "19ebe4c429429f9d",
+    "configVersion": "1.0.0",
+    "ttsEngineVersion": "piper-or-wav",
+    "sttEngineVersion": "faster-whisper-or-mock",
+    "degradeEngineVersion": "ffmpeg-sox",
+    "solverCurve": {
+      "10": 0.3571,
+      "9": 0.3571,
+      "8": 0.6429,
+      "7": 0.7857,
+      "6": 0.8571,
+      "5": 0.8571
+    },
+    "generatedAtUtc": "2026-12-25T15:58:26Z"
+  }
+}
