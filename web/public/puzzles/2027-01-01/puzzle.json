@@ -1,0 +1,256 @@
+{
+  "id": "cw-2027-01-01",
+  "puzzleNumber": 30,
+  "date": "2027-01-01",
+  "category": "Beach",
+  "originalSentence": "Cold waves splashed over our bright beach towels.",
+  "words": [
+    {
+      "index": 0,
+      "text": "Cold",
+      "normalized": "cold",
+      "isArticle": false
+    },
+    {
+      "index": 1,
+      "text": "waves",
+      "normalized": "waves",
+      "isArticle": false
+    },
+    {
+      "index": 2,
+      "text": "splashed",
+      "normalized": "splashed",
+      "isArticle": false
+    },
+    {
+      "index": 3,
+      "text": "over",
+      "normalized": "over",
+      "isArticle": false
+    },
+    {
+      "index": 4,
+      "text": "our",
+      "normalized": "our",
+      "isArticle": false
+    },
+    {
+      "index": 5,
+      "text": "bright",
+      "normalized": "bright",
+      "isArticle": false
+    },
+    {
+      "index": 6,
+      "text": "beach",
+      "normalized": "beach",
+      "isArticle": false
+    },
+    {
+      "index": 7,
+      "text": "towels.",
+      "normalized": "towels",
+      "isArticle": false
+    }
+  ],
+  "playableRounds": [
+    10,
+    9,
+    8,
+    7,
+    6,
+    5
+  ],
+  "cleanAudioFile": "clean.opus",
+  "playableAudioTotalBytes": 35222,
+  "rounds": [
+    {
+      "round": 1,
+      "audioFile": "round-01.opus",
+      "audioBytes": 7103,
+      "transcript": "cold waves splashed over our bright beach towels.",
+      "ttsVoice": "en_US-bryce-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -34.42,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 1.0431,
+        "pitchSemitones": 1.284
+      }
+    },
+    {
+      "round": 2,
+      "audioFile": "round-02.opus",
+      "audioBytes": 5791,
+      "transcript": "Cold waves splashed over our bright beach towels.",
+      "ttsVoice": "en_US-lessac-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -33.55,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 0.9669,
+        "pitchSemitones": -1.149
+      }
+    },
+    {
+      "round": 3,
+      "audioFile": "round-03.opus",
+      "audioBytes": 6998,
+      "transcript": "cold wave splashed over our bright beach towels.",
+      "ttsVoice": "en_US-amy-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -33.47,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 1.0218,
+        "pitchSemitones": 0.871
+      }
+    },
+    {
+      "round": 4,
+      "audioFile": "round-04.opus",
+      "audioBytes": 5493,
+      "transcript": "cold waves flashed over our bright beach towels.",
+      "ttsVoice": "en_US-kathleen-low",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -33.73,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 0.9991,
+        "pitchSemitones": 1.022
+      }
+    },
+    {
+      "round": 5,
+      "audioFile": "round-05.opus",
+      "audioBytes": 6087,
+      "transcript": "Cold waves flashed over our bright beach towels.",
+      "ttsVoice": "en_US-hfc_male-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -26.27,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 13.0,
+        "speedFactor": 0.9583,
+        "pitchSemitones": -1.31
+      }
+    },
+    {
+      "round": 6,
+      "audioFile": "round-06.opus",
+      "audioBytes": 5708,
+      "transcript": "The cold waves flashed over our bright beach towels.",
+      "ttsVoice": "en_US-kristin-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -23.22,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 12.0,
+        "speedFactor": 1.051,
+        "pitchSemitones": -0.738
+      }
+    },
+    {
+      "round": 7,
+      "audioFile": "round-07.opus",
+      "audioBytes": 5994,
+      "transcript": "The cold waves flash over our bright beach health.",
+      "ttsVoice": "en_US-joe-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -20.31,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 10.5,
+        "speedFactor": 1.0602,
+        "pitchSemitones": 0.565
+      }
+    },
+    {
+      "round": 8,
+      "audioFile": "round-08.opus",
+      "audioBytes": 5847,
+      "transcript": "The coldweeds flash over our right to each health.",
+      "ttsVoice": "en_US-danny-low",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -18.26,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 9.5,
+        "speedFactor": 1.0431,
+        "pitchSemitones": 0.746
+      }
+    },
+    {
+      "round": 9,
+      "audioFile": "round-09.opus",
+      "audioBytes": 5326,
+      "transcript": "The code links flash over our right to the chat.",
+      "ttsVoice": "en_GB-alba-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -17.18,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 9.0,
+        "speedFactor": 1.0526,
+        "pitchSemitones": 1.428
+      }
+    },
+    {
+      "round": 10,
+      "audioFile": "round-10.opus",
+      "audioBytes": 6260,
+      "transcript": "the codeling splash over on right to the chant.",
+      "ttsVoice": "en_GB-alan-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -16.18,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 8.5,
+        "speedFactor": 0.9843,
+        "pitchSemitones": -0.074
+      }
+    }
+  ],
+  "reproducibility": {
+    "seed": 848168666485562608,
+    "configHash": "19ebe4c429429f9d",
+    "configVersion": "1.0.0",
+    "ttsEngineVersion": "piper-or-wav",
+    "sttEngineVersion": "faster-whisper-or-mock",
+    "degradeEngineVersion": "ffmpeg-sox",
+    "solverCurve": {
+      "10": 0.3125,
+      "9": 0.4375,
+      "8": 0.8125,
+      "7": 0.625,
+      "6": 0.8125,
+      "5": 0.9375
+    },
+    "generatedAtUtc": "2026-12-26T15:14:18Z"
+  }
+}
