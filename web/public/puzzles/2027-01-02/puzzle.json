@@ -1,0 +1,250 @@
+{
+  "id": "cw-2027-01-02",
+  "puzzleNumber": 31,
+  "date": "2027-01-02",
+  "category": "Market",
+  "originalSentence": "Two striped baskets held warm crusty loaves.",
+  "words": [
+    {
+      "index": 0,
+      "text": "Two",
+      "normalized": "two",
+      "isArticle": false
+    },
+    {
+      "index": 1,
+      "text": "striped",
+      "normalized": "striped",
+      "isArticle": false
+    },
+    {
+      "index": 2,
+      "text": "baskets",
+      "normalized": "baskets",
+      "isArticle": false
+    },
+    {
+      "index": 3,
+      "text": "held",
+      "normalized": "held",
+      "isArticle": false
+    },
+    {
+      "index": 4,
+      "text": "warm",
+      "normalized": "warm",
+      "isArticle": false
+    },
+    {
+      "index": 5,
+      "text": "crusty",
+      "normalized": "crusty",
+      "isArticle": false
+    },
+    {
+      "index": 6,
+      "text": "loaves.",
+      "normalized": "loaves",
+      "isArticle": false
+    }
+  ],
+  "playableRounds": [
+    10,
+    9,
+    8,
+    7,
+    6,
+    5
+  ],
+  "cleanAudioFile": "clean.opus",
+  "playableAudioTotalBytes": 36660,
+  "rounds": [
+    {
+      "round": 1,
+      "audioFile": "round-01.opus",
+      "audioBytes": 5760,
+      "transcript": "Two striped baskets held warm crusty lows.",
+      "ttsVoice": "en_US-kathleen-low",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -33.98,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 0.9649,
+        "pitchSemitones": -0.097
+      }
+    },
+    {
+      "round": 2,
+      "audioFile": "round-02.opus",
+      "audioBytes": 6247,
+      "transcript": "Two striped baskets held one crusty nose.",
+      "ttsVoice": "en_US-danny-low",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -33.64,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 0.9894,
+        "pitchSemitones": -1.082
+      }
+    },
+    {
+      "round": 3,
+      "audioFile": "round-03.opus",
+      "audioBytes": 6948,
+      "transcript": "Two striped baskets held one crusty nose.",
+      "ttsVoice": "en_US-amy-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -34.34,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 0.9524,
+        "pitchSemitones": 1.019
+      }
+    },
+    {
+      "round": 4,
+      "audioFile": "round-04.opus",
+      "audioBytes": 6392,
+      "transcript": "two striped baskets held one crusty nose.",
+      "ttsVoice": "en_US-kristin-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -33.87,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 0.9302,
+        "pitchSemitones": 1.043
+      }
+    },
+    {
+      "round": 5,
+      "audioFile": "round-05.opus",
+      "audioBytes": 6068,
+      "transcript": "Two straight baskets held, one croffey nose.",
+      "ttsVoice": "en_GB-alba-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -26.62,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 13.0,
+        "speedFactor": 0.9438,
+        "pitchSemitones": 0.281
+      }
+    },
+    {
+      "round": 6,
+      "audioFile": "round-06.opus",
+      "audioBytes": 5336,
+      "transcript": "whose straight basket is held, one cropping nose.",
+      "ttsVoice": "en_GB-cori-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -23.28,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 12.0,
+        "speedFactor": 0.9834,
+        "pitchSemitones": 0.311
+      }
+    },
+    {
+      "round": 7,
+      "audioFile": "round-07.opus",
+      "audioBytes": 6449,
+      "transcript": "Who's straight bass get this held? One cropping note.",
+      "ttsVoice": "en_US-joe-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -21.67,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 10.5,
+        "speedFactor": 0.9671,
+        "pitchSemitones": -0.787
+      }
+    },
+    {
+      "round": 8,
+      "audioFile": "round-08.opus",
+      "audioBytes": 7515,
+      "transcript": "whose straight-based gets this hell one-cropping note.",
+      "ttsVoice": "en_US-bryce-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -18.45,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 9.5,
+        "speedFactor": 0.9525,
+        "pitchSemitones": -0.818
+      }
+    },
+    {
+      "round": 9,
+      "audioFile": "round-09.opus",
+      "audioBytes": 5578,
+      "transcript": "Who's drape-based gets this whole one-cropping note?",
+      "ttsVoice": "en_US-hfc_female-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -17.52,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 9.0,
+        "speedFactor": 1.0328,
+        "pitchSemitones": -0.25
+      }
+    },
+    {
+      "round": 10,
+      "audioFile": "round-10.opus",
+      "audioBytes": 5714,
+      "transcript": "He's straight based, gets this whole one cropping note.",
+      "ttsVoice": "en_GB-alan-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -15.84,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 8.5,
+        "speedFactor": 1.0392,
+        "pitchSemitones": 0.335
+      }
+    }
+  ],
+  "reproducibility": {
+    "seed": 16711795226203528353,
+    "configHash": "19ebe4c429429f9d",
+    "configVersion": "1.0.0",
+    "ttsEngineVersion": "piper-or-wav",
+    "sttEngineVersion": "faster-whisper-or-mock",
+    "degradeEngineVersion": "ffmpeg-sox",
+    "solverCurve": {
+      "10": 0.0714,
+      "9": 0.0714,
+      "8": 0.1429,
+      "7": 0.2857,
+      "6": 0.3571,
+      "5": 0.5
+    },
+    "generatedAtUtc": "2026-12-27T15:37:26Z"
+  }
+}
