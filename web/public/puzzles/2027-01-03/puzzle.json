@@ -1,0 +1,256 @@
+{
+  "id": "cw-2027-01-03",
+  "puzzleNumber": 32,
+  "date": "2027-01-03",
+  "category": "Commute",
+  "originalSentence": "My bicycle bell rang down the quiet alley.",
+  "words": [
+    {
+      "index": 0,
+      "text": "My",
+      "normalized": "my",
+      "isArticle": false
+    },
+    {
+      "index": 1,
+      "text": "bicycle",
+      "normalized": "bicycle",
+      "isArticle": false
+    },
+    {
+      "index": 2,
+      "text": "bell",
+      "normalized": "bell",
+      "isArticle": false
+    },
+    {
+      "index": 3,
+      "text": "rang",
+      "normalized": "rang",
+      "isArticle": false
+    },
+    {
+      "index": 4,
+      "text": "down",
+      "normalized": "down",
+      "isArticle": false
+    },
+    {
+      "index": 5,
+      "text": "the",
+      "normalized": "the",
+      "isArticle": true
+    },
+    {
+      "index": 6,
+      "text": "quiet",
+      "normalized": "quiet",
+      "isArticle": false
+    },
+    {
+      "index": 7,
+      "text": "alley.",
+      "normalized": "alley",
+      "isArticle": false
+    }
+  ],
+  "playableRounds": [
+    10,
+    9,
+    8,
+    7,
+    6,
+    5
+  ],
+  "cleanAudioFile": "clean.opus",
+  "playableAudioTotalBytes": 31206,
+  "rounds": [
+    {
+      "round": 1,
+      "audioFile": "round-01.opus",
+      "audioBytes": 5915,
+      "transcript": "My bicycle bell rang down the quiet alley.",
+      "ttsVoice": "en_US-amy-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -34.55,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 1.0109,
+        "pitchSemitones": -0.492
+      }
+    },
+    {
+      "round": 2,
+      "audioFile": "round-02.opus",
+      "audioBytes": 5045,
+      "transcript": "My bicycle bill rang down the quiet alley.",
+      "ttsVoice": "en_US-danny-low",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -33.81,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 0.9952,
+        "pitchSemitones": -0.335
+      }
+    },
+    {
+      "round": 3,
+      "audioFile": "round-03.opus",
+      "audioBytes": 6403,
+      "transcript": "My bicycle bill rang down the quiet alley.",
+      "ttsVoice": "en_US-bryce-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -33.93,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 1.0239,
+        "pitchSemitones": 0.137
+      }
+    },
+    {
+      "round": 4,
+      "audioFile": "round-04.opus",
+      "audioBytes": 5190,
+      "transcript": "My bicycle will run down the quiet alley.",
+      "ttsVoice": "en_GB-alba-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -33.52,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 1.0546,
+        "pitchSemitones": 0.081
+      }
+    },
+    {
+      "round": 5,
+      "audioFile": "round-05.opus",
+      "audioBytes": 5318,
+      "transcript": "My bicycle will run down the quiet alley.",
+      "ttsVoice": "en_US-joe-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -26.35,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 13.0,
+        "speedFactor": 0.9359,
+        "pitchSemitones": 0.133
+      }
+    },
+    {
+      "round": 6,
+      "audioFile": "round-06.opus",
+      "audioBytes": 5344,
+      "transcript": "My bicycle will run down the quiet challenge.",
+      "ttsVoice": "en_US-kathleen-low",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -23.4,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 12.0,
+        "speedFactor": 0.9989,
+        "pitchSemitones": 0.667
+      }
+    },
+    {
+      "round": 7,
+      "audioFile": "round-07.opus",
+      "audioBytes": 5864,
+      "transcript": "My baita goal will run down a quiet challenge.",
+      "ttsVoice": "en_US-hfc_female-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -20.56,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 10.5,
+        "speedFactor": 1.0027,
+        "pitchSemitones": -0.375
+      }
+    },
+    {
+      "round": 8,
+      "audioFile": "round-08.opus",
+      "audioBytes": 5175,
+      "transcript": "my bait to go and run down a quiet challenge.",
+      "ttsVoice": "en_US-kristin-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -18.42,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 9.5,
+        "speedFactor": 1.0403,
+        "pitchSemitones": -0.204
+      }
+    },
+    {
+      "round": 9,
+      "audioFile": "round-09.opus",
+      "audioBytes": 4842,
+      "transcript": "My fate to go and run down the quiet challenge.",
+      "ttsVoice": "en_US-lessac-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -17.79,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 9.0,
+        "speedFactor": 1.0495,
+        "pitchSemitones": -0.046
+      }
+    },
+    {
+      "round": 10,
+      "audioFile": "round-10.opus",
+      "audioBytes": 4663,
+      "transcript": "My fate to go in and run down the white cellulite.",
+      "ttsVoice": "en_US-hfc_male-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -14.74,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 8.5,
+        "speedFactor": 1.0477,
+        "pitchSemitones": -0.362
+      }
+    }
+  ],
+  "reproducibility": {
+    "seed": 7843872125919094462,
+    "configHash": "19ebe4c429429f9d",
+    "configVersion": "1.0.0",
+    "ttsEngineVersion": "piper-or-wav",
+    "sttEngineVersion": "faster-whisper-or-mock",
+    "degradeEngineVersion": "ffmpeg-sox",
+    "solverCurve": {
+      "10": 0.2858,
+      "9": 0.4286,
+      "8": 0.4286,
+      "7": 0.5714,
+      "6": 0.6429,
+      "5": 0.7143
+    },
+    "generatedAtUtc": "2026-12-28T19:16:42Z"
+  }
+}
