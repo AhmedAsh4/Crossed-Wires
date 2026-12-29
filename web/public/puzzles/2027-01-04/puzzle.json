@@ -1,0 +1,256 @@
+{
+  "id": "cw-2027-01-04",
+  "puzzleNumber": 33,
+  "date": "2027-01-04",
+  "category": "Market",
+  "originalSentence": "The fish seller shouted prices over loud drums.",
+  "words": [
+    {
+      "index": 0,
+      "text": "The",
+      "normalized": "the",
+      "isArticle": true
+    },
+    {
+      "index": 1,
+      "text": "fish",
+      "normalized": "fish",
+      "isArticle": false
+    },
+    {
+      "index": 2,
+      "text": "seller",
+      "normalized": "seller",
+      "isArticle": false
+    },
+    {
+      "index": 3,
+      "text": "shouted",
+      "normalized": "shouted",
+      "isArticle": false
+    },
+    {
+      "index": 4,
+      "text": "prices",
+      "normalized": "prices",
+      "isArticle": false
+    },
+    {
+      "index": 5,
+      "text": "over",
+      "normalized": "over",
+      "isArticle": false
+    },
+    {
+      "index": 6,
+      "text": "loud",
+      "normalized": "loud",
+      "isArticle": false
+    },
+    {
+      "index": 7,
+      "text": "drums.",
+      "normalized": "drums",
+      "isArticle": false
+    }
+  ],
+  "playableRounds": [
+    10,
+    9,
+    8,
+    7,
+    6,
+    5
+  ],
+  "cleanAudioFile": "clean.opus",
+  "playableAudioTotalBytes": 32367,
+  "rounds": [
+    {
+      "round": 1,
+      "audioFile": "round-01.opus",
+      "audioBytes": 7351,
+      "transcript": "the fish silaschalted prices over loud drums.",
+      "ttsVoice": "en_US-bryce-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -34.37,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 0.9564,
+        "pitchSemitones": 0.475
+      }
+    },
+    {
+      "round": 2,
+      "audioFile": "round-02.opus",
+      "audioBytes": 5091,
+      "transcript": "the fish silascented prices of allowed drums.",
+      "ttsVoice": "en_US-danny-low",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -34.13,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 1.0018,
+        "pitchSemitones": -0.559
+      }
+    },
+    {
+      "round": 3,
+      "audioFile": "round-03.opus",
+      "audioBytes": 5603,
+      "transcript": "the fish-silicented prices of allowed drums.",
+      "ttsVoice": "en_US-hfc_male-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -34.55,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 0.9406,
+        "pitchSemitones": -0.342
+      }
+    },
+    {
+      "round": 4,
+      "audioFile": "round-04.opus",
+      "audioBytes": 5893,
+      "transcript": "the fish-illusented prices of allowed crumbs.",
+      "ttsVoice": "en_GB-alan-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -34.71,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 1.0463,
+        "pitchSemitones": -1.164
+      }
+    },
+    {
+      "round": 5,
+      "audioFile": "round-05.opus",
+      "audioBytes": 5011,
+      "transcript": "official loosened prices of allowed crumbs.",
+      "ttsVoice": "en_GB-cori-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -25.41,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 13.0,
+        "speedFactor": 0.9528,
+        "pitchSemitones": -1.266
+      }
+    },
+    {
+      "round": 6,
+      "audioFile": "round-06.opus",
+      "audioBytes": 6225,
+      "transcript": "Official loosen prices of allowed crumbs.",
+      "ttsVoice": "en_US-amy-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -23.78,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 12.0,
+        "speedFactor": 0.967,
+        "pitchSemitones": 0.643
+      }
+    },
+    {
+      "round": 7,
+      "audioFile": "round-07.opus",
+      "audioBytes": 5333,
+      "transcript": "official we've been surprised with the wild crown.",
+      "ttsVoice": "en_US-joe-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -20.38,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 10.5,
+        "speedFactor": 0.9415,
+        "pitchSemitones": -0.763
+      }
+    },
+    {
+      "round": 8,
+      "audioFile": "round-08.opus",
+      "audioBytes": 5730,
+      "transcript": "Officials we've been surprised with a wild crown.",
+      "ttsVoice": "en_US-kathleen-low",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -19.53,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 9.5,
+        "speedFactor": 0.9544,
+        "pitchSemitones": 0.224
+      }
+    },
+    {
+      "round": 9,
+      "audioFile": "round-09.opus",
+      "audioBytes": 5174,
+      "transcript": "officials with them to come to the wild crime.",
+      "ttsVoice": "en_US-kristin-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -17.58,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 9.0,
+        "speedFactor": 0.9765,
+        "pitchSemitones": 0.569
+      }
+    },
+    {
+      "round": 10,
+      "audioFile": "round-10.opus",
+      "audioBytes": 4894,
+      "transcript": "Officials with them to come to the wild crime.",
+      "ttsVoice": "en_US-hfc_female-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -15.87,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 8.5,
+        "speedFactor": 1.0627,
+        "pitchSemitones": -0.446
+      }
+    }
+  ],
+  "reproducibility": {
+    "seed": 14832782027318922146,
+    "configHash": "19ebe4c429429f9d",
+    "configVersion": "1.0.0",
+    "ttsEngineVersion": "piper-or-wav",
+    "sttEngineVersion": "faster-whisper-or-mock",
+    "degradeEngineVersion": "ffmpeg-sox",
+    "solverCurve": {
+      "10": 0.0714,
+      "9": 0.0,
+      "8": 0.0,
+      "7": 0.1429,
+      "6": 0.1429,
+      "5": 0.2143
+    },
+    "generatedAtUtc": "2026-12-29T16:44:34Z"
+  }
+}
