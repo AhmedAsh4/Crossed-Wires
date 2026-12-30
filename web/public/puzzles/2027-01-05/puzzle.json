@@ -1,0 +1,256 @@
+{
+  "id": "cw-2027-01-05",
+  "puzzleNumber": 34,
+  "date": "2027-01-05",
+  "category": "Office",
+  "originalSentence": "Purple ink stained every envelope on my desk.",
+  "words": [
+    {
+      "index": 0,
+      "text": "Purple",
+      "normalized": "purple",
+      "isArticle": false
+    },
+    {
+      "index": 1,
+      "text": "ink",
+      "normalized": "ink",
+      "isArticle": false
+    },
+    {
+      "index": 2,
+      "text": "stained",
+      "normalized": "stained",
+      "isArticle": false
+    },
+    {
+      "index": 3,
+      "text": "every",
+      "normalized": "every",
+      "isArticle": false
+    },
+    {
+      "index": 4,
+      "text": "envelope",
+      "normalized": "envelope",
+      "isArticle": false
+    },
+    {
+      "index": 5,
+      "text": "on",
+      "normalized": "on",
+      "isArticle": false
+    },
+    {
+      "index": 6,
+      "text": "my",
+      "normalized": "my",
+      "isArticle": false
+    },
+    {
+      "index": 7,
+      "text": "desk.",
+      "normalized": "desk",
+      "isArticle": false
+    }
+  ],
+  "playableRounds": [
+    10,
+    9,
+    8,
+    7,
+    6,
+    5
+  ],
+  "cleanAudioFile": "clean.opus",
+  "playableAudioTotalBytes": 35204,
+  "rounds": [
+    {
+      "round": 1,
+      "audioFile": "round-01.opus",
+      "audioBytes": 6344,
+      "transcript": "Purple ink stained every envelope on my desk.",
+      "ttsVoice": "en_GB-alba-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -34.67,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 0.9359,
+        "pitchSemitones": -0.123
+      }
+    },
+    {
+      "round": 2,
+      "audioFile": "round-02.opus",
+      "audioBytes": 6036,
+      "transcript": "Purple ink stained every envelope on my desk.",
+      "ttsVoice": "en_US-danny-low",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -34.51,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 0.9401,
+        "pitchSemitones": -1.062
+      }
+    },
+    {
+      "round": 3,
+      "audioFile": "round-03.opus",
+      "audioBytes": 5362,
+      "transcript": "purple ink stained every envelope on my desk.",
+      "ttsVoice": "en_GB-cori-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -33.95,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 0.9426,
+        "pitchSemitones": 0.125
+      }
+    },
+    {
+      "round": 4,
+      "audioFile": "round-04.opus",
+      "audioBytes": 5418,
+      "transcript": "Purple ink stained every envelope on my desk.",
+      "ttsVoice": "en_US-hfc_female-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -33.59,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 1.0643,
+        "pitchSemitones": 0.021
+      }
+    },
+    {
+      "round": 5,
+      "audioFile": "round-05.opus",
+      "audioBytes": 5010,
+      "transcript": "The purple ink stained every envelope on my desk.",
+      "ttsVoice": "en_US-kristin-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -25.92,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 13.0,
+        "speedFactor": 1.055,
+        "pitchSemitones": -0.628
+      }
+    },
+    {
+      "round": 6,
+      "audioFile": "round-06.opus",
+      "audioBytes": 6690,
+      "transcript": "the purple instained every envelope on my desk.",
+      "ttsVoice": "en_US-bryce-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -24.24,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 12.0,
+        "speedFactor": 1.0316,
+        "pitchSemitones": -1.352
+      }
+    },
+    {
+      "round": 7,
+      "audioFile": "round-07.opus",
+      "audioBytes": 5869,
+      "transcript": "the purple and stained every envelope on my desk.",
+      "ttsVoice": "en_US-joe-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -21.6,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 10.5,
+        "speedFactor": 1.0371,
+        "pitchSemitones": 1.314
+      }
+    },
+    {
+      "round": 8,
+      "audioFile": "round-08.opus",
+      "audioBytes": 5580,
+      "transcript": "The purple obtained every envelope on my desk.",
+      "ttsVoice": "en_US-hfc_male-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -18.84,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 9.5,
+        "speedFactor": 1.0306,
+        "pitchSemitones": 0.109
+      }
+    },
+    {
+      "round": 9,
+      "audioFile": "round-09.opus",
+      "audioBytes": 6252,
+      "transcript": "The purple obtained every envelope on my guess.",
+      "ttsVoice": "en_US-amy-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -16.61,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 9.0,
+        "speedFactor": 1.0404,
+        "pitchSemitones": 1.162
+      }
+    },
+    {
+      "round": 10,
+      "audioFile": "round-10.opus",
+      "audioBytes": 5803,
+      "transcript": "The purple obtained every envelope on my guess.",
+      "ttsVoice": "en_US-kathleen-low",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -15.96,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 8.5,
+        "speedFactor": 0.9906,
+        "pitchSemitones": 0.209
+      }
+    }
+  ],
+  "reproducibility": {
+    "seed": 9851520279568614278,
+    "configHash": "19ebe4c429429f9d",
+    "configVersion": "1.0.0",
+    "ttsEngineVersion": "piper-or-wav",
+    "sttEngineVersion": "faster-whisper-or-mock",
+    "degradeEngineVersion": "ffmpeg-sox",
+    "solverCurve": {
+      "10": 0.625,
+      "9": 0.625,
+      "8": 0.75,
+      "7": 0.8125,
+      "6": 1.0,
+      "5": 0.75
+    },
+    "generatedAtUtc": "2026-12-30T16:20:34Z"
+  }
+}
