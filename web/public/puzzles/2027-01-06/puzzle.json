@@ -1,0 +1,256 @@
+{
+  "id": "cw-2027-01-06",
+  "puzzleNumber": 35,
+  "date": "2027-01-06",
+  "category": "Office",
+  "originalSentence": "Three sticky notes covered the silent alarm button.",
+  "words": [
+    {
+      "index": 0,
+      "text": "Three",
+      "normalized": "three",
+      "isArticle": false
+    },
+    {
+      "index": 1,
+      "text": "sticky",
+      "normalized": "sticky",
+      "isArticle": false
+    },
+    {
+      "index": 2,
+      "text": "notes",
+      "normalized": "notes",
+      "isArticle": false
+    },
+    {
+      "index": 3,
+      "text": "covered",
+      "normalized": "covered",
+      "isArticle": false
+    },
+    {
+      "index": 4,
+      "text": "the",
+      "normalized": "the",
+      "isArticle": true
+    },
+    {
+      "index": 5,
+      "text": "silent",
+      "normalized": "silent",
+      "isArticle": false
+    },
+    {
+      "index": 6,
+      "text": "alarm",
+      "normalized": "alarm",
+      "isArticle": false
+    },
+    {
+      "index": 7,
+      "text": "button.",
+      "normalized": "button",
+      "isArticle": false
+    }
+  ],
+  "playableRounds": [
+    10,
+    9,
+    8,
+    7,
+    6,
+    5
+  ],
+  "cleanAudioFile": "clean.opus",
+  "playableAudioTotalBytes": 34580,
+  "rounds": [
+    {
+      "round": 1,
+      "audioFile": "round-01.opus",
+      "audioBytes": 5745,
+      "transcript": "Pre-sticky notes cover the style on the alarm button.",
+      "ttsVoice": "en_US-joe-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -34.72,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 0.9359,
+        "pitchSemitones": -0.978
+      }
+    },
+    {
+      "round": 2,
+      "audioFile": "round-02.opus",
+      "audioBytes": 5914,
+      "transcript": "Pre-stecky notes cover the style on the alarm button.",
+      "ttsVoice": "en_GB-alba-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -34.58,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 0.9784,
+        "pitchSemitones": 1.347
+      }
+    },
+    {
+      "round": 3,
+      "audioFile": "round-03.opus",
+      "audioBytes": 7052,
+      "transcript": "Pre-stecky notes cover the style on the alarm button.",
+      "ttsVoice": "en_US-bryce-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -33.91,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 1.0322,
+        "pitchSemitones": 0.647
+      }
+    },
+    {
+      "round": 4,
+      "audioFile": "round-04.opus",
+      "audioBytes": 5316,
+      "transcript": "pre-stecky notes cover the style on the alarm button.",
+      "ttsVoice": "en_US-kristin-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -34.42,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 0.9809,
+        "pitchSemitones": 0.689
+      }
+    },
+    {
+      "round": 5,
+      "audioFile": "round-05.opus",
+      "audioBytes": 5708,
+      "transcript": "Pre-setting notes cover the style on the alarm button.",
+      "ttsVoice": "en_US-kathleen-low",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -25.89,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 13.0,
+        "speedFactor": 0.9961,
+        "pitchSemitones": 1.161
+      }
+    },
+    {
+      "round": 6,
+      "audioFile": "round-06.opus",
+      "audioBytes": 6703,
+      "transcript": "Presetting notes cover the style on the alarm button.",
+      "ttsVoice": "en_US-amy-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -24.23,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 12.0,
+        "speedFactor": 1.045,
+        "pitchSemitones": 1.213
+      }
+    },
+    {
+      "round": 7,
+      "audioFile": "round-07.opus",
+      "audioBytes": 5140,
+      "transcript": "Residing notes cover the style on the alarm button.",
+      "ttsVoice": "en_US-hfc_male-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -21.67,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 10.5,
+        "speedFactor": 1.0217,
+        "pitchSemitones": -0.65
+      }
+    },
+    {
+      "round": 8,
+      "audioFile": "round-08.opus",
+      "audioBytes": 5878,
+      "transcript": "We are deciding to cover the style on the alarm button.",
+      "ttsVoice": "en_US-danny-low",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -19.35,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 9.5,
+        "speedFactor": 0.9403,
+        "pitchSemitones": 1.478
+      }
+    },
+    {
+      "round": 9,
+      "audioFile": "round-09.opus",
+      "audioBytes": 6042,
+      "transcript": "We are deciding to cover the file on your lawn button.",
+      "ttsVoice": "en_US-hfc_female-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -17.29,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 9.0,
+        "speedFactor": 0.9552,
+        "pitchSemitones": -1.156
+      }
+    },
+    {
+      "round": 10,
+      "audioFile": "round-10.opus",
+      "audioBytes": 5109,
+      "transcript": "We are deciding to cover the file on your lawn bus.",
+      "ttsVoice": "en_US-lessac-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -15.99,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 8.5,
+        "speedFactor": 1.0246,
+        "pitchSemitones": 1.165
+      }
+    }
+  ],
+  "reproducibility": {
+    "seed": 983242338673725923,
+    "configHash": "19ebe4c429429f9d",
+    "configVersion": "1.0.0",
+    "ttsEngineVersion": "piper-or-wav",
+    "sttEngineVersion": "faster-whisper-or-mock",
+    "degradeEngineVersion": "ffmpeg-sox",
+    "solverCurve": {
+      "10": 0.2857,
+      "9": 0.3571,
+      "8": 0.5,
+      "7": 0.5,
+      "6": 0.5,
+      "5": 0.5
+    },
+    "generatedAtUtc": "2026-12-31T16:40:21Z"
+  }
+}
