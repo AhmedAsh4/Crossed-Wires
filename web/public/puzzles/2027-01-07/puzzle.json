@@ -1,0 +1,256 @@
+{
+  "id": "cw-2027-01-07",
+  "puzzleNumber": 36,
+  "date": "2027-01-07",
+  "category": "Commute",
+  "originalSentence": "Rain soaked every seat on the open ferry.",
+  "words": [
+    {
+      "index": 0,
+      "text": "Rain",
+      "normalized": "rain",
+      "isArticle": false
+    },
+    {
+      "index": 1,
+      "text": "soaked",
+      "normalized": "soaked",
+      "isArticle": false
+    },
+    {
+      "index": 2,
+      "text": "every",
+      "normalized": "every",
+      "isArticle": false
+    },
+    {
+      "index": 3,
+      "text": "seat",
+      "normalized": "seat",
+      "isArticle": false
+    },
+    {
+      "index": 4,
+      "text": "on",
+      "normalized": "on",
+      "isArticle": false
+    },
+    {
+      "index": 5,
+      "text": "the",
+      "normalized": "the",
+      "isArticle": true
+    },
+    {
+      "index": 6,
+      "text": "open",
+      "normalized": "open",
+      "isArticle": false
+    },
+    {
+      "index": 7,
+      "text": "ferry.",
+      "normalized": "ferry",
+      "isArticle": false
+    }
+  ],
+  "playableRounds": [
+    10,
+    9,
+    8,
+    7,
+    6,
+    5
+  ],
+  "cleanAudioFile": "clean.opus",
+  "playableAudioTotalBytes": 33224,
+  "rounds": [
+    {
+      "round": 1,
+      "audioFile": "round-01.opus",
+      "audioBytes": 5671,
+      "transcript": "Rain soaked every seat on the open ferry.",
+      "ttsVoice": "en_GB-alan-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -33.9,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 1.0523,
+        "pitchSemitones": -1.041
+      }
+    },
+    {
+      "round": 2,
+      "audioFile": "round-02.opus",
+      "audioBytes": 4908,
+      "transcript": "Rain soaked every seat on the open ferry.",
+      "ttsVoice": "en_GB-cori-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -34.57,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 0.9478,
+        "pitchSemitones": -0.77
+      }
+    },
+    {
+      "round": 3,
+      "audioFile": "round-03.opus",
+      "audioBytes": 4589,
+      "transcript": "Rain soaked every seat on the open ferry.",
+      "ttsVoice": "en_US-lessac-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -33.76,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 1.0007,
+        "pitchSemitones": -0.218
+      }
+    },
+    {
+      "round": 4,
+      "audioFile": "round-04.opus",
+      "audioBytes": 6320,
+      "transcript": "Rain soaked every seat on the open ferry.",
+      "ttsVoice": "en_US-amy-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -33.44,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 0.9799,
+        "pitchSemitones": 0.132
+      }
+    },
+    {
+      "round": 5,
+      "audioFile": "round-05.opus",
+      "audioBytes": 5347,
+      "transcript": "Rain soaked every seed on the open ferry.",
+      "ttsVoice": "en_US-joe-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -26.52,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 13.0,
+        "speedFactor": 0.9955,
+        "pitchSemitones": -0.125
+      }
+    },
+    {
+      "round": 6,
+      "audioFile": "round-06.opus",
+      "audioBytes": 5129,
+      "transcript": "Rain soaked every seat on the open ferry.",
+      "ttsVoice": "en_US-hfc_male-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -24.15,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 12.0,
+        "speedFactor": 0.9386,
+        "pitchSemitones": -0.109
+      }
+    },
+    {
+      "round": 7,
+      "audioFile": "round-07.opus",
+      "audioBytes": 5737,
+      "transcript": "When you talk every seat on the old few fairies",
+      "ttsVoice": "en_GB-alba-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -20.36,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 10.5,
+        "speedFactor": 0.9462,
+        "pitchSemitones": -0.311
+      }
+    },
+    {
+      "round": 8,
+      "audioFile": "round-08.opus",
+      "audioBytes": 5825,
+      "transcript": "when you talk every theatre near old, he Faray.",
+      "ttsVoice": "en_US-kristin-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -18.34,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 9.5,
+        "speedFactor": 0.9659,
+        "pitchSemitones": -0.37
+      }
+    },
+    {
+      "round": 9,
+      "audioFile": "round-09.opus",
+      "audioBytes": 5765,
+      "transcript": "When you talk every theater in your old, you bury.",
+      "ttsVoice": "en_US-hfc_female-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -17.49,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 9.0,
+        "speedFactor": 1.0297,
+        "pitchSemitones": -0.377
+      }
+    },
+    {
+      "round": 10,
+      "audioFile": "round-10.opus",
+      "audioBytes": 5421,
+      "transcript": "When you talk every teacher in your old, you vary.",
+      "ttsVoice": "en_US-kathleen-low",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -15.21,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 8.5,
+        "speedFactor": 1.0186,
+        "pitchSemitones": -1.461
+      }
+    }
+  ],
+  "reproducibility": {
+    "seed": 10968588397127847523,
+    "configHash": "19ebe4c429429f9d",
+    "configVersion": "1.0.0",
+    "ttsEngineVersion": "piper-or-wav",
+    "sttEngineVersion": "faster-whisper-or-mock",
+    "degradeEngineVersion": "ffmpeg-sox",
+    "solverCurve": {
+      "10": 0.1429,
+      "9": 0.2143,
+      "8": 0.4285,
+      "7": 0.8572,
+      "6": 0.9285,
+      "5": 1.0
+    },
+    "generatedAtUtc": "2027-01-01T16:57:11Z"
+  }
+}
