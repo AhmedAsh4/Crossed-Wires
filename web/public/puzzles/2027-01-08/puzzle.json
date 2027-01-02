@@ -1,0 +1,256 @@
+{
+  "id": "cw-2027-01-08",
+  "puzzleNumber": 37,
+  "date": "2027-01-08",
+  "category": "Kitchen",
+  "originalSentence": "Fresh lemon soup boiled inside the copper pot.",
+  "words": [
+    {
+      "index": 0,
+      "text": "Fresh",
+      "normalized": "fresh",
+      "isArticle": false
+    },
+    {
+      "index": 1,
+      "text": "lemon",
+      "normalized": "lemon",
+      "isArticle": false
+    },
+    {
+      "index": 2,
+      "text": "soup",
+      "normalized": "soup",
+      "isArticle": false
+    },
+    {
+      "index": 3,
+      "text": "boiled",
+      "normalized": "boiled",
+      "isArticle": false
+    },
+    {
+      "index": 4,
+      "text": "inside",
+      "normalized": "inside",
+      "isArticle": false
+    },
+    {
+      "index": 5,
+      "text": "the",
+      "normalized": "the",
+      "isArticle": true
+    },
+    {
+      "index": 6,
+      "text": "copper",
+      "normalized": "copper",
+      "isArticle": false
+    },
+    {
+      "index": 7,
+      "text": "pot.",
+      "normalized": "pot",
+      "isArticle": false
+    }
+  ],
+  "playableRounds": [
+    10,
+    9,
+    8,
+    7,
+    6,
+    5
+  ],
+  "cleanAudioFile": "clean.opus",
+  "playableAudioTotalBytes": 37660,
+  "rounds": [
+    {
+      "round": 1,
+      "audioFile": "round-01.opus",
+      "audioBytes": 5219,
+      "transcript": "Fresh lumbets who poiled inside the copper pot.",
+      "ttsVoice": "en_US-joe-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -34.2,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 1.0508,
+        "pitchSemitones": -0.846
+      }
+    },
+    {
+      "round": 2,
+      "audioFile": "round-02.opus",
+      "audioBytes": 5188,
+      "transcript": "fresh lumbits who poiled inside the copper pot.",
+      "ttsVoice": "en_US-kristin-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -33.47,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 0.9621,
+        "pitchSemitones": -0.259
+      }
+    },
+    {
+      "round": 3,
+      "audioFile": "round-03.opus",
+      "audioBytes": 4952,
+      "transcript": "fresh lumbets who poiled inside the copper part.",
+      "ttsVoice": "en_GB-cori-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -33.83,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 0.953,
+        "pitchSemitones": 0.648
+      }
+    },
+    {
+      "round": 4,
+      "audioFile": "round-04.opus",
+      "audioBytes": 4806,
+      "transcript": "fresh lumbits who poiled inside the copper pot.",
+      "ttsVoice": "en_US-danny-low",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -34.17,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 16.0,
+        "speedFactor": 1.0453,
+        "pitchSemitones": -0.079
+      }
+    },
+    {
+      "round": 5,
+      "audioFile": "round-05.opus",
+      "audioBytes": 6877,
+      "transcript": "fresh lumbits, who poils inside the copper pot.",
+      "ttsVoice": "en_US-bryce-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -25.73,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 13.0,
+        "speedFactor": 0.9986,
+        "pitchSemitones": 1.493
+      }
+    },
+    {
+      "round": 6,
+      "audioFile": "round-06.opus",
+      "audioBytes": 6284,
+      "transcript": "fresh lumbits, two coils inside the copper pot.",
+      "ttsVoice": "en_US-amy-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -23.3,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 12.0,
+        "speedFactor": 1.0651,
+        "pitchSemitones": -1.067
+      }
+    },
+    {
+      "round": 7,
+      "audioFile": "round-07.opus",
+      "audioBytes": 6127,
+      "transcript": "fresh lumpets, two coils inside the copper pot.",
+      "ttsVoice": "en_US-hfc_male-medium",
+      "sttModel": "base",
+      "degradation": {
+        "noiseDb": -20.67,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 10.5,
+        "speedFactor": 1.0024,
+        "pitchSemitones": 0.442
+      }
+    },
+    {
+      "round": 8,
+      "audioFile": "round-08.opus",
+      "audioBytes": 6045,
+      "transcript": "Fresh Lumpet, two coils inside the copper pot.",
+      "ttsVoice": "en_US-kathleen-low",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -19.12,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 9.5,
+        "speedFactor": 1.0024,
+        "pitchSemitones": 1.236
+      }
+    },
+    {
+      "round": 9,
+      "audioFile": "round-09.opus",
+      "audioBytes": 6752,
+      "transcript": "fresh lumpet to coerve inside the copper pot.",
+      "ttsVoice": "en_GB-alan-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -17.17,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 9.0,
+        "speedFactor": 0.9545,
+        "pitchSemitones": 0.503
+      }
+    },
+    {
+      "round": 10,
+      "audioFile": "round-10.opus",
+      "audioBytes": 5575,
+      "transcript": "Fresh one bit to go and inflate the couple of odd.",
+      "ttsVoice": "en_GB-alba-medium",
+      "sttModel": "tiny",
+      "degradation": {
+        "noiseDb": -14.87,
+        "highpassHz": 300,
+        "lowpassHz": 3400,
+        "sampleRate": 8000,
+        "codecBitrateKbps": 8.5,
+        "speedFactor": 1.0322,
+        "pitchSemitones": -1.365
+      }
+    }
+  ],
+  "reproducibility": {
+    "seed": 14970136109024674323,
+    "configHash": "19ebe4c429429f9d",
+    "configVersion": "1.0.0",
+    "ttsEngineVersion": "piper-or-wav",
+    "sttEngineVersion": "faster-whisper-or-mock",
+    "degradeEngineVersion": "ffmpeg-sox",
+    "solverCurve": {
+      "10": 0.2143,
+      "9": 0.3572,
+      "8": 0.5715,
+      "7": 0.5715,
+      "6": 0.6429,
+      "5": 0.6429
+    },
+    "generatedAtUtc": "2027-01-02T15:30:44Z"
+  }
+}
